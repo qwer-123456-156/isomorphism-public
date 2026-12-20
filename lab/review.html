@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>普通人审阅 AI 模型的十二个问题 · 模型台</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .review-page { margin: 0; background: #f4f1e7; color: #26382f; }
+    .review-doc { max-width: 920px; margin: 32px auto 70px; padding: 0 22px; }
+    .review-hero { background: #fffdf6; border: 1px solid #d5caad; border-left: 8px solid #a56f2d; border-radius: 18px; padding: 28px 32px; }
+    .review-hero h1 { margin: 8px 0 10px; font-size: 34px; line-height: 1.3; color: #183f33; }
+    .review-hero p { line-height: 1.85; font-size: 15px; }
+    .review-hero .btn { display: inline-block; margin-top: 10px; text-decoration: none; }
+    .review-block { margin-top: 22px; padding: 23px 28px; background: #fffdf7; border: 1px solid #dcd4c0; border-radius: 16px; }
+    .review-block h2 { margin: 0 0 12px; font-size: 22px; color: #184c3e; }
+    .review-block h3 { margin: 16px 0 5px; font-size: 17px; }
+    .review-block p, .review-block li { font-size: 15px; line-height: 1.85; }
+    .review-block ol { margin: 8px 0 0; padding-left: 1.6em; }
+    .review-block li { margin: 7px 0; }
+    .review-note { padding: 14px 17px; background: #f5eedb; border-radius: 10px; font-size: 13px; line-height: 1.75; }
+    .review-next { border-color: #a8c3b1; background: #f2f8f2; }
+    .review-doc a { color: #1e5e4d; }
+    .review-feedback textarea { width: 100%; box-sizing: border-box; margin-top: 7px; padding: 12px; border: 1px solid #aebdaf; border-radius: 10px; font: inherit; font-size: 15px; line-height: 1.7; resize: vertical; }
+    .review-feedback label.field-label { display: block; font-weight: 600; margin-top: 14px; }
+    .review-feedback label.opt { display: block; margin-top: 8px; font-size: 13px; line-height: 1.6; }
+    .ref-picks { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 7px; }
+    .review-feedback .ref-pick { display: inline-flex; gap: 3px; align-items: center; padding: 3px 8px; border: 1px solid #c8d3c8; border-radius: 999px; background: #fff; font-size: 12px; }
+    .feedback-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+    .review-status { min-height: 24px; margin: 10px 0 0 !important; color: #174c3d; font-weight: 600; }
+    .not-understood { margin-left: 5px; padding: 1px 8px; border: 1px solid #d8c397; border-radius: 999px; background: #fff7e4; color: #784514; font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap; }
+    .not-understood:hover { background: #f8ebc7; }
+    @media print { .not-understood { display: none; } }
+    @media (max-width: 600px) {
+      .review-doc { margin-top: 18px; padding: 0 12px; }
+      .review-hero { padding: 20px; }
+      .review-hero h1 { font-size: 27px; }
+      .review-block { padding: 18px; }
+    }
+  </style>
+</head>
+<body class="review-page">
+<div style="background:#0d3037;color:#f1c987;padding:9px 16px;font:14px/1.6 'Microsoft YaHei','PingFang SC',sans-serif;text-align:center"><a href="../" style="color:#f1c987;text-decoration:none">← 返回「同构坍缩 · 公共审阅站」</a></div>
+
+  <main class="review-doc">
+    <header class="review-hero">
+      <div class="eyebrow">先看数字之前 · 公共审阅</div>
+      <h1>普通人审阅 AI 模型的十二个问题</h1>
+      <p><strong>先别问“模型多准”，先问它站在谁一边。</strong> 这份清单不是民主本身，只是把最容易被数字藏掉的问题摆到桌面上。它先审我们自己的模型台。</p>
+      <p class="review-note"><strong>这是 2026-12-19 的静态公开存档。</strong>原页里的“提交给邀请人”依赖运行在邀请人电脑上的本地服务，静态网页不能代收。文中的反馈数量是 2026-12-17 的历史记录；页面底部的表单现在只做“保存在本机并导出”，请把导出的文字发给邀请你的人。</p>
+    <p class="review-note"><strong>哪一句看不懂，那不是你笨，是我们没写清楚。</strong> 把题号写进页面最下面的反馈框即可。如果你只有一分钟，先看第 1、4、10 题：谁出钱、谁担代价、错了找谁。</p>
+      <a class="btn btn-ghost" href="index.html#public-review-entry">← 返回模型台</a>
+    </header>
+
+    <section class="review-block">
+      <h2>一、目的与权力（先问这个，再看准确率）</h2>
+      <ol start="1">
+        <li><strong>谁请人来做这个模型？谁出钱？谁能让它改？</strong> 花钱的、使用的、被评价的，是不是同一批人？</li>
+        <li><strong>它会决定谁的什么事？</strong> 招人、贷款、看病、看什么内容、在学校里评什么？谁被它拒绝，却不知道该找谁？</li>
+        <li><strong>不想被它管的人，真的能走开吗？</strong> 不是屏幕上点“我同意”或“不用了”就算。如果不用它，还有别的工作、别的地方能办事、别的机会说话吗？</li>
+      </ol>
+    </section>
+
+    <section class="review-block">
+      <h2>二、代价落在谁身上</h2>
+      <ol start="4">
+        <li><strong>出错了、等久了、要重新办，谁付这些时间和麻烦？</strong> 别只算总损失，请把每一笔写成“谁付”。外包、派遣、层层转包时，各层的抽成、罚款、保险、装备钱最后谁出？每一笔都“合规”，加起来还能活吗？</li>
+        <li><strong>算账时漏了谁、漏了什么？</strong> 找工作的人等的时间、被误伤的人受的委屈、给数据贴标签和做审核的人付出的劳动、电和水、修设备的人熬的夜。</li>
+        <li><strong>“什么时候算过、多怕出错”，这条线是谁画的？</strong> 比如错收一个人和漏掉一个人，各算多少分？这个换算谁定的：研究员的假设、老板的偏好，还是受影响的人一起定的？能不能改、由谁改？</li>
+      </ol>
+    </section>
+
+    <section class="review-block">
+      <h2>三、数据和证据</h2>
+      <ol start="7">
+        <li><strong>这些数据从哪来？能代表谁？谁没被算进去？</strong> 是编出来的、以前留下的，还是现场收的？别把“编出来的情形”说成某个真实人群的样子。如果请人贴标签、清数据、打分或审核，他们拿多少钱、心里难受时有人管吗、不满意能找谁说？</li>
+        <li><strong>这个百分比到底怎么算？</strong> “误接受”就是不该收的收了。分子是这种错收，分母是“所有收了的”还是“所有来试的”？“本该认成同一件，却被拒了”里面有没有算超时？说“0%”时，一共试了多少次、最多可能有多少错？</li>
+        <li><strong>换一群人、换一个地方、换一个时间，还成立吗？</strong> 会不会只是这批人碰巧如此？是不是试了很多道门槛，挑了最好看的那组？样本有多大？换群人或换场景还成立吗？这些风险有没有被一句“随机波动”盖住？</li>
+      </ol>
+    </section>
+
+    <section class="review-block">
+      <h2>四、纠错与申诉</h2>
+      <ol start="10">
+        <li><strong>它错了，受影响的人找谁？</strong> 有没有人能重新看一遍？多久有回复？没解决还有别的路、有补偿吗？它拒绝你的理由，能让你看懂吗？</li>
+        <li><strong>谁负责发现错误、改掉错误？</strong> 不是嘴上说“欢迎提意见”，而是有没有不靠开发团队自己查的人？有没有留下处理过程、改过哪些版本、能不能先停用或回到上一版？掌握证据更多的一方应多说明，不能让普通人自己证明。</li>
+        <li><strong>叫“伙伴”有什么证据？</strong> 受影响的人有没有参与定标准？有没有权否掉某些用法？能不能收回同意？或者只是开发者和模型之间说得好听？</li>
+      </ol>
+    </section>
+
+    <section class="review-block">
+      <h2>拿这套问题审我们自己：模型台的缺口</h2>
+      <ul>
+        <li><strong>真实受益者/受影响者几乎没有参与。</strong> 到今天仍主要是我们定义问题、设阈值，最多请你来审。不能把“我们很注意”当作参与。</li>
+        <li><strong>有代价说明，没有申诉制度。</strong> 这个模型台没有真实招聘或审核部署，因此没人能对“我实际被拒绝了”提起复核。</li>
+        <li><strong>数据来源比早期清楚，但人的数据仍是别人的生活。</strong> 评论样本是非概率 pilot；没有用它们拟合参数，也不应把评论区当“民心”。</li>
+        <li><strong>可运行 ≠ 可问责。</strong> 本地计算、可复算、公开报告是条件，不是民主本身。谁有权改默认参数、谁解释结果，仍是权力问题。</li>
+        <li><strong>连入口都不稳定。</strong> 以前公网临时隧道会过期；现在这些页面搬到了固定入口，但这个承诺仍需要持续维护。</li>
+      </ul>
+    </section>
+
+    <section class="review-block review-next">
+      <h2>下一步（当前仍只是计划）</h2>
+      <ol>
+        <li>把这份清单放回模型台入口（已完成的第一小步）。</li>
+        <li>邀请至少几位非技术的人（学生、劳动者、照护者）来挑错；记录他们问了什么、哪一条我们答不出来。</li>
+        <li>如果他们的问题改变了指标、默认值或停止条件，要留版本记录；如果没有改变，不要装成“参与了”。</li>
+        <li>不接受“AI 已经给普通人用了”就等于完成参与。<strong>可质疑、可拒绝、可退出、可追责，才是伙伴关系的最小门槛。</strong></li>
+      </ol>
+      <p class="review-note"><strong>历史记录（2026-12-17 19:42，之后没有更新）：</strong>已收到 3 条表单反馈（记录不能判断是否同一人）：12:20 的两条中，一条说“那个fp看不懂”，另一条答“有”；19:42 收到一条未勾题号的匿名意见：“编写AI的人需要受到问责与监督，这样才能确保AI输出的结果是否可控与信任”。这里仍只有作者自审和很初步的反馈，**不能**当作完成多人的参与式审阅，也不能充当民意或“群众已经同意”。我们已按第一条反馈改写第 9 问里的 FP/TP。</p>
+    </section>
+    <section class="review-block review-feedback" id="feedback">
+      <h2>写下你的话</h2>
+      <p>不用答完 12 题，也不考你。可以只说：哪一条像人话、哪一条看不懂、哪一条不同意、漏掉了什么。请别写别人的隐私，也尽量不写可识别身份的信息。</p>
+      <p class="review-note"><strong>第一条反馈已经改了一处：</strong>有人写“那个fp看不懂”。第 9 问原来用了没解释的 FP/TP，现在已补上“错接受的对”“正确接受的对”的说明。谢谢你指出——这就是这份清单该被这样挑错。</p>
+      <form id="reviewForm" novalidate>
+        <fieldset style="border:0;padding:0;margin:0;">
+          <legend style="font-weight:600;">最想追问的题号（可多选）</legend>
+          <div class="ref-picks" id="refPicks"></div>
+        </fieldset>
+        <label class="field-label" for="feedbackText">你的意见</label>
+        <textarea id="feedbackText" name="text" rows="7" maxlength="4000" required placeholder="例如：第 8 条的分母我看不懂；第 12 条我有不同意见；我觉得你们漏了……"></textarea>
+        <label class="opt"><input type="checkbox" id="anonShow"> 我愿意让这段话匿名出现在审阅记录里（可选，不会公开显示姓名）</label>
+        <label class="opt"><input type="checkbox" id="feedbackConsent" required> 我知道点“保存我的反馈”不会把它自动交给作者：文字只保存在我正在用的浏览器里。我还需要复制或下载它，发给邀请我的人。</label>
+        <div class="feedback-actions">
+          <button class="btn btn-primary" type="submit" id="feedbackSubmit">保存我的反馈</button>
+          <button class="btn" type="button" id="copyFeedback">复制我的反馈</button>
+          <button class="btn btn-ghost" type="button" id="downloadFeedback">下载 .txt</button>
+        </div>
+        <p class="review-status" id="reviewStatus" role="status" aria-live="polite"></p>
+        <p class="review-note">页面不会自动上传。点“保存我的反馈”后，文字只保存在你正在用的浏览器里；本站是静态网页，没有后台，也没有任何接口能替你把反馈交给作者。请点“复制我的反馈”或“下载 .txt”，把文字发给邀请你的人。请不要写别人的隐私。</p>
+      </form>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const form = document.getElementById('reviewForm');
+      const textEl = document.getElementById('feedbackText');
+      const consentEl = document.getElementById('feedbackConsent');
+      const anonEl = document.getElementById('anonShow');
+      const statusEl = document.getElementById('reviewStatus');
+      const picks = document.getElementById('refPicks');
+      for (let i = 1; i <= 12; i++) {
+        const label = document.createElement('label');
+        label.className = 'ref-pick';
+        const box = document.createElement('input');
+        box.type = 'checkbox'; box.name = 'refs'; box.value = String(i);
+        label.appendChild(box); label.appendChild(document.createTextNode(String(i)));
+        picks.appendChild(label);
+      }
+      const questionItems = [...document.querySelectorAll('.review-block:not(.review-next):not(.review-feedback) > ol > li')];
+      questionItems.forEach((li, index) => {
+        const number = index + 1;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'not-understood';
+        btn.textContent = '这句没看懂';
+        btn.setAttribute('aria-label', '第' + number + '题：这句没看懂，把题号写进反馈框');
+        btn.addEventListener('click', () => {
+          const phrase = '第' + number + '题：这句没看懂。';
+          if (!textEl.value.includes(phrase)) textEl.value = (textEl.value.trim() ? textEl.value.trim() + '\n' : '') + phrase;
+          const box = form.querySelector('input[name="refs"][value="' + number + '"]');
+          if (box) box.checked = true;
+          statusEl.textContent = '已把第' + number + '题“没看懂”写进下面的反馈框；还没保存，你可以补充哪里不懂，再自己点保存。';
+          textEl.focus({ preventScroll: true });
+          document.getElementById('feedback').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        li.appendChild(document.createTextNode(' '));
+        li.appendChild(btn);
+      });
+      function selectedRefs() { return [...form.querySelectorAll('input[name="refs"]:checked')].map(x => Number(x.value)); }
+      function message() {
+        const refs = selectedRefs();
+        return '《普通人审阅 AI 模型的十二个问题》反馈' +
+          (refs.length ? '\n最想追问：第 ' + refs.join('、') + ' 条' : '') +
+          '\n\n' + (textEl.value.trim() || '（还没有写内容）');
+      }
+      document.getElementById('copyFeedback').addEventListener('click', async () => {
+        const data = message();
+        try { await navigator.clipboard.writeText(data); statusEl.textContent = '已复制。请粘贴到微信/聊天里发给邀请人。'; }
+        catch { textEl.select(); document.execCommand('copy'); statusEl.textContent = '已尝试复制；如果没有成功，请选中文字手动复制。'; }
+      });
+      document.getElementById('downloadFeedback').addEventListener('click', () => {
+        const blob = new Blob([message()], { type: 'text/plain;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = 'review_feedback.txt'; a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 500);
+        statusEl.textContent = '已把反馈文本保存为文件；请把这个文件发给邀请人。';
+      });
+      const LOCAL_FEEDBACK_KEY = 'iso_public_review_feedback_v1';
+      function saveLocal(rec) {
+        try {
+          const old = JSON.parse(localStorage.getItem(LOCAL_FEEDBACK_KEY) || '[]');
+          if (!Array.isArray(old)) throw new Error('记录格式异常');
+          old.unshift(rec);
+          localStorage.setItem(LOCAL_FEEDBACK_KEY, JSON.stringify(old));
+          return true;
+        } catch (e) { return false; }
+      }
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (!textEl.value.trim()) { statusEl.textContent = '请先写下一点内容。'; textEl.focus(); return; }
+        if (!consentEl.checked) { statusEl.textContent = '请先勾选：我知道这段文字只保存在本机，需要我自己发给邀请人。'; consentEl.focus(); return; }
+        const now = new Date();
+        const id = 'FB-' + now.toISOString().replace(/[-:TZ.]/g, '').slice(0, 14);
+        const rec = { id, created_at: now.toISOString(), refs: selectedRefs(), text: textEl.value.trim(), anonymous_display: anonEl.checked, saved_in: 'browser-localStorage' };
+        const ok = saveLocal(rec);
+        if (ok) {
+          statusEl.textContent = '已保存到本机：' + id + '。还没有发给作者——请点“下载 .txt”或“复制我的反馈”，把它发给邀请你的人。';
+        } else {
+          statusEl.textContent = '这个浏览器不允许本机保存。请点“下载 .txt”或“复制我的反馈”，别丢文字。';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Isomorphism Collapse V1–V3 本地参数化模型工作台：可输入 N、h、噪声、伪同构率与挑战次数并现场计算；离线可打开。">
+  <title>Isomorphism Collapse · V1–V3 参数化模型工作台</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div style="background:#0d3037;color:#f1c987;padding:9px 16px;font:14px/1.6 'Microsoft YaHei','PingFang SC',sans-serif;text-align:center"><a href="../" style="color:#f1c987;text-decoration:none">← 返回「同构坍缩 · 公共审阅站」</a></div>
+
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <div class="sticky-shell" id="top">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" role="presentation">
+            <circle cx="9" cy="22" r="4.5"></circle>
+            <circle cx="34" cy="9" r="4.5"></circle>
+            <circle cx="34" cy="35" r="4.5"></circle>
+            <path d="M13 20.5 30 10.5M13 23.5 30 33.5M34 13.5v17"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-kicker">ISOMORPHISM COLLAPSE · MODEL WORKBENCH</div>
+          <div class="brand-title">V1–V3 参数化模型工作台</div>
+        </div>
+      </div>
+
+      <nav class="view-tabs" role="tablist" aria-label="一键切换视图">
+        <button class="view-tab is-active" type="button" role="tab" aria-selected="true" data-view="lab">模型台</button>
+        <button class="view-tab" type="button" role="tab" aria-selected="false" data-view="overview">总览</button>
+        <button class="view-tab" type="button" role="tab" aria-selected="false" data-view="v1">V1</button>
+        <button class="view-tab" type="button" role="tab" aria-selected="false" data-view="v2">V2</button>
+        <button class="view-tab" type="button" role="tab" aria-selected="false" data-view="v3">V3</button>
+      </nav>
+
+      <div class="top-badges" aria-label="页面属性">
+        <span>离线可开</span>
+        <span>可编辑 · 本地计算</span>
+      </div>
+    </header>
+
+    <div class="boundary-strip" role="note" aria-label="页面固定边界声明">
+      <span class="boundary-tag">边界声明</span>
+      <span class="boundary-text" id="boundary-text">学生预实验框架；可复现、可证伪、可审计；机制可观察，参数不普适；不是P=NP证明；不是硬件实测；不是央视新闻印证；不外推社会/军事；软著申请中/审核中。</span>
+    </div>
+  </div>
+
+  <main id="main" class="page-shell">
+
+    <!-- ===================== MODEL LAB ===================== -->
+    <section class="module module-lab" id="lab" data-module="lab" aria-labelledby="lab-title">
+      <div class="module-head">
+        <div>
+          <div class="eyebrow">INTERACTIVE MODEL LAB · LOCAL COMPUTE</div>
+          <h2 id="lab-title">输入参数，现场推演</h2>
+        </div>
+        <span class="module-chip chip-gold">可编辑 · 可复算 · 本地运行</span>
+      </div>
+      <p class="section-lede">
+        这里是<strong>模型工作台</strong>，不是只读的结论页：改一个参数，结果会重算。
+        <strong>V1</strong> 在浏览器里实时跑接口层合成模型；<strong>V2</strong> 提供污染模型的轻量复算；
+        <strong>V3</strong> 是已测曲线的读数器（真实嵌入不在这里重训）。
+        页面下方仍保留原实验证据与来源，方便对照“模型推演”与“已存档结果”。
+      </p>
+      <div class="lab-boundary">
+        <strong>怎么读结果：</strong>
+        现场推演是你当前输入下的模型计算，不自动等于原实验表中的某一格；V1 的“秒”仍是合成时钟，不是真实 CPU/GPU 时延。
+        V2 是独立随机流的轻量近似复算，V3 是既有实测读数，均不可外推到其他数据或真实场景。
+      </div>
+      <aside class="review-entry" id="public-review-entry" aria-labelledby="review-entry-title">
+        <div>
+          <div class="eyebrow">BEFORE THE NUMBERS</div>
+          <h3 id="review-entry-title">先别问“模型多准”，先问它站在谁一边</h3>
+          <p>这份工作台展示的是模型与证据，不是民意；至今没有经过真实劳动者或受影响者的参与式审查。我们把自己也放进十二个问题里。</p>
+        </div>
+        <a class="btn btn-primary review-link" href="review.html" id="publicReviewLink">打开《普通人的十二个问题》→</a>
+      </aside>
+      <section class="mapping-ledger" id="mapping-ledger" aria-labelledby="mapping-ledger-title">
+        <div class="mapping-head">
+          <div>
+            <div class="eyebrow">REAL DATA → PARAMETERS</div>
+            <h3 id="mapping-ledger-title">参数来源台账：真实数据接入了哪一步？</h3>
+          </div>
+          <span class="badge badge-lab-warn">只接入 V3 自身 · V1/V2 未拟合</span>
+        </div>
+        <p class="mapping-lede"><strong>结论先说：</strong>V3 的实测曲线读数是真实的 AG News/MiniLM 存档；V1、V2 的默认阈值、噪声、伪同构比例、成本常量和合成时钟都<strong>不是</strong>从这批真实数据拟合出来的。唯一可直接带入的接口是“把 V3 当前查到的校准阈值 θ 填进 V2 的 threshold”，但它只是同名参数的类比情景，不是统计校准，也不是同一特征空间。<strong>评论 pilot 只用于提出问题/决定展示哪些指标和可选情景；没有用于估计默认参数、λ 或任何阈值。</strong></p>
+        <div class="table-scroll repeat-scroll">
+          <table class="repeat-table mapping-table" id="parameterProvenanceTable" aria-label="真实数据到模型参数的来源与映射状态">
+            <thead><tr><th>参数 / 读数</th><th>当前值</th><th>实际来源</th><th>映射状态</th></tr></thead>
+            <tbody>
+              <tr><td>B站/抖音评论 pilot（186条 → 136条相对实质）</td><td>问题线索 / 指标设计</td><td>目的性、非概率样本；无 outcome 标签；只提示“谁承担错误/入门阶梯”等可检验问题。</td><td><b>未用于拟合参数</b>；不是模型校准数据，也不是总体比例。</td></tr>
+              <tr><td>V3 校准阈值 θ</td><td><b>0.685</b></td><td>AG News 训练曲线满足 precision≥80% 的网格点；留出集只评估这一个固定 θ。</td><td><b>已接入 V3</b></td></tr>
+              <tr><td>V2 组 B 相似度阈值</td><td>0.85（默认）</td><td>V2 原始合成实验的默认阈值，与 V3 的 θ 不是同一空间。</td><td><button type="button" class="btn mapping-transfer" id="v2ApplyV3Theta">把 V3 当前 θ 填入 V2 阈值</button><br><span class="fine-print">可选类比；会切到 V2 并重算，不写入存档。</span></td></tr>
+              <tr><td>V2 jitterSigma / advFraction</td><td>0.05 / 0.05</td><td>V2 原始合成设定的污染情景（再加 heavyTail 等开关），没有从真实标注/嵌入误差估计。</td><td>未接入：情景假设</td></tr>
+              <tr><td>V1 h / noise / pseudo</td><td>0.50 / 0 / 0（默认）</td><td>V1 的接口参数；用户可在表单里当情景输入。</td><td>未接入：情景输入，不是测量结果</td></tr>
+              <tr><td>V1 c0, c1, κ, H0, pTrue, pPseudo, stepsPerSec</td><td>见 V1 模型/高级字段</td><td>项目模型常数与成本假设（例如合成时钟 1,000,000 步/秒），不是硬件计时。</td><td>未接入：建模假设</td></tr>
+              <tr><td>V1 h* / h_to / k_min</td><td>.9923 / .3822 / 14（N=64）</td><td>由 V1 解析式在洁净 s=h 下导出。</td><td>解析推导，非真实数据拟合</td></tr>
+              <tr><td>V3 游走、q_c、跨维、代价曲线</td><td>见 V3 面板</td><td>已存档的 AG News/MiniLM 量测与曲线；非本页重训。</td><td>真实数据读数（仅 V3）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine-print" id="mappingLedgerStatus" aria-live="polite">默认没有 V3→V1/V2 数值拟合；点击“填入”只会改变 V2 的 threshold 并标为自定义情景。真实数据里能直接映射到 V1/V2 的参数目前不存在。</p>
+      </section>
+
+      <div class="lab-tabs" role="tablist" aria-label="模型工作台分组">
+        <button class="lab-tab is-active" type="button" role="tab" aria-selected="true" data-lab-tab="v1">V1 · 接口层成本模型</button>
+        <button class="lab-tab" type="button" role="tab" aria-selected="false" data-lab-tab="v2">V2 · 污染失效模型</button>
+        <button class="lab-tab" type="button" role="tab" aria-selected="false" data-lab-tab="v3">V3 · 实测曲线读数</button>
+      </div>
+
+      <!-- V1 MODEL -->
+      <section class="lab-panel" data-lab-panel="v1" aria-label="V1 可输入参数模型">
+        <div class="lab-layout">
+          <form class="lab-controls" id="v1LabForm">
+            <div class="preset-row" aria-label="载入 V1 情景">
+              <span class="preset-label">载入情景</span>
+              <button type="button" class="preset-chip" data-v1-preset="baseline">干净基线</button>
+              <button type="button" class="preset-chip" data-v1-preset="wall">超时墙</button>
+              <button type="button" class="preset-chip" data-v1-preset="reverse">反转区间</button>
+              <button type="button" class="preset-chip" data-v1-preset="negative">负例穿透</button>
+            </div>
+            <div class="model-field-grid">
+              <label class="model-field" for="labN"><span>N · 节点数 / 任务规模</span><input id="labN" name="labN" type="number" min="1" max="512" step="1" value="64" required></label>
+              <label class="model-field" for="labH"><span>h · 目标同构度（0–1）</span><input id="labH" name="labH" type="number" min="0.05" max="0.999" step="0.01" value="0.50" required></label>
+              <label class="model-field" for="labNoise"><span>噪声 σ · 逐坐标高斯</span><input id="labNoise" name="labNoise" type="number" min="0" max="0.5" step="0.01" value="0" required></label>
+              <label class="model-field" for="labPseudo"><span>伪同构率（0–1，0.05 = 5%）</span><input id="labPseudo" name="labPseudo" type="number" min="0" max="1" step="0.01" value="0" required></label>
+              <label class="model-field" for="labReplicas"><span>复制组数 R · 每节点序列</span><input id="labReplicas" name="labReplicas" type="number" min="1" max="128" step="1" value="64" required></label>
+              <label class="model-field" for="labK"><span>挑战次数 k · 每次检查独立</span><input id="labK" name="labK" type="number" min="0" max="64" step="1" value="4" required></label>
+            </div>
+            <details class="advanced-fields">
+              <summary>高级：概率 / 成本常数 / 超时 / 维度 / 随机种子</summary>
+              <div class="model-field-grid three">
+                <label class="model-field" for="labTimeout"><span>超时（合成秒）</span><input id="labTimeout" name="labTimeout" type="number" min="1" max="3600" step="1" value="60" required></label>
+                <label class="model-field" for="labStepsPerSec"><span>合成时钟（步/秒）</span><input id="labStepsPerSec" name="labStepsPerSec" type="number" min="1" max="100000000" step="1" value="1000000" required></label>
+                <label class="model-field" for="labCheckCost"><span>每次挑战成本（步）</span><input id="labCheckCost" name="labCheckCost" type="number" min="0" max="1000000" step="1" value="128" required></label>
+                <label class="model-field" for="labPTrue"><span>真实映射单次通过率</span><input id="labPTrue" name="labPTrue" type="number" min="0.01" max="1" step="0.001" value="0.998" required></label>
+                <label class="model-field" for="labPPseudo"><span>伪同构单次通过率</span><input id="labPPseudo" name="labPPseudo" type="number" min="0.01" max="1" step="0.01" value="0.80" required></label>
+                <label class="model-field" for="labC0"><span>成本常数 c₀</span><input id="labC0" name="labC0" type="number" min="0" max="100000" step="0.1" value="32" required></label>
+                <label class="model-field" for="labC1"><span>成本常数 c₁</span><input id="labC1" name="labC1" type="number" min="0" max="100000" step="0.1" value="4" required></label>
+                <label class="model-field" for="labKappa"><span>多项式项系数 κ</span><input id="labKappa" name="labKappa" type="number" min="0" max="10" step="0.01" value="0.25" required></label>
+                <label class="model-field" for="labH0"><span>搜索熵系数 H₀</span><input id="labH0" name="labH0" type="number" min="0" max="10" step="0.01" value="0.35" required></label>
+                <label class="model-field" for="labDim"><span>特征维度 D</span><input id="labDim" name="labDim" type="number" min="2" max="512" step="1" value="96" required></label>
+                <label class="model-field" for="labSeed"><span>随机种子</span><input id="labSeed" name="labSeed" type="number" min="1" max="4294967295" step="1" value="20261216" required></label>
+              </div>
+            </details>
+            <div class="lab-actions">
+              <button class="btn btn-primary" type="submit" id="v1LabRun">运行 V1 推演</button>
+              <button class="btn btn-ghost" type="button" id="v1LabReset">恢复默认</button>
+              <button class="btn btn-ghost" type="button" id="v1LabDownload" disabled>下载本次 JSON</button>
+            </div>
+            <p class="form-error" id="v1LabError" role="alert" aria-live="polite"></p>
+            <p class="lab-help">停止规则同 V1：单次模型时间 &gt; 超时即停止该单元；尝试 ≥200 次后每 20 次检查一次，误接受率 &gt;5% 即停止。两种方法看同一节点流；V1 每节点有固定的模型校验结果。</p>
+          </form>
+
+          <div class="lab-results">
+            <div class="lab-result-head">
+              <h3>V1 现场推演</h3>
+              <span class="badge" id="v1LabTag">等待输入</span>
+            </div>
+            <p class="lab-summary" id="v1LabSummary" aria-live="polite">设置参数后点击“运行 V1 推演”。</p>
+            <div class="lab-kpis lab-diagnostics" id="v1LabDiagnostics" aria-live="polite"></div>
+            <div class="method-pair" id="v1LabMethods" aria-live="polite"></div>
+            <p class="lab-compute" id="v1LabCompute"></p>
+          </div>
+        </div>
+        <p class="fine-print">V1 浏览器模型只使用这里的输入与下列公式：T_brute = c₀ + c₁·N + N²·2^min(H₀·N·(1−s),60)；T_verify = c₀ + c₁·N + N²·(1+κ·(1−s)) + k·checkCost。噪声会改变观测同构度 s；模型时间不是实测。</p>
+
+        <section class="phase-section" aria-labelledby="v1-phase-title">
+          <div class="phase-head">
+            <div>
+              <div class="eyebrow">ANALYTIC PARAMETER SCAN</div>
+              <h3 id="v1-phase-title">参数扫描：谁更省时？谁先撞墙？</h3>
+            </div>
+            <span class="badge badge-readonly">固定当前成本常数与 k</span>
+          </div>
+          <p class="phase-lede">自动扫 <code>h</code> 与 <code>N</code> 的洁净解析地图（<code>s=h</code>，无噪声、无停止）。<strong>V</strong> = 校验器更省时，<strong>B</strong> = 暴力更省时，<strong>T</strong> = 暴力超过当前超时线。绿色/金色/红色只是模型分区，不是实测结论。</p>
+          <div class="table-scroll phase-scroll">
+            <table class="phase-table" id="v1PhaseMap" aria-label="V1 洁净解析参数扫描图"></table>
+          </div>
+          <p class="fine-print">地图跟随当前 <code>k</code>、<code>checkCost</code>、<code>c₀</code>、<code>c₁</code>、<code>κ</code>、<code>H₀</code>、超时和合成时钟重算；噪声会降低观测 s，实际结果以“运行 V1 推演”的现场抽样为准。每格时间是模型推算，不是硬件实测。</p>
+        </section>
+      </section>
+
+      <!-- V2 MODEL -->
+      <section class="lab-panel" data-lab-panel="v2" aria-label="V2 污染模型轻量复算" hidden>
+        <div class="lab-layout">
+          <form class="lab-controls" id="v2LabForm">
+            <div class="preset-row">
+              <label class="preset-label" for="v2Preset">载入预设</label>
+              <select id="v2Preset" class="preset-select" aria-label="V2 预设场景">
+                <option value="naive">naive · 重尾 + 5% 伪同构 + 5% 抖动</option>
+                <option value="clean">clean · 干净基线</option>
+                <option value="tail_adv">tail_adv · 重尾 + 伪同构</option>
+                <option value="avg_only">avg_only · 时间平均 m=8</option>
+                <option value="robust">robust · 时间平均 + k=12 挑战</option>
+                <option value="custom">custom · 自定义参数</option>
+              </select>
+            </div>
+            <div class="model-field-grid">
+              <label class="model-field" for="v2Sigma"><span>抖动 σ · 逐坐标高斯</span><input id="v2Sigma" name="v2Sigma" type="number" min="0" max="0.3" step="0.005" value="0.05" required></label>
+              <label class="model-field" for="v2M"><span>时间平均 m · 独立观测数</span><input id="v2M" name="v2M" type="number" min="1" max="64" step="1" value="1" required></label>
+              <label class="model-field" for="v2K"><span>挑战次数 k</span><input id="v2K" name="v2K" type="number" min="1" max="32" step="1" value="4" required></label>
+              <label class="model-field" for="v2Adv"><span>伪同构比例（0.05 = 5%）</span><input id="v2Adv" name="v2Adv" type="number" min="0" max="0.3" step="0.01" value="0.05" required></label>
+              <label class="model-field" for="v2GroupB"><span>组 B 候选对数（抽样）</span><input id="v2GroupB" name="v2GroupB" type="number" min="100" max="1500" step="1" value="1200" required></label>
+              <label class="model-field" for="v2Seed"><span>随机种子</span><input id="v2Seed" name="v2Seed" type="number" min="1" max="4294967295" step="1" value="20261211" required></label>
+            </div>
+            <label class="model-check"><input id="v2Heavy" name="v2Heavy" type="checkbox" checked><span>重尾家族（Pareto 家族规模 + Beta 保真度）</span></label>
+            <p class="fine-print">保真度分布随开关切换，和原脚本一致：勾选重尾用 Beta(a,b) 并映射到 [0.08, 1.20]；取消勾选用 Uniform[0.12, 0.65]。</p>
+            <details class="advanced-fields">
+              <summary>高级：尾部 / 任务规模 / 成本常数</summary>
+              <div class="model-field-grid three">
+                <label class="model-field" for="v2TailAlpha"><span>Pareto α</span><input id="v2TailAlpha" name="v2TailAlpha" type="number" min="1.1" max="10" step="0.1" value="2.5" required></label>
+                <label class="model-field" for="v2EtaA"><span>Beta a · 保真度</span><input id="v2EtaA" name="v2EtaA" type="number" min="0.1" max="20" step="0.05" value="0.55" required></label>
+                <label class="model-field" for="v2EtaB"><span>Beta b · 保真度</span><input id="v2EtaB" name="v2EtaB" type="number" min="0.1" max="20" step="0.05" value="2.5" required></label>
+                <label class="model-field" for="v2Threshold"><span>组 B 相似度阈值</span><input id="v2Threshold" name="v2Threshold" type="number" min="0.5" max="0.99" step="0.005" value="0.85" required></label>
+                <label class="model-field" for="v2NMin"><span>任务规模 n 下限</span><input id="v2NMin" name="v2NMin" type="number" min="8" max="512" step="1" value="64" required></label>
+                <label class="model-field" for="v2NMax"><span>任务规模 n 上限</span><input id="v2NMax" name="v2NMax" type="number" min="8" max="512" step="1" value="192" required></label>
+                <label class="model-field" for="v2Budget"><span>超时预算（模型步）</span><input id="v2Budget" name="v2Budget" type="number" min="1000" max="1000000000" step="1000" value="2000000" required></label>
+                <label class="model-field" for="v2ObsCost"><span>每步观测成本（步）</span><input id="v2ObsCost" name="v2ObsCost" type="number" min="0" max="10000" step="1" value="256" required></label>
+                <label class="model-field" for="v2CheckCost"><span>每次挑战成本（步）</span><input id="v2CheckCost" name="v2CheckCost" type="number" min="0" max="10000" step="1" value="128" required></label>
+                <label class="model-field" for="v2PTrue"><span>真实映射单次通过率</span><input id="v2PTrue" name="v2PTrue" type="number" min="0.01" max="1" step="0.001" value="0.998" required></label>
+                <label class="model-field" for="v2PAdv"><span>伪同构单次通过率</span><input id="v2PAdv" name="v2PAdv" type="number" min="0.01" max="1" step="0.01" value="0.8" required></label>
+                <label class="model-field" for="v2PRandom"><span>随机错配单次通过率</span><input id="v2PRandom" name="v2PRandom" type="number" min="0.01" max="1" step="0.01" value="0.5" required></label>
+              </div>
+            </details>
+            <div class="lab-actions">
+              <button class="btn btn-primary" type="submit" id="v2LabRun">运行 V2 轻量复算</button>
+              <button class="btn btn-ghost" type="button" id="v2LabReset">恢复预设</button>
+              <button class="btn btn-ghost" type="button" id="v2LabDownload" disabled>下载本次 JSON</button>
+            </div>
+            <p class="form-error" id="v2LabError" role="alert" aria-live="polite"></p>
+            <p class="lab-help">浏览器用同一套重尾 / 伪同构 / LSH 命中概率 / 成本公式做<strong>轻量复算</strong>，只重抽样组 B；用解析 LSH 命中概率替代逐位签名。它与存档表不会逐位相同，每次改种子都是新抽样。</p>
+            <p class="fine-print"><strong>clean 超时为什么不是 0：</strong>clean 关掉的是抖动、伪同构、重尾，不是关掉随机 LSH 候选命中或挑战抽样（pGenuine=.998⁴≈.9920）。当前 clean 单次（seed 20261211）实际 <strong>7/1200=0.583%</strong> 超时（边界组 6/594、高余量组 1/606），95% Wilson CI 0.283%–1.199%。同构对未接受共 27/1200=2.25%：其中 7 个超时，20 个非超时未接受。0% 误接受率也应带上限（n=1200 →≤0.249%）。</p>
+          </form>
+
+          <div class="lab-results">
+            <div class="lab-result-head">
+              <h3>V2 现场复算</h3>
+              <span class="badge" id="v2LabTag">等待运行</span>
+            </div>
+            <p class="lab-summary" id="v2LabSummary" aria-live="polite">选择预设或改参数后，点击“运行 V2 轻量复算”。</p>
+            <div id="v2LabCompareWrap" class="lab-compare-wrap" hidden>
+              <div class="lab-subhead">已存档预设 <span id="v2LabPresetName">naive</span> · 原实验组 B</div>
+              <div class="lab-compare" id="v2LabCompare"></div>
+            </div>
+            <div class="lab-subhead">本次复算 · 独立随机流</div>
+            <div class="lab-kpis" id="v2LabKpis" aria-live="polite"></div>
+            <p class="lab-compute" id="v2LabCompute"></p>
+          </div>
+        </div>
+        <div class="lab-boundary v2-discrepancy-note" id="v2LightweightDisclosure">
+          <strong>轻量近似不是“只是随机波动”：</strong>1000 个种子的对照（原 Python 与浏览器各 1000，naive）中，两者的候选率均值接近（55.019% vs 55.117%），但浏览器用<strong>解析 LSH 命中概率</strong>替代逐次随机签名，压低了种子间方差：候选率 SD 2.108pp → 1.527pp，接受率 SD 2.093pp → 1.542pp。因为“接受率≈50%”正是中位成本的跳变边界，高成本种子明显更多（中位成本>10万的 seed：85 vs 37 个）；中位成本均值 55,037 vs 43,001 步。**这是近似机制的方差效应，不是已证明的均值偏差。**因此存档单种子与现场单种子的差别不能只报“随机波动”，也不要把中位成本尾部当精确点估计。详见 `analysis/round8_v2_naive_discrepancy_1000.md`。
+        </div>
+
+        <section class="repeat-section" aria-labelledby="v2-repeat-title">
+          <div class="phase-head">
+            <div>
+              <div class="eyebrow">MONTE CARLO REPEATABILITY</div>
+              <h3 id="v2-repeat-title">多种子复跑：这次差多少，是随机的吗？</h3>
+            </div>
+            <div class="repeat-controls">
+              <label class="repeat-count" for="v2RepeatB">种子数 B
+                <input id="v2RepeatB" type="number" min="3" max="10" step="1" value="5">
+              </label>
+              <button type="button" class="btn" id="v2RepeatRun">用当前参数复跑</button>
+              <button type="button" class="btn btn-ghost" id="v2RepeatDownload" disabled>下载多批 JSON</button>
+            </div>
+          </div>
+          <p class="repeat-summary" id="v2RepeatSummary" aria-live="polite">设置种子数 B（3–10）后点击；将用当前 V2 表单参数连续跑 B 个种子，展示均值、种子间 SD 与全距。</p>
+          <p class="form-error" id="v2RepeatError" role="alert" aria-live="polite"></p>
+          <div class="table-scroll repeat-scroll">
+            <table class="repeat-table" id="v2RepeatTable" aria-label="V2 多种子复跑结果"></table>
+          </div>
+          <p class="fine-print">种子从当前 seed 起连续取 B 个；每个种子都会重新生成种群、抖动、LSH 与挑战抽样。B 次多批只估计该轻量模型的随机运行间波动，不是对真实系统、其他数据或总体概率的保证；存档仍是单次实现。</p>
+        </section>
+        <section class="phase-section strata-section" aria-labelledby="v2-strata-title">
+          <div class="phase-head">
+            <div>
+              <div class="eyebrow">SYNTHETIC STRATUM STRESS TEST</div>
+              <h3 id="v2-strata-title">分层压力测试：平均值藏住了谁？</h3>
+            </div>
+            <span class="badge badge-readonly">合成分层 · 非人群标签</span>
+          </div>
+          <p class="phase-lede">把当前 V2 复算的组 B 按<strong>生成时的洁净同构度 s_clean</strong>分层：<strong>边界低余量</strong> <code>[θ, θ+0.05)</code> 与<strong>高余量</strong> <code>≥θ+0.05</code>，并对照整组。目的是看整体的误接受率是否掩盖了“离门槛更近的合格对更容易被拒”。它不是岗位、学历、年龄或“入门/资深”的真实人口分组；把它类比到评论里的“入门者”，只是待检验的假设。</p>
+          <div class="table-scroll repeat-scroll">
+            <table class="repeat-table strata-table" id="v2StrataTable" aria-label="V2 按同构余量分层的合成压力测试"></table>
+          </div>
+          <p class="repeat-summary" id="v2StrataSummary" aria-live="polite"></p>
+          <p class="fine-print">分层由当前单次复算的生成真值 s_clean 定义；边界窗固定宽 0.05（若用户改阈值 θ 会相应移动）。同构对接受率 = correct / same_count（含候选丢失）、同构对未接受率 = 1−该值；非同类误接受率 = false_accepts / invalid_count。都是轻量合成模型的描述，不是真实招聘/审核数据，也不是总体概率。</p>
+        </section>
+      </section>
+
+      <!-- V3 QUERY -->
+      <section class="lab-panel" data-lab-panel="v3" aria-label="V3 实测曲线读数" hidden>
+        <div class="v3-query-grid">
+          <article class="lab-query-card">
+            <div class="lab-query-head"><span class="query-index">01</span><h3>阈值—覆盖率—条件误接受</h3></div>
+            <label class="model-field" for="v3LabThreshold"><span>余弦阈值 θ（0.05–0.90，已测网格 0.005）</span><input id="v3LabThreshold" type="number" min="0.05" max="0.90" step="0.005" value="0.685"></label>
+            <div class="query-output" id="v3LabThresholdOut" aria-live="polite"></div>
+            <p class="fine-print">吸附到最近已测阈值；读取 <code>threshold.train_curve</code>（训练集，不是留出集）。</p>
+          </article>
+
+          <article class="lab-query-card">
+            <div class="lab-query-head"><span class="query-index">02</span><h3>随机游走：索引失效率</h3></div>
+            <label class="model-field" for="v3LabT"><span>时间步 t（1–10）</span><input id="v3LabT" type="number" min="1" max="10" step="1" value="10"></label>
+            <div class="query-output" id="v3LabWalkOut" aria-live="polite"></div>
+            <p class="fine-print">相对范数 5% / 步；从 <code>dynamic</code> 数组读取 t 对应的已测值。</p>
+          </article>
+
+          <article class="lab-query-card">
+            <div class="lab-query-head"><span class="query-index">03</span><h3>真实渗流：GCC vs q</h3></div>
+            <label class="model-field" for="v3LabQ"><span>翻译节点密度 q（0–100%，已测网格 5%；非网格给插值）</span><input id="v3LabQ" type="number" min="0" max="100" step="0.01" value="73"></label>
+            <div class="cost-presets query-presets"><button type="button" class="cost-preset" id="v3LabQCrit">跳到存档临界 q_c≈73.0102%</button></div>
+            <div class="query-output" id="v3LabPercOut" aria-live="polite"></div>
+            <p class="fine-print">实测网格为 0、5、10…100%。非网格 q 不吸附：显示两侧已测点并做线性插值（标注插值，不是新实测）。q_c≈73.0102% 是由 50-trial 均值曲线过 80% 阈值插值得到的临界值，本身也不是直接测量点。</p>
+          </article>
+
+          <article class="lab-query-card">
+            <div class="lab-query-head"><span class="query-index">04</span><h3>线性跨维翻译：覆盖率 / 冲突</h3></div>
+            <label class="model-field" for="v3LabCross"><span>阈值（只有已测两点可读）</span>
+              <select id="v3LabCross">
+                <option value="0.685">0.685 · 校准阈值</option>
+                <option value="0.45">0.45 · 放宽阈值</option>
+              </select>
+            </label>
+            <div class="query-output" id="v3LabCrossOut" aria-live="polite"></div>
+            <p class="fine-print">A/B：1,000 / 1,000；96/128 维 PCA；100 个锚点。这里不生成新的翻译阈值数据。</p>
+          </article>
+        </div>
+        <div class="lab-actions">
+          <button class="btn btn-ghost" type="button" id="v3LabReset">恢复 0.685 / t=10 / q=73</button>
+          <button class="btn btn-ghost" type="button" id="v3LabDownload">下载当前 V3 读数 JSON</button>
+        </div>
+        <section class="phase-section cost-section" aria-labelledby="v3-cost-title">
+          <div class="phase-head">
+            <div>
+              <div class="eyebrow">COST-SENSITIVE THRESHOLD</div>
+              <h3 id="v3-cost-title">代价敏感阈值：错误由谁承担，最优点就不同</h3>
+            </div>
+            <div class="cost-controls">
+              <label class="cost-ratio" for="v3CostRatio">λ = 误接受代价 ÷ 漏掉真同构代价
+                <input id="v3CostRatio" type="number" min="0.1" max="20" step="0.1" value="1">
+              </label>
+              <div class="cost-presets" role="group" aria-label="代价比预设">
+                <button type="button" class="cost-preset" data-v3-cost="1">1:1 等权</button>
+                <button type="button" class="cost-preset" data-v3-cost="2">2:1</button>
+                <button type="button" class="cost-preset" data-v3-cost="3">3:1</button>
+                <button type="button" class="cost-preset" data-v3-cost="5">5:1</button>
+              </div>
+            </div>
+          </div>
+          <p class="phase-lede">用既有<strong>训练集</strong>阈值曲线的 tp/fp 计数重排阈值：<code>J(θ) = FN + λ·FP</code>，其中 FN = 真同构数 − TP，λ = 一次误接受的代价 ÷ 一次漏掉真同构的代价。λ 越大，模型越怕误接受，阈值会右移。这是决策权重下的重排，不是新实验，也不是测试集结果。</p>
+          <div class="lab-kpis" id="v3CostKpis" aria-live="polite"></div>
+          <div class="table-scroll cost-scroll">
+            <table class="cost-table" id="v3CostTable" aria-label="V3 代价敏感阈值对照"></table>
+          </div>
+          <p class="repeat-summary" id="v3CostSummary" aria-live="polite"></p>
+        </section>
+        <p class="fine-print">V3 是可读的<strong>实测曲线读数器</strong>，不是可自由生成新嵌入或新训练结果的生成模型：输入只改变在你已测曲线上的查询点，不会创造新实验。</p>
+        <p class="fine-print"><strong>不确定性口径：</strong>比例型读数按已存计数用 Wilson 95% 区间（阈值精度/覆盖率、边级失效率、签名位翻转率、跨维精度/覆盖率）；GCC 为 50 次 trial 均值的近似正态 MC 区间（均值 ± 1.96·trial SD/√50）。Wilson 把边或位近似当作独立 Bernoulli 单位，可能有偏窄；未校正阈值挑选、数据切分与模型选择的不确定性。平均余弦、平均相似度与 q_c 没有足够的逐次样本存档，不报置信区间。</p>
+      </section>
+    </section>
+
+    <!-- ===================== OVERVIEW ===================== -->
+    <section class="hero" data-module="overview" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow">EVIDENCE ARCHIVE · READ ONLY · NO NETWORK</div>
+        <h1 id="hero-title">同一套模型，<br><span class="accent">三层证据</span></h1>
+        <p class="hero-lede">
+          从 <strong>V1</strong> 的接口层合成，到 <strong>V2</strong> 的污染失效，再到 <strong>V3</strong> 的真实语义校准。
+          把“机制可观察”和“参数不普适”放在同一页：接受批评，也接受证伪。
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button" data-jump="v1">从 V1 开始 <span aria-hidden="true">→</span></button>
+          <button class="btn btn-ghost" type="button" data-jump="v3">直接看 V3 真实数据 <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="hero-footnote">只展示既有文件中的结果；不读取真实短视频数据，不调用外部 API，不训练模型，不修改核心算法文件。</p>
+      </div>
+
+      <aside class="hero-panel" aria-label="三层证据速览">
+        <div class="hero-panel-head"><span>证据层级</span><span class="tiny-dot"></span><span>可点开</span></div>
+        <button class="evidence-card evidence-v1" type="button" data-jump="v1">
+          <span class="evidence-index">01</span>
+          <span class="evidence-copy"><strong>V1 · 接口层</strong><small>指数搜索 vs 多项式校验</small></span>
+          <span class="evidence-metric">1782×</span>
+        </button>
+        <button class="evidence-card evidence-v2" type="button" data-jump="v2">
+          <span class="evidence-index">02</span>
+          <span class="evidence-copy"><strong>V2 · 污染环境</strong><small>5% 抖动、5% 伪同构、重尾</small></span>
+          <span class="evidence-metric">39.08%</span>
+        </button>
+        <button class="evidence-card evidence-v3" type="button" data-jump="v3">
+          <span class="evidence-index">03</span>
+          <span class="evidence-copy"><strong>V3 · 真实数据验证</strong><small>AG News 2000 · MiniLM 384维</small></span>
+          <span class="evidence-metric">73.0%</span>
+        </button>
+        <div class="hero-panel-key">
+          <span>1782× = 干净基线 V1 差距</span>
+          <span>39.08% = V2 朴素抖动超时率</span>
+          <span>73.0% = V3 渗流 q_c</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="reading-rail" data-module="overview" aria-label="阅读路径">
+      <span class="reading-label">阅读路径</span>
+      <span><b>V1</b> 先看机制在界面层是否成立</span>
+      <span class="rail-sep" aria-hidden="true">→</span>
+      <span><b>V2</b> 再看污染后失效模式如何切换</span>
+      <span class="rail-sep" aria-hidden="true">→</span>
+      <span><b>V3</b> 最后看真实语义嵌入下哪些数字被修正</span>
+    </section>
+
+    <!-- ===================== V1 ===================== -->
+    <section class="module module-v1" id="v1" data-module="v1" aria-labelledby="v1-title">
+      <div class="module-head">
+        <div>
+          <div class="eyebrow">01 / V1 · INTERFACE-LAYER SYNTHESIS</div>
+          <h2 id="v1-title">从指数搜索，到多项式校验</h2>
+        </div>
+        <span class="module-chip">合成仿真 · 不是硬件实测</span>
+      </div>
+      <p class="section-lede">
+        把“高度同构节点图”抽象为 <strong>N</strong> 个共享模板的节点，<strong>h</strong> 为节点—模板同构度；所有节点经统一 FIFO 调度器逐个验证。
+        对照组是<strong>暴力枚举</strong>与<strong>同构约束校验器 + 挑战检查</strong>。这里的“秒”是 V1 归一化操作步按<strong>合成时钟</strong>换算的合成时间，不是真实 CPU/GPU 时延。
+      </p>
+
+      <div class="stat-grid stat-grid-v1">
+        <article class="stat-card stat-card-clean">
+          <div class="stat-label">干净基线 · N=64, h=0.50</div>
+          <div class="stat-value stat-value-inline"><span>9.636 s</span><span class="arrow">→</span><span>5.408 ms</span></div>
+          <div class="stat-note"><b>约 1782×</b> · 中位验证时间 · 暴力枚举 → 校验器</div>
+        </article>
+        <article class="stat-card stat-card-wall">
+          <div class="stat-label">超时墙 · N=192, h=0.50 / 0.80</div>
+          <div class="stat-value stat-value-small">暴力：首单次 60 s 模型秒</div>
+          <div class="stat-note">校验器约 <b>42.784 ms / 40.019 ms</b>；暴力枚举组记录后停止</div>
+        </article>
+        <article class="stat-card stat-card-reverse">
+          <div class="stat-label">反转区间 · N=16, h=0.99</div>
+          <div class="stat-value stat-value-inline"><span>0.362 ms</span><span class="arrow alt">&lt;</span><span>0.865 ms</span></div>
+          <div class="stat-note">这里<strong>暴力枚举更快</strong>；N=192, h=0.99 时校验器约快 1.56×</div>
+        </article>
+        <article class="stat-card stat-card-calls">
+          <div class="stat-label">调用次数 · 校验器固定</div>
+          <div class="stat-value">5 次</div>
+          <div class="stat-note">1 次完整约束检查 + 4 次挑战；h=0.99 时暴力枚举约 2 个候选调用，<strong>调用数不总下降</strong></div>
+        </article>
+      </div>
+
+      <section class="warning-panel" aria-labelledby="v1-warning-title">
+        <div class="warning-figure" aria-hidden="true">41.19<span>%</span></div>
+        <div class="warning-copy">
+          <div class="eyebrow warning-eyebrow">显著警示 · pseudo = 5%</div>
+          <h3 id="v1-warning-title">4 次挑战不足以拦伪同构</h3>
+          <p>
+            按<strong>全部尝试</strong>口径，误接受率 <strong>2.0848%</strong>；<strong>条件误接受率</strong> <strong>2.1667%</strong>；
+            但只看<strong>伪同构负例内部</strong>，接受率高达 <strong>41.19%</strong>。
+          </p>
+          <p class="warning-sub">主指标与条件指标都在 5% 停止线以下（组级最大误接受率 2.4658%、最大条件误接受率 2.5531%），但这不代表挑战检查足够可靠：它留下了明显的负例穿透。挑战导致真同构未接受（非超时）理论值约 0.8%（1−0.998⁴），k 增大需权衡；超时另计。</p>
+        </div>
+      </section>
+
+      <section class="explorer" aria-labelledby="v1-explorer-title">
+        <div class="explorer-head">
+          <div>
+            <div class="eyebrow">PARAMETER EXPLORER</div>
+            <h3 id="v1-explorer-title">参数浏览：64 组 × 2 方法</h3>
+          </div>
+          <span class="badge badge-readonly">只读本地数据</span>
+        </div>
+
+        <div class="filter-grid" role="group" aria-label="V1 参数筛选">
+          <label for="v1N"><span>N · 节点数</span><select id="v1N"></select></label>
+          <label for="v1h"><span>h · 同构度</span><select id="v1h"></select></label>
+          <label for="v1noise"><span>噪声</span><select id="v1noise"></select></label>
+          <label for="v1pseudo"><span>伪同构</span><select id="v1pseudo"></select></label>
+        </div>
+
+        <div class="selected-line">
+          <span>当前参数组</span>
+          <code id="v1GroupId">—</code>
+          <span class="selected-meta">每组 64 次复制 × N 节点；同一节点流分别进入两种方法</span>
+        </div>
+
+        <div class="method-pair" id="v1MethodCards" aria-live="polite"></div>
+
+        <p class="explorer-note" id="v1ExplorerNote"></p>
+      </section>
+
+      <div class="v1-summary-row">
+        <div class="summary-pill"><span>停止事件</span><strong id="v1StopCount">—</strong></div>
+        <div class="summary-pill"><span>校验器完成</span><strong id="v1VerifierDone">—</strong></div>
+        <div class="summary-pill"><span>主口径 FAR &gt;5% 停止</span><strong id="v1FarStopCount">—</strong></div>
+        <p id="v1StopSummary" class="summary-note"></p>
+      </div>
+
+      <details class="data-details">
+        <summary>展开：V1 公式、模型口径与 64 组完整表</summary>
+        <div class="detail-body">
+          <div class="formula-grid">
+            <div>
+              <span class="formula-label">暴力枚举（V1 搜索路径）</span>
+              <code>T_search = c₀ + c₁·N + N²·2<sup>min(H₀·N·(1−s),60)</sup></code>
+              <p>候选调用数 ≈ ceil(2^(H₀·N·(1−s)))。在模型中按精确枚举处理：真实映射接受，伪同构映射拒绝。</p>
+            </div>
+            <div>
+              <span class="formula-label">校验器 + 挑战检查</span>
+              <code>T_verify = c₀ + c₁·N + N²·(1+κ·(1−s)) + k·128</code>
+              <p>k=4；p_true=0.998，p_pseudo=0.80；固定 1 次完整检查 + 4 次挑战 = 5 次调用。</p>
+            </div>
+          </div>
+          <p class="fine-print">
+            常数沿用 V1：c₀=32，c₁=4，κ=0.25，H₀=0.35。合成时钟：1,000,000 步/秒；60 秒 = 60,000,000 步。
+            噪声 5% 沿用 V2 的“逐坐标高斯 σ=0.05（96 维）”；伪同构=5% 为每节点概率。模型时间不是实际硬件时延。
+          </p>
+          <div class="table-scroll tall">
+            <table class="data-table" id="v1AllTable" aria-label="V1 全部参数组与方法结果">
+              <thead>
+                <tr>
+                  <th>N</th><th>h</th><th>噪声</th><th>伪同构</th><th>方法</th><th>状态</th>
+                  <th>中位(s)</th><th>时间平均(s)</th><th>调用中位</th><th>超时率</th><th>误接受率</th><th>条件误接受率</th>
+                </tr>
+              </thead>
+              <tbody id="v1AllBody"></tbody>
+            </table>
+          </div>
+          <p class="fine-print">表中的 60 s 是触发超时停止的模型预算上限；该组只记录触发停止前的尝试，因此超时率按“该单元已尝试验证”计。完整字段、停止原因与统计分母见 data/v1_interface_results.json。</p>
+        </div>
+      </details>
+
+      <p class="source-line">来源：<code>v1_interface_sim/report_v1_interface.md</code> · <code>v1_interface_sim/results/v1_interface_results.json</code></p>
+    </section>
+
+    <!-- ===================== V2 ===================== -->
+    <section class="module module-v2" id="v2" data-module="v2" aria-labelledby="v2-title">
+      <div class="module-head">
+        <div>
+          <div class="eyebrow">02 / V2 · CONTAMINATED ENVIRONMENT</div>
+          <h2 id="v2-title">污染之后：超时墙、精度漏洞与中位数骗局</h2>
+        </div>
+        <span class="module-chip chip-rust">5% 抖动 · 5% 伪同构 · 重尾</span>
+      </div>
+      <p class="section-lede">
+        加入三类污染：每个特征维度 σ=0.05 的高斯抖动；5% 的伪同构对抗节点（余弦约 0.90、真实 Schema 不同）；Pareto(2.5) 重尾家族。
+        V2 的核心不是“性能下降一点”，而是<strong>失效模式切换</strong>：抖动先制造超时墙，伪同构再击穿精度。
+      </p>
+
+      <div class="stat-grid stat-grid-v2">
+        <article class="stat-card stat-card-wall">
+          <div class="stat-label">超时墙 · naive 组 B</div>
+          <div class="stat-value">39.08%</div>
+          <div class="stat-note">5% 抖动、m=1、k=4：真实高同构候选被推离阈值</div>
+        </article>
+        <article class="stat-card stat-card-clean">
+          <div class="stat-label">中位数骗局 · naive</div>
+          <div class="stat-value">44×</div>
+          <div class="stat-note">中位 39,734 步；平均 871,322；每次正确验证 1,766,193 步（clean 40,065）</div>
+        </article>
+        <article class="stat-card stat-card-reverse">
+          <div class="stat-label">时间平均不能消除误接受</div>
+          <div class="stat-value">3.25%</div>
+          <div class="stat-note">avg_only（m=8）：超时回落到 2.58%，但错误接受率仍有 3.25%</div>
+        </article>
+        <article class="stat-card stat-card-calls">
+          <div class="stat-label">鲁棒性要付成本</div>
+          <div class="stat-value">161,240<small> 步</small></div>
+          <div class="stat-note">avg_only + k=12 挑战：误接受率 0.17%，超时 3.92%；每次正确验证成本比 avg_only 高约 46%</div>
+        </article>
+      </div>
+
+      <div class="insight-band">
+        <div class="insight-tag">NOISE</div>
+        <div>
+          <strong>5% 噪声不是“慢 5%”，而是把阈值墙推出来。</strong>
+          <p>3,455 个样本中，观测 s≥0.85 从 1,223 个降到 9 个（−99.3%）；组 B 超时率从 0.83% 升到 39.08%。</p>
+        </div>
+      </div>
+      <div class="insight-band insight-band-rust">
+        <div class="insight-tag">PSEUDO</div>
+        <div>
+          <strong>伪同构让“看起来对”通过检查。</strong>
+          <p>tail_adv（无抖动）整体错误接受率 3.67%；在真实 s∈[0.85,0.90) 区间，错误接受率 12.70%，精度 84.4%。</p>
+        </div>
+      </div>
+      <div class="insight-band insight-band-green">
+        <div class="insight-tag">ROBUST</div>
+        <div>
+          <strong>时间平均 + 挑战检查能压精度风险，但成本变高。</strong>
+          <p>m=8 时间平均把 naive 超时从 39.08% 拉回 2.58%，却留下 3.25% 错误接受；再加 k=12 挑战后误接受 0.17%，但超时 3.92%、每次正确验证成本 161,240 步，比 avg_only 高约 46%。</p>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-card-head">
+          <h3>V2 五场景总表（组 B，真实 s≥0.85，n=1,200）</h3>
+          <span class="table-source">来源：data/noise_scenarios.csv</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" aria-label="V2 五场景总表">
+            <thead>
+              <tr>
+                <th>场景</th><th>超时率</th><th>错误接受率</th><th>条件误接受率</th>
+                <th>中位成本</th><th>平均成本</th><th>每次正确验证成本</th>
+              </tr>
+            </thead>
+            <tbody id="v2ScenarioBody"></tbody>
+          </table>
+        </div>
+        <p class="fine-print">clean / tail_adv / naive / avg_only / robust；成本单位为 V1 归一化操作步数，不是墙钟秒。错误接受率 = 误接受 / 组 B 样本；条件误接受率 = 误接受 / 已接受。</p>
+      </div>
+
+      <div class="table-card compact-card">
+        <div class="table-card-head">
+          <h3>0.85 临界带：两种失效并存</h3>
+          <span class="table-source">真实 s ∈ [0.85, 0.90)</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" aria-label="V2 临界带指标">
+            <thead><tr><th>场景</th><th>超时率</th><th>错误接受率</th></tr></thead>
+            <tbody>
+              <tr><td>naive（m=1, k=4）</td><td>60.63%</td><td>4.44%</td></tr>
+              <tr><td>avg_only（m=8, k=4）</td><td>—</td><td>12.06%</td></tr>
+              <tr><td>robust（m=8, k=12）</td><td>12.38%</td><td>0.63%</td></tr>
+              <tr><td>tail_adv（无抖动）</td><td>—</td><td>12.70%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine-print">表中数字来自 REPORT_NOISE.md §3.3；同区间清洁基线超时率 1.61%，tail_adv 精度 84.4%。</p>
+      </div>
+
+      <p class="source-line">来源：<code>isomorphism_collapse/REPORT_NOISE.md</code> · <code>isomorphism_collapse/data/noise_scenarios.csv</code> · <code>data/noise_results.json</code></p>
+    </section>
+
+    <!-- ===================== V3 ===================== -->
+    <section class="module module-v3" id="v3" data-module="v3" aria-labelledby="v3-title">
+      <div class="module-head">
+        <div>
+          <div class="eyebrow">03 / V3 · REAL-DATA VALIDATION</div>
+          <h2 id="v3-title">真实语义嵌入：冷、稀、碎裂</h2>
+        </div>
+        <span class="module-chip chip-teal">AG News 2000 · MiniLM 384维</span>
+      </div>
+      <p class="section-lede">
+        真实数据：<strong>AG News 2,000 条文本，4 个主题</strong>（仅作为“同 Schema”的粗粒度代理）· <strong>all-MiniLM-L6-v2</strong> · 384 维 · L2 归一化。
+        与合成 V3 的 0.85 阈值和 4.16% q_c 不同，这里校准出 0.685，并得到约 73.0% 的真实渗透临界密度。
+      </p>
+
+      <div class="stat-grid stat-grid-v3 stats-similarity">
+        <article class="stat-card stat-card-sim">
+          <div class="stat-label">余弦均值</div>
+          <div class="stat-value">0.0555</div>
+          <div class="stat-note">合成参考：0.4296</div>
+        </article>
+        <article class="stat-card stat-card-sim">
+          <div class="stat-label">余弦中位数</div>
+          <div class="stat-value">0.0424</div>
+          <div class="stat-note">真实 embedding 的典型相似度很低</div>
+        </article>
+        <article class="stat-card stat-card-sim">
+          <div class="stat-label">99 分位</div>
+          <div class="stat-value">0.3675</div>
+          <div class="stat-note">合成 V3 的 99 分位为 0.9716</div>
+        </article>
+        <article class="stat-card stat-card-sim">
+          <div class="stat-label">s ≥ 0.85 的比例</div>
+          <div class="stat-value">0.0207%</div>
+          <div class="stat-note">合成参考：35.40%</div>
+        </article>
+      </div>
+
+      <div class="callout-grid">
+        <div class="callout">
+          <span class="callout-label">留出集 · 阈值 0.685</span>
+          <div class="callout-main">85.37% <span>精度（约 85.4%）</span></div>
+          <div class="callout-row"><span>覆盖率</span><strong>0.2815%</strong></div>
+          <div class="callout-row"><span>条件错误接受</span><strong>14.63%</strong></div>
+          <div class="callout-row"><span>整体错误接受</span><strong>0.0185%</strong></div>
+        </div>
+        <div class="callout">
+          <span class="callout-label">5% 相对范数随机游走 · t=10</span>
+          <div class="callout-main">12.64% <span>边级索引失效率</span></div>
+          <div class="callout-row"><span>签名位翻转</span><strong>5.02%</strong></div>
+          <div class="callout-row"><span>平均余弦</span><strong>0.9877</strong></div>
+          <div class="callout-row"><span>高相似边</span><strong>2,107 → 2,072 可索引</strong></div>
+        </div>
+      </div>
+
+      <div class="chart-grid chart-grid-wide">
+        <figure class="chart-card span-2" id="threshold-chart-card">
+          <div class="chart-head">
+            <div>
+              <span class="chart-kicker">V3.1</span>
+              <h3>阈值—覆盖率—条件误接受示意</h3>
+            </div>
+            <span class="chart-badge">训练集阈值曲线 · n=2,000</span>
+          </div>
+          <div class="chart-pair">
+            <div class="chart-panel">
+              <div class="chart-panel-title">覆盖率（recall）· 对数刻度</div>
+              <div class="chart-svg" id="chart-threshold-coverage"></div>
+            </div>
+            <div class="chart-panel">
+              <div class="chart-panel-title">条件误接受（1 − precision）· 线性刻度</div>
+              <div class="chart-svg" id="chart-threshold-far"></div>
+            </div>
+          </div>
+          <figcaption>曲线取自 real_results.json 的 threshold.train_curve；虚线标记校准阈值 0.685。覆盖率是 recall，条件误接受是 1−precision。此处是训练集曲线，不是留出集指标。</figcaption>
+        </figure>
+
+        <figure class="chart-card">
+          <div class="chart-head">
+            <div><span class="chart-kicker">V3.2</span><h3>随机游走：索引失效率</h3></div>
+            <span class="chart-badge">相对范数 5% / 步</span>
+          </div>
+          <div class="chart-svg" id="chart-walk"></div>
+          <figcaption>5% 相对范数高斯噪声，10 步；t=10 边级索引失效率 12.64%，位翻转 5.02%，平均余弦 0.9877。平均余弦看似稳定，边级失效并不小。</figcaption>
+        </figure>
+
+        <figure class="chart-card">
+          <div class="chart-head">
+            <div><span class="chart-kicker">V3.3</span><h3>跨维翻译：覆盖率 / 冲突</h3></div>
+            <span class="chart-badge">A/B PCA 96/128 · 100锚点</span>
+          </div>
+          <div id="chart-cross" class="cross-chart"></div>
+          <figcaption>线性翻译覆盖率在 0.685 仅 0.0079%、精度 95.65%、条件冲突 4.35%；放宽到 0.45 后覆盖率 0.153%、条件冲突 19.92%；零填充基线覆盖率 0%。</figcaption>
+        </figure>
+
+        <figure class="chart-card">
+          <div class="chart-head">
+            <div><span class="chart-kicker">V3.4</span><h3>真实渗流：GCC vs q</h3></div>
+            <span class="chart-badge">阈值 0.685 · 50 trials</span>
+          </div>
+          <div class="chart-svg" id="chart-percolation"></div>
+          <figcaption>阈值 0.685 下 2,107 条边、平均度 2.11、基础 GCC 2.50%；80% 全局共识 q_c≈73.0%（约 1,460/2,000 翻译节点），远高于合成 V3 的 4.16%。</figcaption>
+        </figure>
+      </div>
+
+      <div class="table-card compact-card">
+        <div class="table-card-head">
+          <h3>跨维翻译：既有数值（A/B：1,000 / 1,000）</h3>
+          <span class="table-source">来源：real_results.json › cross_dimension</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" aria-label="V3 跨维翻译指标">
+            <thead>
+              <tr><th>阈值</th><th>覆盖率</th><th>精度</th><th>条件冲突率</th><th>预测数</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>0.685</td><td>0.0079%</td><td>95.65%</td><td>4.35%</td><td>23</td></tr>
+              <tr><td>0.45</td><td>0.153%</td><td>80.08%</td><td>19.92%</td><td>532</td></tr>
+              <tr><td>零填充基线</td><td>0%</td><td>—</td><td>—</td><td>0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p class="fine-print v3-note">
+        来源：isomorphism_collapse/REPORT_REAL.md · data/real/real_results.json。AG News 的 4 个主题只是粗粒度同 Schema 代理；
+        合成 A/B 维数分裂与 PCA 也不是两个真实模型。V3 模块只读结果，不重跑大实验。
+      </p>
+    </section>
+
+    <!-- ===================== REPRODUCE ===================== -->
+    <section class="shared-card" id="repro" aria-labelledby="repro-title">
+      <div class="module-head">
+        <div>
+          <div class="eyebrow">REPRODUCE &amp; FILES · 只读来源</div>
+          <h2 id="repro-title">复现与文件</h2>
+        </div>
+        <span class="module-chip">不联网 · 无外部 API</span>
+      </div>
+
+      <div class="repro-grid">
+        <article class="command-card">
+          <span class="command-kicker">V1 · 接口层合成仿真</span>
+          <pre><code>cd <span class="path-mark">工作区根目录</span>
+python v1_interface_sim/run_v1_interface_sim.py</code></pre>
+          <p>输出：<code>v1_interface_sim/results/v1_interface_results.json</code>、<code>v1_interface_cells.csv</code>、<code>report_v1_interface.md</code>。</p>
+        </article>
+        <article class="command-card">
+          <span class="command-kicker">V3 · 真实数据验证（原脚本）</span>
+          <pre><code>cd isomorphism_collapse
+python v3_real_validation.py</code></pre>
+          <p>本页只读取已有 <code>data/real/real_results.json</code>，不重跑大实验；依赖见 <code>requirements-real.txt</code>。</p>
+        </article>
+        <article class="command-card">
+          <span class="command-kicker">V2 · 污染仿真</span>
+          <pre><code>cd isomorphism_collapse
+python isomorphism_collapse_noisy.py</code></pre>
+          <p>本页展示 <code>REPORT_NOISE.md</code> 与 <code>data/noise_scenarios.csv</code> 的既有数值。</p>
+        </article>
+        <article class="command-card command-card-dark">
+          <span class="command-kicker">启动本展示板</span>
+          <pre><code>cd web_v1v3
+python -m http.server 8000</code></pre>
+          <p>本页是固定入口的静态页面，直接在浏览器打开即可。此页没有 CDN 依赖；数据打包在 <code>data/bundle.js</code> 中，断网也能展示。</p>
+        </article>
+      </div>
+
+      <div class="audit-grid">
+        <article class="audit-card">
+          <h3>既有 SHA-256 清单</h3>
+          <p id="manifestSummary"></p>
+          <p class="fine-print" id="manifestNote"></p>
+        </article>
+        <article class="audit-card">
+          <h3>页面制作前后核心文件校验</h3>
+          <p id="hashCheckSummary"></p>
+          <p class="fine-print">仅对本页读取/引用的仓库 91 个文件逐一 SHA-256；没有修改任何核心算法文件。详见 <code>data/core_hash_check.json</code>。</p>
+        </article>
+      </div>
+
+      <div class="table-card compact-card">
+        <div class="table-card-head">
+          <h3>本页来源文件（只读）</h3>
+          <span class="table-source">sha256 取前 16 位显示</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table source-table" aria-label="来源文件与哈希">
+            <thead><tr><th>文件</th><th>大小</th><th>SHA-256 前缀</th></tr></thead>
+            <tbody id="sourceList"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EDUCATION PILOT ===================== -->
+    <section class="shared-card education-card" id="education" aria-labelledby="edu-title">
+      <div class="module-head">
+        <div>
+          <div class="eyebrow">EDUCATION PILOT · 仅限于预实验框架</div>
+          <h2 id="edu-title">教育试点说明</h2>
+        </div>
+        <span class="module-chip chip-gold">小样本 · 过程诊断</span>
+      </div>
+      <p class="section-lede">
+        本页来自高校通识教育创新草案的讨论背景。展示的只是<strong>预实验框架</strong>：<strong>12–24 人、4 周</strong>；
+        自愿参与、<strong>匿名反馈</strong>、<strong>知情同意</strong>，仅做<strong>过程诊断</strong>与可行性观察，<strong>不做学生思想评分</strong>。
+      </p>
+      <div class="pilot-steps">
+        <div><span>01</span><b>12–24 人</b><small>小范围、自愿报名</small></div>
+        <div><span>02</span><b>4 周</b><small>每周 1 次，35–45 分钟</small></div>
+        <div><span>03</span><b>匿名</b><small>不收集姓名、不录音、不评价个人</small></div>
+        <div><span>04</span><b>知情同意</b><small>可退出；过程诊断，不做学生思想评分</small></div>
+      </div>
+      <p class="boundary-inline">
+        边界：样本小、非代表性；只作过程可行性观察，不承诺改善焦虑、成绩或任何群体对立，也不宣称能够自动覆盖或连通所有参与者。
+      </p>
+    </section>
+
+    <footer class="site-footer">
+      <div>
+        <strong>Isomorphism Collapse · V1–V3 参数化模型工作台</strong>
+        <span>可编辑模型 · 本地计算 · 只读证据 · 无登录 · 无外部 API · 无真实短视频数据 · 无 CDN</span>
+      </div>
+      <span class="footer-mono">2026-12-16 版 · 2026-12-19 公共镜像</span>
+    </footer>
+  </main>
+
+  <noscript>
+    <div class="noscript">本页需要 JavaScript 才能从 data/bundle.js 渲染交互与图表；未使用外部 CDN。</div>
+  </noscript>
+
+  <script src="data/bundle.js"></script>
+  <script src="app.js"></script>
+  <script src="lab.js"></script>
+</body>
+</html>

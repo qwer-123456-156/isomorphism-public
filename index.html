@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="同构坍缩项目的公共审阅站：固定地址，集中放同构校验台、V1–V3 参数化模型工作台、普通人的十二个问题与原始报告。">
+<title>同构坍缩 · 公共审阅站</title>
+<style>
+:root { --ink:#1e2c32; --muted:#586a70; --paper:#f3eee3; --card:#fffdf8; --line:#d8cdb8; --teal:#0f6c60; --deep:#0d3338; --gold:#c5903e; --shadow:0 18px 48px rgba(26,42,47,.11); }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; color:var(--ink); background:linear-gradient(180deg,#f4efe4 0,#f0ede4 660px,#f8f5ed 100%); font-family:"Segoe UI","Microsoft YaHei","PingFang SC",Arial,sans-serif; line-height:1.72; }
+a { color:var(--teal); }
+.wrap { width:min(1080px,calc(100% - 32px)); margin:0 auto; }
+.hero { color:#fbf6e7; padding:60px 0 50px; background:radial-gradient(circle at 85% 8%,rgba(237,184,100,.38),transparent 33%),linear-gradient(125deg,#123e42 0,#0d3037 58%,#172b33 100%); border-bottom:5px solid var(--gold); }
+.eyebrow { color:#f1c987; font-weight:700; letter-spacing:.16em; font-size:.78rem; margin:0 0 10px; }
+h1 { font-family:"Songti SC","SimSun",serif; font-size:clamp(2.6rem,7vw,5rem); letter-spacing:.03em; line-height:1.06; margin:0 0 .18em; }
+.lede { font-size:clamp(1.06rem,2vw,1.28rem); max-width:760px; color:#e6e1d2; margin:0; }
+.hero-note { color:#bdd4cb; margin:18px 0 0; font-size:.93rem; }
+.badges { margin-top:18px; display:flex; flex-wrap:wrap; gap:8px; }
+.badges span { border:1px solid rgba(255,255,255,.27); background:rgba(255,255,255,.09); color:#f7dfb7; border-radius:999px; padding:3px 11px; font-size:.82rem; }
+main { padding:8px 0 64px; }
+.home { margin-top:28px; }
+.intro { background:var(--card); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); padding:clamp(20px,3vw,34px); }
+.intro h2, .section-title { font-size:clamp(1.38rem,2.8vw,2rem); margin:.1em 0 .4em; }
+.intro p { max-width:850px; color:#34474f; margin:.35em 0; }
+.grid { display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:14px; margin-top:16px; align-items:stretch; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; box-shadow:0 12px 30px rgba(26,42,47,.07); display:flex; flex-direction:column; }
+.card.featured { background:linear-gradient(155deg,#e9f4ef 0,#fffdf8 62%); border-color:#9bc8b8; }
+.kicker { color:var(--teal); font-weight:800; font-size:.77rem; letter-spacing:.09em; margin-bottom:6px; }
+.card h2 { margin:.02em 0 .25em; font-size:1.65rem; }
+.card h3 { margin:.02em 0 .3em; font-size:1.3rem; }
+.card p { margin:.25em 0 .7em; color:#3c5057; font-size:.95rem; }
+.card .grow { flex:1; }
+.card a.go { align-self:flex-start; text-decoration:none; background:var(--teal); color:#fff; border-radius:9px; padding:8px 14px; font-weight:700; }
+.card a.go.secondary { background:#fff; color:var(--teal); border:1px solid #80b3a5; }
+.small { color:var(--muted); font-size:.82rem; }
+.stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:14px 0 4px; }
+.stat { border:1px solid var(--line); border-radius:12px; background:#faf5e9; padding:12px 14px; }
+.stat b { display:block; font-size:1.55rem; line-height:1.3; color:var(--teal); }
+.stat span { color:var(--muted); font-size:.82rem; display:block; }
+.section { margin-top:24px; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:clamp(20px,3vw,32px); box-shadow:var(--shadow); }
+.links { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+.links a { display:block; border:1px solid var(--line); border-radius:10px; padding:11px 14px; text-decoration:none; background:#faf6ec; }
+.links a:hover { border-color:#72a99a; background:#eef7f2; }
+.links b { display:block; font-size:1rem; }
+.links span { color:var(--muted); font-size:.85rem; }
+.callout { border-left:4px solid var(--gold); background:#fff4dc; padding:12px 16px; border-radius:0 8px 8px 0; color:#65491d; margin:14px 0 0; }
+.callout strong { color:#513811; }
+ul.bounds { padding-left:1.2em; margin:.4em 0; color:#3a4c53; }
+li { margin:.28em 0; }
+footer { color:var(--muted); font-size:.86rem; padding:0 0 42px; }
+.footline { border-top:1px solid var(--line); margin-top:24px; padding-top:14px; }
+code { background:#eee8da; border-radius:4px; padding:1px 5px; font-size:.9em; }
+@media (max-width:850px){ .grid{grid-template-columns:1fr;} .stats{grid-template-columns:1fr 1fr;} .links{grid-template-columns:1fr;} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">同构坍缩 · 公共审阅</p>
+    <h1>同构坍缩<br>公共审阅站</h1>
+    <p class="lede">给工具、结果和边界一个固定地址。想看看“相似什么时候值得信”、翻原始数字，或者先问“模型站在谁一边”，都从这里进。</p>
+    <div class="badges"><span>固定入口</span><span>无需登录</span><span>离线可读</span><span>无跟踪脚本</span></div>
+  </div>
+</header>
+
+<main class="wrap home">
+  <section class="intro">
+    <p class="eyebrow" style="color:#126a5e">从这里开始</p>
+    <h2>这是一个可复核、可质疑的小站</h2>
+    <p>本站是 <strong>Isomorphism Collapse</strong> 项目的公开门面。它不是新产品发布会，也不是“模型已经可以用了”的证明。它把目前能看的证据、能亲手试的小工具、以及还做不到的事放在一起，方便你判断。</p>
+    <p class="small">上一版靠临时隧道和本机端口转发；那些地址会过期。现在改用静态网页的固定地址，内容更新不换链接。</p>
+  </section>
+
+  <div class="grid" aria-label="三个入口">
+    <article class="card featured">
+      <span class="kicker">新增 · 不必懂代码</span>
+      <h2>同构校验台</h2>
+      <div class="grow">
+        <p>拖动阈值，看精确率、条件误收率、同主题召回率怎样相互拉扯；点开 24 条“误收候选”的原文；把你的不同意见写成一条申诉，再走一次本机复核留痕。</p>
+        <p class="small">AG 新闻语料 2,000 条，这里只看留出的 600 条；新闻正文保留英文原文。</p>
+      </div>
+      <a class="go" href="review/index.html">进入同构校验台 →</a>
+    </article>
+
+    <article class="card">
+      <span class="kicker">原工作台 · 已迁移</span>
+      <h2>V1–V3 参数化模型工作台</h2>
+      <div class="grow">
+        <p>改一个参数，现场看结果会怎么变：V1 接口层成本、V2 污染失效、V3 真实数据读数。它也保留了只读证据档案，方便区分“现场推演”和“原实验存档”。</p>
+        <p class="small">页面在浏览器里计算，不接外部模型接口、不训练模型。</p>
+      </div>
+      <a class="go" href="lab/index.html">进入模型工作台 →</a>
+    </article>
+
+    <article class="card">
+      <span class="kicker">审阅清单 · 历史存档版</span>
+      <h2>普通人的十二个问题</h2>
+      <div class="grow">
+        <p>先别问“模型多准”，先问它站在谁一边。这份清单把最容易被数字藏掉的问题摆到桌面上，也把我们自己的模型台放进去被问。</p>
+        <p class="small">原来的“提交给邀请人”依赖运行在邀请人电脑上的服务；纯静态站不接受投稿。站内版改为在本机保存并导出反馈文件。</p>
+      </div>
+      <a class="go secondary" href="lab/review.html">打开十二个问题 →</a>
+    </article>
+  </div>
+
+  <section class="section" aria-labelledby="numbers-title">
+    <p class="eyebrow" style="color:#126a5e">先看一组数</p>
+    <h2 id="numbers-title">别只看 85%，也要看分母</h2>
+    <p>同构校验台默认阈值 0.685（按原脚本的整数标签、随机种子 42 切分复算）：</p>
+    <div class="stats">
+      <div class="stat"><b>164 / 179,700</b><span>被接受的对 / 全部对</span></div>
+      <div class="stat"><b>85.37%</b><span>被接受的对里，同主题的占多少</span></div>
+      <div class="stat"><b>14.63%</b><span>被接受的对里，标签不同的占多少</span></div>
+      <div class="stat"><b>0.2815%</b><span>全部同主题对里，被找回来的占多少</span></div>
+    </div>
+    <p class="small">换个切分种子，阈值会在 0.58–0.73 之间变；这 24 条只是“按粗标签算的误收候选”，读过原文才知道多少是同一件事被分进两个栏目。别把这组数搬到真实学校、招聘或贷款场景。</p>
+  </section>
+
+  <section class="section" aria-labelledby="links-title">
+    <p class="eyebrow" style="color:#126a5e">带走、查看、对照</p>
+    <h2 id="links-title">相关入口</h2>
+    <div class="links">
+      <a href="downloads/iso_public_viewer_20261219.zip"><b>下载《同构校验台》离线包</b><span>解压后双击页面即可用；含说明、数据、实测记录和外部试用计划。</span></a>
+      <a href="trial/index.html"><b>首轮试用记录 001</b><span>2026-12-19 一位项目知情者的试用：他为什么说“同一件事被归进两个标签，就是误收”，以及我们据此改了什么。</span></a>
+      <a href="https://github.com/qwer-123456-156/isomorphism-collapse"><b>原研究仓库</b><span>查看作者署名、源码、报告、修订记录和许可；外链，需能访问 GitHub。</span></a>
+      <a href="https://github.com/qwer-123456-156/isomorphism-collapse/blob/main/README.md"><b>原项目总说明</b><span>报告全文、边界和来源从这里的链接进入。</span></a>
+      <a href="lab/help_card.html"><b>平台劳动者求助卡（草稿）</b><span>原工作台附带页，未当作正式法律意见。</span></a>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="scope-title">
+    <p class="eyebrow" style="color:#126a5e">边界先说</p>
+    <h2 id="scope-title">这站能做什么，不能做什么</h2>
+    <ul class="bounds">
+      <li><strong>能：</strong>让你亲手看阈值与错误之间的取舍，读原文，写下不同意见，知道数字的分母是什么。</li>
+      <li><strong>不能：</strong>证明哪个阈值正确，代替独立复核，也不代表真实学校、招聘、贷款、医疗或治理场景。</li>
+      <li><strong>不收集：</strong>本站是静态页面，没有后台，不记录你的访问，不接收或上传你的申诉与答题。你写在下本机的内容只在浏览器里；要交给邀请人，请用页面上的复制或下载。</li>
+      <li><strong>不是大结论：</strong>这是学生预实验框架；不是复杂度的证明，不是硬件实测，也不外推社会、军事或其他场景。</li>
+    </ul>
+    <div class="callout"><strong>找不到旧链接时：</strong>请回到这个首页。旧的临时隧道会过期，这里不依赖它。</div>
+  </section>
+
+  <footer class="wrap">
+    <div class="footline">
+      <p>同构坍缩 · 公共审阅站 · 2026-12-20 第 2 版（同构校验台 0.2.0）。页面为静态网页，不读取账号信息，不连接第三方统计或广告。</p>
+      <p>故事、报告与数据的具体版本，请以原研究仓库中的文件和提交记录为准。</p>
+    </div>
+  </footer>
+</main>
+</body>
+</html>

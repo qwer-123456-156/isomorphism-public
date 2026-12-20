@@ -1,0 +1,10 @@
+{
+  "scope": "isomorphism_collapse: files listed in manifest.json (89) + manifest.json + manifest.json.sha256",
+  "files_checked": 91,
+  "before_file": "data/core_hash_before.json",
+  "after_file": "data/core_hash_after.json",
+  "unchanged": true,
+  "changed_files": [],
+  "checked_at": "2026-12-16T12:40:56+08:00",
+  "note": "SHA-256 per file; same key set before/after."
+}
