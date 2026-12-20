@@ -5,6 +5,7 @@
 - `index.html` — 固定入口首页
 - `review/` — 《同构校验台》互动审阅工具（原 `iso_public_viewer_20261219/index.html` 的镜像，外加返回首页链接）
 - `trial/` — 首轮项目知情者试用记录（不是独立外部验证）
+- `questions/001/` — 同题多答第 001 号：两道题、三位回答者的对照（不是盲评）
 - `lab/` — 2026-12-16 版《V1–V3 参数化模型工作台》《普通人的十二个问题》《平台劳动者求助卡》的静态镜像
 - `downloads/iso_public_viewer_20261219.zip` — 同构校验台离线完整包
 - `.nojekyll` — 交给 GitHub Pages 直接按静态文件发布

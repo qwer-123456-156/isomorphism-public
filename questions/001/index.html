@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同题多答 · 第 001 号 · 同构坍缩公共审阅站</title>
+<style>
+:root{--ink:#1e2c32;--muted:#586b71;--card:#fffdf8;--line:#d8cdb8;--teal:#0f6c60;--gold:#c5903e;--shadow:0 18px 48px rgba(26,42,47,.1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#f4efe4 0,#f0ede4 720px,#f8f5ed 100%);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei","PingFang SC",Arial,sans-serif;line-height:1.78}
+a{color:var(--teal)}
+.wrap{width:min(1080px,calc(100% - 32px));margin:0 auto}
+.top{background:#0d3037;color:#f1c987;padding:10px 16px;text-align:center;font-size:.9rem}
+.top a{color:#f1c987;text-decoration:none}
+.hero{padding:46px 0 36px;border-bottom:5px solid var(--gold);background:radial-gradient(circle at 86% 8%,rgba(237,184,100,.34),transparent 32%),linear-gradient(125deg,#123e42 0,#0d3037 58%,#172b33 100%);color:#fbf6e7}
+.eyebrow{color:#f1c987;font-size:.8rem;font-weight:700;letter-spacing:.11em;margin:0 0 8px}
+h1{font-family:"Songti SC","SimSun",serif;font-size:clamp(2.4rem,5.6vw,4rem);line-height:1.1;margin:0 0 .16em}
+.lede{color:#e8e2d2;max-width:800px;margin:0;font-size:1.07rem}
+.tags{margin-top:14px}.tag{display:inline-block;border:1px solid rgba(255,255,255,.27);background:rgba(255,255,255,.09);color:#f7dfb7;border-radius:999px;padding:3px 11px;font-size:.82rem;margin:0 5px 5px 0}
+main{padding:24px 0 64px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px);margin:18px 0;box-shadow:var(--shadow)}
+h2{font-size:clamp(1.35rem,2.7vw,1.9rem);line-height:1.3;margin:.08em 0 .35em}
+h3{font-size:1.05rem;margin:0 0 .4em}
+.qnum{color:var(--teal);font-weight:800;letter-spacing:.1em;font-size:.8rem;margin:0}
+.prompt{background:#f6f1e6;border-left:4px solid var(--gold);border-radius:0 9px 9px 0;padding:13px 16px;margin:12px 0 16px}
+.small,.muted{color:var(--muted);font-size:.88rem}
+.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
+.answer{border:1px solid var(--line);border-radius:12px;padding:16px;background:#faf6ed}
+.answer.one{background:#eef7f2;border-color:#a5cbbc}
+.who{display:block;font-size:.8rem;color:var(--muted);font-weight:700}
+.verdict{font-size:1.25rem;font-weight:800;color:var(--teal);margin:.1em 0 .2em}
+.answer ul{padding-left:1.2em;margin:.2em 0}
+.answer li{margin:.3em 0}
+.compare{border-top:1px dashed var(--line);margin-top:20px;padding-top:14px}
+.compare ul{padding-left:1.22em}
+.compare li{margin:.35em 0}
+.missing{background:#fff4dd;border-left:4px solid var(--gold);border-radius:0 9px 9px 0;padding:12px 16px;margin:14px 0 0}
+.missing strong{color:#5f4218}
+.ifbox{background:#edf7f2;border-left:4px solid var(--teal);border-radius:0 9px 9px 0;padding:12px 16px;margin:12px 0 0}
+details{border-top:1px dashed var(--line);margin-top:14px;padding-top:10px}
+summary{cursor:pointer;color:var(--teal);font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+th,td{border-bottom:1px solid #e4dccb;padding:8px 8px 8px 0;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+footer{color:var(--muted);font-size:.86rem;padding:0 0 42px}
+.backlink{display:inline-block;text-decoration:none;font-weight:700;margin-bottom:4px}
+.nav{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:14px;font-size:.92rem}
+@media(max-width:820px){.answers{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><a href="../../">← 返回「同构坍缩 · 公共审阅站」</a></div>
+<header class="hero"><div class="wrap">
+  <p class="eyebrow">公开对照 · 同题多答</p>
+  <h1>同题多答 · 第 001 号</h1>
+  <p class="lede">同一个问题，三个人给出的结论不一定相同。这里不选冠军，只把每个人的结论、理由、缺的证据和真正的分歧摆在一起。</p>
+  <div class="tags"><span class="tag">2 道题</span><span class="tag">3 个回答者</span><span class="tag">非盲评</span><span class="tag">不是裁决</span><span class="tag">2026-12-20</span></div>
+</div></header>
+<main class="wrap">
+  <section>
+    <h2>先说清楚：这份对照是怎么来的</h2>
+    <p><strong>回答者甲（发起人，非专业读者）</strong>先回答第一题，<strong>回答者乙（AI 助手）</strong>随后给出自己的答案并对照；接着把题目拿给<strong>回答者丙（第三人）</strong>。第二题沿用了同样的顺序。丙的答案由发起人口头转述，本页按原意整理。</p>
+    <p class="small">回答顺序是公开的，不是盲测；没有安排独立评审，也没有统计意义上的“公众样本”。三个回答都是真实表达，但不能代表所有老师、学生或公众。这里用的“甲／乙／丙”是匿名角色。</p>
+    <h3>为什么叫“同题多答”</h3>
+    <p>项目想要处理的场景之一，是同一个问题出现不止一种成立的回答：有的差别来自前提，有的来自证据，有的来自评分标准里的裁量空间。这份记录只做一件事：<strong>先把不同答案背后的理由摊开，再标出哪些地方只是意见不同、哪些地方需要补证据。</strong></p>
+  </section>
+
+  <section id="q1">
+    <p class="qnum">第一题 · AI 批改正式成绩</p>
+    <h2>600 份试评一致率 85%，能直接给正式成绩吗？</h2>
+    <div class="prompt"><strong>题目：</strong>某大学计划把一款 AI 批改系统用于期末简答题的正式成绩。学校在 600 份往届答卷上试过：AI 的给分与老师给出的分数有 <strong>85% 的一致率</strong>。学校能否据此直接用于正式成绩？</div>
+
+    <div class="answers">
+      <article class="answer">
+        <span class="who">回答者甲 · 发起人（非专业读者）</span>
+        <div class="verdict">不能</div>
+        <ul>
+          <li>有些答案不严谨，处在“可给可不给”的模糊空间；老师可能酌情给分，AI 不行。</li>
+          <li>除去计算这类有明确结果的题，一些主观题里 AI 的判断和人的差异大。</li>
+        </ul>
+        <p class="small">整理自原口述回答，保留原意。</p>
+      </article>
+      <article class="answer one">
+        <span class="who">回答者乙 · AI 助手</span>
+        <div class="verdict">不能直接用于正式成绩<br><span style="font-size:.9rem">可在教师复核下辅助试点</span></div>
+        <ul>
+          <li>“85% 一致”的口径不清：是同一分数，还是差一分内也算？600 份是哪类题、哪些分数段？按字面仍有约 90 份不一致，需要分清错在哪儿。</li>
+          <li>缺少老师和老师之间的一致率作为基线。老师的分数不是“真值”，AI 可能只是复制了某位老师的偏好。</li>
+          <li>正式成绩还关系到告知、说明理由、申诉和教师最终负责，不能只凭一个平均数。</li>
+          <li>可先“影子运行”：AI 给参考分，老师定最终分，按题型与分数段记录错误。</li>
+        </ul>
+      </article>
+      <article class="answer">
+        <span class="who">回答者丙 · 第三人（由发起人转述）</span>
+        <div class="verdict">能</div>
+        <ul>
+          <li>更高效；有些老师也不愿意去批改试卷。</li>
+          <li>AI 一旦指令清晰，会更客观、公平。</li>
+        </ul>
+        <p class="small">原意：更高效、减轻教师负担；指令明确之后更客观和公平。</p>
+      </article>
+    </div>
+
+    <div class="compare">
+      <h3>对照：哪些地方一致，哪些地方冲突</h3>
+      <ul>
+        <li><strong>共同点：</strong>三人都把“效率”和“公平”当成评分系统值得追求的东西；差别在信任的根据。甲担心 AI 不懂酌情给分，乙要求先验证再谈正式使用，丙认为指令清晰后 AI 可以更客观、公平。</li>
+        <li><strong>甲和乙：结论相同，理由不同。</strong>甲从课堂评分的裁量空间出发；乙从“85% 这个证据够不够”出发，补了统计口径和程序。</li>
+        <li><strong>丙和甲、乙：结论相反。</strong>丙给出了“效率、教师负担、指令清晰后更客观”的三条理由。它们可以是引入 AI 的重要动机，但还没有直接证明“凭借这 85% 的试评一致率，可以直接决定正式成绩”。</li>
+        <li><strong>不是谁更聪明，而是标准没定：</strong>如果问“值不值得在教师复核下做辅助试点”，三种立场可能都会说可以；但题目问的是“据此直接用于正式成绩”，丙的论证还没有回答错误率、人类基线和申诉程序。</li>
+      </ul>
+      <div class="ifbox"><strong>若想听听丙的后续：</strong>“如果一个学生被 AI 扣错分，他拿什么材料、向谁申辩、谁有权改分？”如果他认真答了，可能会发现他支持的是“辅助评分”，而不是“无人负责的正式成绩”。</div>
+    </div>
+
+    <div class="missing">
+      <h4 style="margin:.1em 0 .3em">还缺的证据（这道题没有标准答案）</h4>
+      <ul>
+        <li>85% 的定义：严格同分、差一分以内，还是通过/不通过一致？是否包含同一批用于调参的 600 份？</li>
+        <li>分题型、分分数段的一致率；老师与老师独立评分的一致率；有争议时的裁定基线。</li>
+        <li>错误代价：把“可给可不给”改错和把确定答错改错，后果一样吗？谁承担？</li>
+        <li>不同学生群体是否被不同程度地误判；AI 的输出是否稳定、可复现。</li>
+        <li>正式使用前的告知、教师复核、申诉流程与可追责主体。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="q2">
+    <p class="qnum">第二题 · 异议复核的举证顺序</p>
+    <h2>AI 说“你不符合条件”，第一步该谁先举证？</h2>
+    <div class="prompt"><strong>题目：</strong>某高校准备设一个“AI 咨询答复异议复核”渠道。一名学生收到校园奖学金咨询 AI 的回复：“你不符合申请条件。”学生说：“我符合。”复核开始时，第一步应当由谁先拿出证据？<strong>A</strong> 申请人先举证；<strong>B</strong> 运营方先说明规则和判断依据；<strong>C</strong> 两边同时提交；<strong>D</strong> 其他／按问题拆开。</div>
+
+    <div class="answers">
+      <article class="answer">
+        <span class="who">回答者甲 · 发起人（非专业读者）</span>
+        <div class="verdict">C · 双方同时提交</div>
+        <ul>
+          <li>避免复核材料提前泄露，被对方有针对性地补交“对抗材料”。</li>
+          <li>对双方手里的材料和准备时间都公平。</li>
+        </ul>
+        <p class="small">整理自原口述回答。</p>
+      </article>
+      <article class="answer one">
+        <span class="who">回答者乙 · AI 助手</span>
+        <div class="verdict">B → C · 先说明理由，再同时提交</div>
+        <ul>
+          <li>信息不对称：若学生只收到一句“不符合”，不知道要反驳哪条规则、哪项事实，同时开始也只是形式上的公平。</li>
+          <li>运营方先公开适用规则、作出结论所依据的材料与判断过程；之后双方同期限举证、互相回应。</li>
+          <li>“学校管规则与判定过程、申请管自己的个人事实”，不等于把责任全推给一方。</li>
+          <li>防材料泄露要靠保密规则、回避、禁止单方接触、独立复核和证据登记，不能只靠“同时”。</li>
+        </ul>
+      </article>
+      <article class="answer">
+        <span class="who">回答者丙 · 第三人（由发起人转述）</span>
+        <div class="verdict">B · 运营方先说明</div>
+        <ul>
+          <li>先给出“不符合”的理由，学生才能补齐缺漏的材料。</li>
+          <li>不会耽误人的时间。</li>
+        </ul>
+        <p class="small">原意：先清楚说明理由，申请人才知道要补什么；也能减少无效提交。</p>
+      </article>
+    </div>
+
+    <div class="compare">
+      <h3>对照：其实可以合起来</h3>
+      <ul>
+        <li><strong>三人都没有单独选 A</strong>（完全由申请人先自证）：只有一句“不符合”，学生很难有效回应。</li>
+        <li><strong>乙的 B→C 和丙的 B 是同一方向：</strong>先让运营方说明，学生才知道要补什么、质疑什么。丙还补了一个效率理由：减少盲目的材料提交。</li>
+        <li><strong>甲的 C 与 B 不一定矛盾：</strong>如果拒绝通知本来就写明了完整规则和理由，C 可以直接作为第一步；如果只给了“AI 说你不符合”，B 就是前置条件。把两者接起来：<strong>先告知 → 双方同期限提交 → 各自书面回应 → 独立复核</strong>。</li>
+        <li><strong>要小心：</strong>B 不能只是“让学生补材料”。学生也可能要质疑规则不适用，或 AI 判断错了；必须允许对规则和判断提出异议。“同时”之外还要有具体的期限与回应机会。</li>
+      </ul>
+    </div>
+
+    <div class="missing">
+      <h4 style="margin:.1em 0 .3em">还缺的证据／待定的规则</h4>
+      <ul>
+        <li>实际拒绝通知里写了什么？是完整理由，还是一句“不符合”？有没有附适用规则？</li>
+        <li>提出异议后，学生是否能质疑规则本身和 AI 判断，而不仅仅是补材料？</li>
+        <li>双方各需要多少时间、有没有人力协助？“同一期限”是否足以抵消资源差别？</li>
+        <li>谁可以查看对方材料；怎样防止泄露和事后补造材料；由谁独立复核。</li>
+        <li>“不会耽误时间”需要实测：一次反驳平均要几天，来回几次。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>这两题合起来说明了什么</h2>
+    <ul>
+      <li><strong>同一道题，回答可以不只一个。</strong>但“多答”不等于“都对”：第一题有三种立场，第二题三个人在方向上能拼起来。</li>
+      <li><strong>光有结论，很难比较。</strong>把结论放下一层，看理由，才看得出分歧卡在“证据标准”“信息不对称”还是“对 AI 的信任”。</li>
+      <li><strong>下一步不是投票，是补证据。</strong>第一题缺人类评分基线、按题型误差与申诉结果；第二题缺真实的受理流程与时限。补上之后，也许某些答案会合并，也可能出现第四种答法。</li>
+      <li><strong>“多答案都成立”不能自动补全 AI 的答案。</strong>要先把每一种成立的条件说清楚；否则只是把不同意见堆在一起。</li>
+    </ul>
+    <p class="small">本页只记录这一次对照，不是盲评，不是独立评审，也不是“公众已经同意”。没有给答题者打分。</p>
+    <div class="nav">
+      <a href="../../review/index.html">去看看同构校验台 →</a>
+      <a href="../../trial/index.html">首轮试用记录 001 →</a>
+      <a href="../../">返回首页</a>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><p>同构坍缩 · 公共审阅站 · 同题多答第 001 号 · 2026-12-20。回答者以甲、乙、丙匿名；第三人由发起人转述。</p></footer>
+</body>
+</html>
