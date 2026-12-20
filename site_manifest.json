@@ -1,7 +1,7 @@
 {
   "site": "同构坍缩 · 公共审阅站",
   "version": "2026-12-20-v2",
-  "generated_utc": "2026-12-20T07:22:51.707290+00:00",
+  "generated_utc": "2026-12-20T07:39:13.282347+00:00",
   "files": {
     ".nojekyll": {
       "bytes": 0,
@@ -76,8 +76,8 @@
       "sha256": "2180ceec9d3ba5119f3a8349ce2ac499a186f3ed00fb51ce76bd1464d22e21af"
     },
     "README.md": {
-      "bytes": 1495,
-      "sha256": "c3cec7329938efe3b68c9d1f38308ab7323dff7099669bfbe7f6fdac4669c805"
+      "bytes": 1506,
+      "sha256": "789c296503ac897caf66078445579f05d9ec3c9aa890848f4b3b498630ca2271"
     },
     "review/index.html": {
       "bytes": 74746,

@@ -1,6 +1,6 @@
 # 同构坍缩 · 公共审阅站（静态站点）
 
-固定入口（部署后）：<https://qwer-123456-156.github.io/isomorphism-public/>
+固定入口（2026-12-20 已上线）：<https://qwer-123456-156.github.io/isomorphism-public/>
 
 - `index.html` — 固定入口首页
 - `review/` — 《同构校验台》互动审阅工具（原 `iso_public_viewer_20261219/index.html` 的镜像，外加返回首页链接）
