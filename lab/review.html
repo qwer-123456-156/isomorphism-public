@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>普通人审阅 AI 模型的十二个问题 · 模型台</title>
+<title>审阅 AI 模型的十二个问题 · 清单 · 模型台</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <style>
@@ -47,8 +47,8 @@
   <main class="review-doc">
     <header class="review-hero">
       <div class="eyebrow">先看数字之前 · 公共审阅</div>
-      <h1>普通人审阅 AI 模型的十二个问题</h1>
-      <p><strong>先别问“模型多准”，先问它站在谁一边。</strong> 这份清单不是民主本身，只是把最容易被数字藏掉的问题摆到桌面上。它先审我们自己的模型台。</p>
+<h1>审阅 AI 模型的十二个问题（清单）</h1>
+<p><strong>先别问“模型多准”，先问它站在谁一边。</strong> 这是一份<b>审阅清单，不是要你一次答完的问卷</b>：挑一条你最想追问的看，在下面留下那条。它把最容易被数字藏掉的问题摆到桌面上，也先审我们自己的模型台。</p>
       <p class="review-note"><strong>这是 2026-12-19 的静态公开存档。</strong>原页里的“提交给邀请人”依赖运行在邀请人电脑上的本地服务，静态网页不能代收。文中的反馈数量是 2026-12-17 的历史记录；页面底部的表单现在只做“保存在本机并导出”，请把导出的文字发给邀请你的人。</p>
     <p class="review-note"><strong>哪一句看不懂，那不是你笨，是我们没写清楚。</strong> 把题号写进页面最下面的反馈框即可。如果你只有一分钟，先看第 1、4、10 题：谁出钱、谁担代价、错了找谁。</p>
       <a class="btn btn-ghost" href="index.html#public-review-entry">← 返回模型台</a>
@@ -173,7 +173,7 @@
       function selectedRefs() { return [...form.querySelectorAll('input[name="refs"]:checked')].map(x => Number(x.value)); }
       function message() {
         const refs = selectedRefs();
-        return '《普通人审阅 AI 模型的十二个问题》反馈' +
+        return '《审阅 AI 模型的十二个问题（清单）》反馈' +
           (refs.length ? '\n最想追问：第 ' + refs.join('、') + ' 条' : '') +
           '\n\n' + (textEl.value.trim() || '（还没有写内容）');
       }

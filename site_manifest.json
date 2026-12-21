@@ -1,7 +1,7 @@
 {
   "site": "同构坍缩 · 公共审阅站",
-  "version": "2026-12-20-v4",
-  "generated_utc": "2026-12-20T08:53:11.487795+00:00",
+  "version": "2026-12-21-v5",
+  "generated_utc": "2026-12-21T10:02:35.830038+00:00",
   "files": {
     ".nojekyll": {
       "bytes": 0,
@@ -12,12 +12,12 @@
       "sha256": "3c656dfede59d3c2c006cc6728a9d9e85ca99a97e5c3849d4b271c376d94c79a"
     },
     "downloads/iso_public_viewer_20261219.zip": {
-      "bytes": 2537018,
-      "sha256": "53d3ae823e3a52c9704129f5ec866bdcf63079e8a74e0f43af1b9d5aa3d67ccc"
+      "bytes": 2538429,
+      "sha256": "1e45df1711529fae289ff4dd5f5adc8657ad75acf35eadc22ac5a5f5995fd49b"
     },
     "index.html": {
-      "bytes": 12196,
-      "sha256": "e3d2094c4d8e7bec6fbccdd90b33833662fb20053845b5a5e6800f6bae317185"
+      "bytes": 12238,
+      "sha256": "73b3935bce45f9f5fe5e0d4dc2790aaab8f340e9e9f0704e14b1c0e3d6ca385f"
     },
     "lab/app.js": {
       "bytes": 24365,
@@ -60,16 +60,16 @@
       "sha256": "1e100022c4e28624cd7c399c237b56c54931b12d76ff22e79580a583522285cb"
     },
     "lab/index.html": {
-      "bytes": 62721,
-      "sha256": "850dc753080811964fa7b4dfcdfe3865604eb28be6757a5ab5d94a7dc1dbf72e"
+      "bytes": 62740,
+      "sha256": "237d8151e6f38cfe60cfc6855eeeb5a6b71b08cca54a82741712762224599a50"
     },
     "lab/lab.js": {
       "bytes": 76069,
       "sha256": "de1c2dee3283060108327fc635783389d8778c4a9da382d43f48bdcd42565a7d"
     },
     "lab/review.html": {
-      "bytes": 17933,
-      "sha256": "a3a9f73abd29362e7d44bc785a33dfa392b616564a2f007648d7b70e9b428fee"
+      "bytes": 18017,
+      "sha256": "ce053044b414eab32c74c43cdbc1711b5266947305ae0ddc5e7c5cb9de8b4cfd"
     },
     "lab/style.css": {
       "bytes": 45927,
@@ -80,12 +80,12 @@
       "sha256": "4a3ac67a5d0ecae8c40ecab9974c422a442914b7798b2fe0c29adb9972cb2a11"
     },
     "README.md": {
-      "bytes": 1610,
-      "sha256": "67360b97642a88d6ef3f1af708e194fe3be62c47fda7e4e224c49f51cb59b3b0"
+      "bytes": 1629,
+      "sha256": "3a4fc1ff5989baa3f9f4903503ef3fc44d87b897970a12c2eee5c077bd49cdc5"
     },
     "review/index.html": {
-      "bytes": 74746,
-      "sha256": "f2a35ee9faf74ba81ff206aa872fd6549e381e34e5f1cdab8a024fcc4198b7cc"
+      "bytes": 76426,
+      "sha256": "14704efacdac684721c287e9baea135c10a6a107526399440d80df27d3ea5c36"
     },
     "robots.txt": {
       "bytes": 23,
