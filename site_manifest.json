@@ -1,7 +1,7 @@
 {
   "site": "同构坍缩 · 公共审阅站",
-  "version": "2026-12-21-v5",
-  "generated_utc": "2026-12-21T10:02:35.830038+00:00",
+  "version": "2026-12-24-v6",
+  "generated_utc": "2026-12-24T12:43:17.423152+00:00",
   "files": {
     ".nojekyll": {
       "bytes": 0,
@@ -20,12 +20,12 @@
       "sha256": "73b3935bce45f9f5fe5e0d4dc2790aaab8f340e9e9f0704e14b1c0e3d6ca385f"
     },
     "lab/app.js": {
-      "bytes": 24365,
-      "sha256": "fe993b4e27780462b31a0df4a513eb1bf4b52df482fd7a18e49b5107415de1fe"
+      "bytes": 24851,
+      "sha256": "8b9b150c83581f73224f130f8e40a7dc5885ee317462400016cad400cdbb00f4"
     },
     "lab/data/bundle.js": {
-      "bytes": 234590,
-      "sha256": "8d7451acbefc7af447705d5bf36c964d44576ce9d9ea1075c602534d11af321b"
+      "bytes": 251230,
+      "sha256": "2d4f9129ba6c145bce736f700fef9cc13049cb3805e6ab076a3ed317ee9c1bb5"
     },
     "lab/data/core_hash_after.json": {
       "bytes": 9099,
@@ -44,8 +44,8 @@
       "sha256": "96c768eff71ab630e9ff74c04e5e68a5af6d9fb1c8cd47ea9bd18a1eef07d712"
     },
     "lab/data/v1_interface_results.json": {
-      "bytes": 177650,
-      "sha256": "ecefdc23b130849edaff2daad6c37a1b18b0154b12a4dfdd6ad981d529acad47"
+      "bytes": 191808,
+      "sha256": "bc5141db6593aa501290f5ed8033c35c9835283e4249a6f693661eaa8d481c98"
     },
     "lab/data/v3_real_results.json": {
       "bytes": 35598,
@@ -60,12 +60,12 @@
       "sha256": "1e100022c4e28624cd7c399c237b56c54931b12d76ff22e79580a583522285cb"
     },
     "lab/index.html": {
-      "bytes": 62740,
-      "sha256": "237d8151e6f38cfe60cfc6855eeeb5a6b71b08cca54a82741712762224599a50"
+      "bytes": 63730,
+      "sha256": "cb645aab36185d290ac6d437101d200e69e266f3b9b51e2dbc03eea3755a563f"
     },
     "lab/lab.js": {
-      "bytes": 76069,
-      "sha256": "de1c2dee3283060108327fc635783389d8778c4a9da382d43f48bdcd42565a7d"
+      "bytes": 76120,
+      "sha256": "e69ba287ae97cbce85451d91ccc328d57c82d4ed2cda26aeba49a9ec2fa5c81d"
     },
     "lab/review.html": {
       "bytes": 18017,
@@ -80,8 +80,8 @@
       "sha256": "4a3ac67a5d0ecae8c40ecab9974c422a442914b7798b2fe0c29adb9972cb2a11"
     },
     "README.md": {
-      "bytes": 1629,
-      "sha256": "3a4fc1ff5989baa3f9f4903503ef3fc44d87b897970a12c2eee5c077bd49cdc5"
+      "bytes": 2154,
+      "sha256": "9199e26d057e63197c4a4812a2f9ee8f00fded824d8e29fd71ddfe49acfe4cf3"
     },
     "review/index.html": {
       "bytes": 76426,

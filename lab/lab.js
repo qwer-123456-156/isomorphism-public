@@ -505,7 +505,7 @@
       `<div class="lab-kpi diag-kpi"><span>洁净成本交叉 h*（s=h）</span><strong>${cross === null ? '无交点' : cross.toFixed(4)}</strong><small>${crossNote}</small></div>` +
       `<div class="lab-kpi diag-kpi"><span>洁净暴力超时阈值 h_to（s=h）</span><strong>${timeoutS === null ? '无交点' : timeoutS.toFixed(4)}</strong><small>${timeoutNote}；噪声下以现场 s 分布为准</small></div>` +
       `<div class="lab-kpi diag-kpi"><span>理论负例通过率 p_pseudo^k</span><strong>${pct(a.theory_pseudo_pass_rate, 2)}</strong><small>当前 k=${run.inputs.k} 的独立挑战解析期望</small></div>` +
-      `<div class="lab-kpi diag-kpi"><span>负例口径 ≤5% 所需最小 k</span><strong>${kMin === null ? '≥65（超出范围）' : 'k ≥ ' + kMin}</strong><small>仅是“负例内部”目标，不是主口径停止线；当前 k=${run.inputs.k}</small></div>`;
+      `<div class="lab-kpi diag-kpi"><span>负例口径 ≤5% 所需最小 k</span><strong>${kMin === null ? '≥65（超出范围）' : 'k ≥ ' + kMin}</strong><small>2026-12-24新版已把“伪同构内部通过率”设为5%停止门（至少20个伪同构尝试）；当前 k=${run.inputs.k}</small></div>`;
     renderV1PhaseMap(run.inputs);
     $('#v1LabCompute').textContent = `浏览器本次现场计算 ${run.local_compute_ms.toFixed(1)} ms（仅为计算耗时，不是模型验证时间）。输入 N=${run.inputs.N} · h=${run.inputs.h} · noise=${run.inputs.noise} · pseudo=${run.inputs.pseudo} · R=${run.inputs.replicas} · k=${run.inputs.k}。`;
     $('#v1LabDownload').disabled = false;
@@ -1235,7 +1235,7 @@
       `<div class="query-row"><span>查询 q</span><strong>${val.toFixed(2)}% · ${exactRow ? '已测 5% 网格点' : '非网格，线性插值'}</strong></div>` +
       extraRows +
       `<div class="query-row"><span>GCC 近似 95% MC 区间（${trials} 次 trial）</span><strong>${pct(mcLo, 2)}–${pct(mcHi, 2)}</strong></div>` +
-      `<div class="query-row"><span>存档 80% 共识临界 q_c</span><strong>${pct(qc, 4)}</strong></div>` +
+      `<div class="query-row"><span>存档 GCC 达到80% 的临界 q_c</span><strong>${pct(qc, 4)}</strong></div>` +
       `<div class="query-row"><span>边缘数 / 平均度</span><strong>${fnum(D.v3.percolation.edges)} · ${D.v3.percolation.mean_degree.toFixed(2)}</strong></div>` +
       `<div class="query-note">${exactRow ? '这是已测 5% 网格点；GCC 区间为 50 次 trial 均值的近似正态区间（均值 ± 1.96·trial SD/√50）。' : '查询值未吸附到 75%：GCC 是在两侧已测点（' + (lo.q * 100).toFixed(0) + '% 与 ' + (hi.q * 100).toFixed(0) + '%）之间做线性插值；不是新测量，也不含插值模型误差。'} q_c 是由均值曲线过 80% 线插值得到的临界值，不是直接实测点。</div>`;
   }

@@ -52,6 +52,8 @@
     </div>
   </div>
 
+  <div style="background:#e7f3ef;color:#174a40;border-bottom:1px solid #a7c9bf;padding:12px 20px;font:14px/1.75 'Microsoft YaHei','PingFang SC',sans-serif;text-align:center"><strong>2026-12-24 更新：</strong>V1-interface 数据已换为“内部 FAR 停止门”新版本（32/32 个 pseudo=5% verifier 组提前停，旧主门 0 次；早停≠风险下降）；合成 V3 为 true-schema 图，q_c <strong>6.71%</strong>、基础 GCC 8.30%（旧余弦图 4.16%/8.70% 只作历史）。V2 旧 false_reject 口径已在仓库更正（见 <a href="https://github.com/qwer-123456-156/isomorphism-collapse/issues/4" style="color:#0b6f63">勘误 Issue #4</a>），本页 V2 存档旧字段请勿当完整误拒率。</div>
+
   <main id="main" class="page-shell">
 
     <!-- ===================== MODEL LAB ===================== -->
@@ -456,15 +458,15 @@
       </div>
 
       <section class="warning-panel" aria-labelledby="v1-warning-title">
-        <div class="warning-figure" aria-hidden="true">41.19<span>%</span></div>
+        <div class="warning-figure" aria-hidden="true">41.27<span>%</span></div>
         <div class="warning-copy">
-          <div class="eyebrow warning-eyebrow">显著警示 · pseudo = 5%</div>
-          <h3 id="v1-warning-title">4 次挑战不足以拦伪同构</h3>
+          <div class="eyebrow warning-eyebrow">2026-12-24 更新 · 内部 FAR 停止门</div>
+          <h3 id="v1-warning-title">32/32 个 pseudo=5% 校验器组提前停</h3>
           <p>
-            按<strong>全部尝试</strong>口径，误接受率 <strong>2.0848%</strong>；<strong>条件误接受率</strong> <strong>2.1667%</strong>；
-            但只看<strong>伪同构负例内部</strong>，接受率高达 <strong>41.19%</strong>。
+            新版本把<strong>伪同构负例内部通过率 &gt;5%</strong>设为停止门（5%，至少20个伪同构尝试）：全部 32 个 pseudo=5% 的 verifier 组提前停止。
+            停止时 attempted <strong>13,040</strong>、false_accepts <strong>272</strong>、invalid <strong>659</strong>，内部率 <strong>41.27%</strong>；pseudo=0 与 brute_force 不变。
           </p>
-          <p class="warning-sub">主指标与条件指标都在 5% 停止线以下（组级最大误接受率 2.4658%、最大条件误接受率 2.5531%），但这不代表挑战检查足够可靠：它留下了明显的负例穿透。挑战导致真同构未接受（非超时）理论值约 0.8%（1−0.998⁴），k 增大需权衡；超时另计。</p>
+          <p class="warning-sub"><strong>停止不是把风险降下来。</strong>旧全量（未早停）attempted 155,648、false_accepts 3,245、invalid 7,878，内部率 41.19%；旧全部尝试口径 2.0848%、条件口径 2.1667%，旧全尝试FAR门 0 次触发。挑战导致真同构未接受（非超时）理论值约 0.8%（1−0.998⁴），k 增大需权衡；超时另计。</p>
         </div>
       </section>
 
@@ -498,7 +500,7 @@
       <div class="v1-summary-row">
         <div class="summary-pill"><span>停止事件</span><strong id="v1StopCount">—</strong></div>
         <div class="summary-pill"><span>校验器完成</span><strong id="v1VerifierDone">—</strong></div>
-        <div class="summary-pill"><span>主口径 FAR &gt;5% 停止</span><strong id="v1FarStopCount">—</strong></div>
+      <div class="summary-pill"><span>内部 FAR &gt;5% 停止（2026-12-24 新版）</span><strong id="v1FarStopCount">—</strong></div>
         <p id="v1StopSummary" class="summary-note"></p>
       </div>
 
@@ -650,7 +652,7 @@
       </div>
       <p class="section-lede">
         真实数据：<strong>AG News 2,000 条文本，4 个主题</strong>（仅作为“同 Schema”的粗粒度代理）· <strong>all-MiniLM-L6-v2</strong> · 384 维 · L2 归一化。
-        与合成 V3 的 0.85 阈值和 4.16% q_c 不同，这里校准出 0.685，并得到约 73.0% 的真实渗透临界密度。
+        与合成 V3 的 true-schema 图 0.85 阈值和 6.71% q_c 不同，这里校准出 0.685，并得到约 73.0% 的真实渗透临界密度。
       </p>
 
       <div class="stat-grid stat-grid-v3 stats-similarity">
@@ -739,7 +741,7 @@
             <span class="chart-badge">阈值 0.685 · 50 trials</span>
           </div>
           <div class="chart-svg" id="chart-percolation"></div>
-          <figcaption>阈值 0.685 下 2,107 条边、平均度 2.11、基础 GCC 2.50%；80% 全局共识 q_c≈73.0%（约 1,460/2,000 翻译节点），远高于合成 V3 的 4.16%。</figcaption>
+          <figcaption>阈值 0.685 下 2,107 条边、平均度 2.11、基础 GCC 2.50%；GCC 达到 80% 的 q_c≈73.0%（约 1,460/2,000 翻译节点），高于合成 true-schema V3 的 6.71%（旧余弦图的 4.16% 只作历史）。</figcaption>
         </figure>
       </div>
 

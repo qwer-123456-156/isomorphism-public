@@ -1,5 +1,7 @@
 # 同构坍缩 · 公共审阅站（静态站点）
 
+> **2026-12-24 更新：** `lab/` 的 V1-interface 数据与 `bundle.js` 的 v1 已换为内部FAR停止门新版本（32/32 pseudo=5% verifier组提前停；停止时内部率41.27%，旧全量41.19%只作历史），相关文案/状态标签已更新。合成 V3 的旧 q_c 4.16% 改标为 true-schema 6.71%（真实 AG News q_c≈73.0% 不变）。**V2 的旧 `false_reject` 字段在本静态存档中仍是旧口径；2026-12-24 的更正见仓库 Issue #4，不要把本页 V2 旧 false_reject 当完整误拒率。**
+
 固定入口（2026-12-20 已上线）：<https://qwer-123456-156.github.io/isomorphism-public/>
 
 - `index.html` — 固定入口首页

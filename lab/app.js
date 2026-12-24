@@ -38,6 +38,7 @@
     if (!reason) return { label: '完成', cls: 'status-ok' };
     if (reason === 'single_timeout_gt_60s') return { label: '超时停止', cls: 'status-danger' };
     if (reason === 'false_accept_rate_gt_5pct') return { label: '误接受率停止', cls: 'status-danger' };
+    if (reason === 'false_accept_rate_among_invalid_gt_5pct') return { label: '内部FAR停止（2026-12-24）', cls: 'status-danger' };
     return { label: String(reason), cls: 'status-muted' };
   };
 
@@ -138,7 +139,7 @@
     const noteBits = [];
     if (b.stop_reason === 'single_timeout_gt_60s') noteBits.push('暴力枚举触发单次超时停止，60 s 是上限值。');
     if (v.stop_reason === 'single_timeout_gt_60s') noteBits.push('校验器触发单次超时停止。');
-    if (g.pseudo > 0) noteBits.push('当前含伪同构 5%：请查看负例内部接受率，不要只看主口径。');
+    if (g.pseudo > 0) noteBits.push('当前含伪同构 5%：新版把内部通过率作为5%停止门；也请并列看主口径与条件口径，不要只看总体。');
     if (g.noise > 0) noteBits.push('当前含 5% 逐坐标噪声：观测相似度 s_obs 会下降，暴力枚举更易撞墙。');
 
     function card(method, m, status) {
@@ -147,7 +148,7 @@
       const medianLabel = m.seconds_median === null ? '—' : fsec(m.seconds_median);
       const avgLabel = m.time_average_seconds === null ? '—' : fsec(m.time_average_seconds);
       const extraInvalid = (m.invalid_attempts || 0) > 0
-        ? metricHtml('负例内部接受率（诊断）', pct(m.false_accept_rate_among_invalid, 2), true)
+        ? metricHtml('负例内部接受率（停止门判据）', pct(m.false_accept_rate_among_invalid, 2), true)
         : '';
       return `<article class="method-card${isStopped ? ' is-stopped' : ''}">
         <div class="method-head">
@@ -220,13 +221,14 @@
   const vCounts = V1.summary.method_stop_counts.verifier_challenge || {};
   const v1TimeoutAll = (bCounts.single_timeout_gt_60s || 0) + (vCounts.single_timeout_gt_60s || 0);
   const v1FarAll = (bCounts.false_accept_rate_gt_5pct || 0) + (vCounts.false_accept_rate_gt_5pct || 0);
+  const v1InternalFarAll = (bCounts.false_accept_rate_among_invalid_gt_5pct || 0) + (vCounts.false_accept_rate_among_invalid_gt_5pct || 0);
   $('#v1StopCount').textContent = String(v1TimeoutAll);
   $('#v1VerifierDone').textContent = `${vCounts.completed || 0}/64`;
-  $('#v1FarStopCount').textContent = String(v1FarAll);
+  $('#v1FarStopCount').textContent = String(v1InternalFarAll);
   $('#v1StopSummary').textContent =
     `暴力枚举 ${bCounts.completed || 0} 组完成 / ${bCounts.single_timeout_gt_60s || 0} 组超时停止；` +
-    `校验器 ${vCounts.completed || 0} 组完成 / ${vCounts.single_timeout_gt_60s || 0} 超时 / ${vCounts.false_accept_rate_gt_5pct || 0} 误接受率停止。` +
-    `按主口径（全部尝试）没有组越过 5% 停止线。`;
+    `校验器 ${vCounts.completed || 0} 组完成 / ${vCounts.single_timeout_gt_60s || 0} 超时 / ${vCounts.false_accept_rate_gt_5pct || 0} 旧主FAR停止 / ${v1InternalFarAll} 内部FAR停止。` +
+    `2026-12-24 新版内部FAR门（5%，至少20个伪同构尝试）触发 ${v1InternalFarAll}/32 个 pseudo=5% verifier组；旧全尝试门0次。早停不是风险下降。`;
 
   // default view group: current headline group (clean, N=64, h=0.50)
   const defaultV1 = v1Groups.find((g) => g.N === 64 && g.h === 0.5 && g.noise === 0 && g.pseudo === 0) || v1Groups[0];
@@ -419,9 +421,9 @@
     xDomain: [0, 100], yDomain: [0, 100], dots: true,
     xTicks: [0, 20, 40, 60, 80, 100], yTicks: [0, 20, 40, 60, 80, 100],
     yTickFormat: (v) => v + '%', xLabel: '翻译节点密度 q（%）', yLabel: '最大连通分量 GCC（%）',
-    hLines: [{ y: 80, label: '80% 全局共识阈值', color: '#8d7c4c' }],
+    hLines: [{ y: 80, label: '80% GCC 阈值', color: '#8d7c4c' }],
     vLines: [{ x: perc.critical_translator_density * 100, label: 'q_c≈73.0%', color: '#ad4b32' }],
-    ariaLabel: '真实渗流曲线：阈值0.685、2107条边、基础GCC2.50%，80%共识需要约73.0%翻译节点。'
+    ariaLabel: '真实渗流曲线：阈值0.685、2107条边、基础GCC2.50%，GCC达到80%需要约73.0%翻译节点。'
   });
 
   /* ------------------------------------------------------------------ */
