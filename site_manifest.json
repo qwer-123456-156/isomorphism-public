@@ -1,7 +1,7 @@
 {
   "site": "同构坍缩 · 公共审阅站",
-  "version": "2026-12-26-v8",
-  "generated_utc": "2026-12-26T08:18:44.293464+00:00",
+  "version": "2026-12-26-v9",
+  "generated_utc": "2026-12-26T09:04:50.490534+00:00",
   "files": {
     ".nojekyll": {
       "bytes": 0,
@@ -20,8 +20,8 @@
       "sha256": "1e45df1711529fae289ff4dd5f5adc8657ad75acf35eadc22ac5a5f5995fd49b"
     },
     "index.html": {
-      "bytes": 13950,
-      "sha256": "a169fcf89f9e4ede75530df472e18be9ca704acd4021c86e15d2641e1043edf7"
+      "bytes": 14093,
+      "sha256": "7d723b94d84574e45a70ccbf405e067a7ddfc521ceab2995afd1551381d849ac"
     },
     "lab/app.js": {
       "bytes": 24851,
@@ -88,8 +88,8 @@
       "sha256": "563d98fff1e6e9f0b59c7e8f8e8d16af31f999a6fb73ca69a575e51c54a07f5b"
     },
     "relation_app/index.html": {
-      "bytes": 9872,
-      "sha256": "89125d8fd54ad43d99466efe2961ba5888f22cc025c44aa399ff151d94159160"
+      "bytes": 10504,
+      "sha256": "ffcbf579dfae776966faf0ed35f8706d4030d1557d643bbd5110371c92a0eac1"
     },
     "relation_app/styles.css": {
       "bytes": 10393,
