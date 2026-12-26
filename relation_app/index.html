@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>同题，未必同角 · 两句话关系拆解卡</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">同构 · 异角 / 关系判断卡</p>
+    <h1>同题，未必同角。</h1>
+    <p class="lead">把同一件事的两种表达放在一起，拆开三问：<br>是不是同一个问题？是不是同一个角度？结论方向是否一致？</p>
+    <div class="badges" aria-label="产品属性">
+      <span>本地运行</span><span>不上传</span><span>不需要登录</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="notice" role="note">
+    <strong>不是自动裁判。</strong> 本页不调用大模型、不判断谁对谁错；它只是把你对三个问题的回答，整理成一张可解释的关系卡。所有文字只留在你的浏览器里。
+  </div>
+
+  <section class="card" aria-labelledby="inputs-title">
+    <div class="step">01 · 写下两种表达</div>
+    <div class="card-head">
+      <h2 id="inputs-title">把 A 与 B 放在一起</h2>
+      <span class="mini">同题？同角？</span>
+    </div>
+    <div class="samples" aria-label="示例">
+      <span>试试示例：</span>
+      <button type="button" class="sample-btn" data-sample="0">同题近义</button>
+      <button type="button" class="sample-btn" data-sample="1">同题异角</button>
+      <button type="button" class="sample-btn" data-sample="2">同角冲突</button>
+      <button type="button" class="sample-btn" data-sample="3">不同问题</button>
+    </div>
+    <div class="input-grid">
+      <label class="field">
+        <span class="field-label"><b>A</b> 第一种表达</span>
+        <textarea id="textA" rows="4" maxlength="2000" placeholder="例：远程办公提高了员工的工作效率。"></textarea>
+      </label>
+      <label class="field">
+        <span class="field-label"><b>B</b> 第二种表达</span>
+        <textarea id="textB" rows="4" maxlength="2000" placeholder="例：远程办公削弱了同事之间的信任。"></textarea>
+      </label>
+    </div>
+    <p class="field-hint">不要只按“词像不像”来判断。先问：它们是否在讨论同一件事？</p>
+  </section>
+
+  <section class="card" aria-labelledby="questions-title">
+    <div class="step">02 · 拆开三问</div>
+    <div class="card-head">
+      <h2 id="questions-title">先定问题，再定角度，最后看方向</h2>
+    </div>
+
+    <fieldset class="question">
+      <legend><span class="qnum">1</span>它们是在谈<span>同一个问题</span>吗？</legend>
+      <p class="hint">看对象和提问，不看措辞。两句话是否围绕同一件事、回答同一个问题。</p>
+      <div class="segmented" role="group" aria-label="是否同一问题">
+        <button type="button" class="seg-btn" data-q="sameIssue" data-value="yes" aria-pressed="false">是，同一问题</button>
+        <button type="button" class="seg-btn" data-q="sameIssue" data-value="no" aria-pressed="false">不是</button>
+        <button type="button" class="seg-btn" data-q="sameIssue" data-value="unsure" aria-pressed="false">说不清</button>
+      </div>
+    </fieldset>
+
+    <fieldset class="question">
+      <legend><span class="qnum">2</span>它们是在从<span>同一个角度</span>说吗？</legend>
+      <p class="hint">角度 = 看问题的维度 / 回答的子问题。例：谈效率 vs 谈信任 → 不同角度；谈原因 vs 谈对策 → 不同角度；都在谈“成本高不高” → 同一角度。</p>
+      <div class="segmented" role="group" aria-label="是否同一角度">
+        <button type="button" class="seg-btn" data-q="sameAngle" data-value="yes" aria-pressed="false">是，同一角度</button>
+        <button type="button" class="seg-btn" data-q="sameAngle" data-value="no" aria-pressed="false">不是，不同角度</button>
+        <button type="button" class="seg-btn" data-q="sameAngle" data-value="unsure" aria-pressed="false">说不清</button>
+      </div>
+    </fieldset>
+
+    <fieldset class="question" id="stanceQuestion" disabled>
+      <legend><span class="qnum">3</span>在同一角度下，两句话的<span>结论方向</span>一致吗？</legend>
+      <p class="hint" id="stanceHint">只有前两问都为“是”时才需要回答。只问方向，不问谁对：一致、相反，还是说不清？</p>
+      <div class="segmented" role="group" aria-label="同一角度下结论方向">
+        <button type="button" class="seg-btn" data-q="stance" data-value="same" aria-pressed="false">方向一致</button>
+        <button type="button" class="seg-btn" data-q="stance" data-value="opposite" aria-pressed="false">方向相反</button>
+        <button type="button" class="seg-btn" data-q="stance" data-value="unsure" aria-pressed="false">说不清</button>
+      </div>
+    </fieldset>
+
+    <label class="field field-notes">
+      <span class="field-label">拆解备注 <em>（可选，会存进本机记录）</em></span>
+      <textarea id="notes" rows="2" maxlength="1000" placeholder="例：A 谈效率收益，B 谈信任成本；两者都在谈远程办公。"></textarea>
+    </label>
+
+    <div class="actions">
+      <button type="button" class="btn primary" id="generateBtn">生成关系卡</button>
+      <button type="button" class="btn ghost" id="resetBtn">清空</button>
+    </div>
+    <p class="form-msg" id="formMessage" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card result-card" id="resultArea" aria-live="polite" hidden>
+    <div class="step">03 · 关系卡</div>
+    <div class="verdict-row">
+      <div>
+        <div class="verdict-kicker">判定</div>
+        <h2 class="verdict-label" id="verdictLabel"></h2>
+        <code class="verdict-code" id="verdictCode"></code>
+      </div>
+      <span class="stamp">本地拆解</span>
+    </div>
+    <p class="verdict-desc" id="verdictDesc"></p>
+    <div class="two-col">
+      <div class="mini-card">
+        <h3>可以怎么用</h3>
+        <ul id="verdictNext"></ul>
+      </div>
+      <div class="mini-card basis-card">
+        <h3>你的拆解依据</h3>
+        <ul id="basisList"></ul>
+      </div>
+    </div>
+    <div class="result-actions">
+      <button type="button" class="btn secondary" id="copyBtn">复制关系卡文本</button>
+      <span class="small-note" id="saveNote"></span>
+    </div>
+  </section>
+
+  <details class="card details-card">
+    <summary>五类结果怎么读？</summary>
+    <div class="details-body">
+      <p><b>同角度 · 近义改写</b>：同一问题、同一角度、方向一致。可以作为同一说法的不同表述；合并前仍要核对限定词、对象和程度。</p>
+      <p><b>同题 · 异角</b>：讨论同一件事，但回答的是不同维度/子问题。它们可以互补，<b>不能因此说谁对谁错</b>。</p>
+      <p><b>同角度 · 结论相反</b>：同一个问题的同一个角度，但方向相反。不能合并；这也不是“不同角度”的借口，需要证据或复核。</p>
+      <p><b>不同问题</b>：不是在谈同一件事，先别硬放在一起比较。</p>
+      <p><b>还判不了</b>：有前置问题说不清。补充材料或请人复核，不要硬判。</p>
+    </div>
+  </details>
+
+  <details class="card details-card">
+    <summary>口径、限制与隐私</summary>
+    <div class="details-body">
+      <p><b>“同一角度”不是“同义”。</b> 同角度可以方向一致（近义改写），也可以方向相反（结论冲突）。</p>
+      <p><b>“同题异角”不是“谁错”。</b> 它说的只是看问题的维度不同。</p>
+      <p>本工具<b>不判断事实真假</b>，不调用模型来替你分类；五类结果完全由你在上面的三个选择推出。因此它不会比你的判断更聪明，作用是把判断拆开、留痕、可复查。</p>
+      <p>所有文本只存在当前浏览器（记录存在 localStorage）；不上传、不需要账号。换浏览器/清理浏览器数据会丢失本机记录。若要分享，请用导出 JSON 前自行检查是否含敏感文字。</p>
+      <p>版本 0.1 · 2026-12-26 · 同构项目本地判断卡。这不是 V4，也不是“已证实的模型能力”。</p>
+    </div>
+  </details>
+
+  <section class="card history-card" aria-labelledby="history-title">
+    <div class="step">04 · 本机记录</div>
+    <div class="card-head">
+      <h2 id="history-title">最近的判断</h2>
+      <button type="button" class="btn small ghost" id="clearHistoryBtn">清空记录</button>
+    </div>
+    <p class="small-note">只保存在这个浏览器里，最多留 30 条。点击“载入”可以回到当时的两句话和选择。</p>
+    <div id="historyList" class="history-list"></div>
+    <button type="button" class="btn secondary" id="exportBtn">导出全部记录 JSON</button>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <p>同构 · 异角 <span>·</span> 两句话关系拆解卡</p>
+  <p><a href="../index.html">← 返回公共审阅站</a> <span>·</span> <a href="https://github.com/qwer-123456-156/isomorphism-collapse/blob/main/v3_pair_screen_20261226/README.md">原项目 CLI</a> <span>·</span> <a href="https://github.com/qwer-123456-156/isomorphism-collapse/blob/main/v3_external_validations_20261226/DATA_ACCESS.md">数据与复建</a></p>
+</footer>
+<noscript><div class="wrap notice">此页面需要启用 JavaScript 才能生成关系卡。</div></noscript>
+<script src="app.js"></script>
+</body>
+</html>
