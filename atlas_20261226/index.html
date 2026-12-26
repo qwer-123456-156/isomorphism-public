@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>设计全景台 · Isomorphism-Collapse</title>
+<style>
+:root{--ink:#203536;--muted:#607270;--paper:#f4efe4;--card:#fffdf8;--line:#d8cdb8;--deep:#123e42;--teal:#0f6c60;--gold:#bf8a36;--pale:#edf5ef;--red:#9b3f32;--orange:#a96622;--shadow:0 14px 40px rgba(26,42,47,.08)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;line-height:1.6}
+button,input,select{font:inherit}
+a{color:var(--teal)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.hero{background:radial-gradient(1100px 500px at 85% 10%,rgba(196,154,77,.24),transparent 50%),linear-gradient(125deg,#123e42 0,#0d3037 65%,#162a31 100%);color:#fff;padding:46px 0 38px;border-bottom:5px solid var(--gold)}
+.hero .eyebrow{color:#f1c987;font-weight:700;letter-spacing:.13em;font-size:.76rem;margin:0 0 8px}.hero h1{font-family:"Songti SC","SimSun",serif;font-size:clamp(2rem,5vw,3.45rem);line-height:1.15;margin:0;letter-spacing:.02em;font-weight:600}.hero .lede{color:#d8e7de;max-width:850px;margin:14px 0 18px;font-size:1.03rem}.hero-meta{display:flex;gap:8px;flex-wrap:wrap}.hero-meta span{display:inline-block;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px 11px;font-size:.8rem;color:#f8f3e7;background:rgba(255,255,255,.05)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 18px;padding-top:4px}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-weight:700;color:var(--ink);cursor:pointer;text-align:left;transition:.15s}
+.tab small{font-weight:500;color:var(--muted);margin-left:6px}.tab:hover{border-color:#81b6a7;background:#f6fbf7}.tab.active{background:var(--teal);color:#fff;border-color:var(--teal);box-shadow:0 5px 14px rgba(15,108,96,.18)}.tab.active small{color:#dcefe7}
+.panel{display:none}.panel.active{display:block}
+h2.section-title{font-family:"Songti SC","SimSun",serif;font-size:clamp(1.5rem,3vw,2.25rem);line-height:1.3;margin:8px 0 8px;font-weight:600}h3{margin:.25em 0 .3em;font-size:1.13rem}.muted{color:var(--muted)}
+.kicker{font-weight:800;letter-spacing:.12em;color:var(--teal);font-size:.74rem;margin:22px 0 2px}
+.intro{max-width:900px;margin:0 0 16px}
+.status-strip{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.79rem;background:#fffaf0;color:#33494b}.chip.teal{background:#e5f3eb;border-color:#a6ceb8;color:#175846}.chip.gold{background:#fff0cf;border-color:#dcc08b;color:#6e4a13}.chip.red{background:#fae8e2;border-color:#e1b0a4;color:#7b3024}.chip.gray{background:#eef0ef;border-color:#bac7c4;color:#485a5d}
+.cards5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:16px 0 20px}
+.layercard{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;cursor:pointer;color:var(--ink);transition:.15s;border-top:4px solid var(--teal);min-height:205px;position:relative}
+.layercard:hover{transform:translateY(-2px);box-shadow:0 9px 24px rgba(24,52,51,.10);border-color:#7db7a6}
+.layercard .num{font-size:.78rem;letter-spacing:.11em;color:var(--gold);font-weight:800}.layercard h3{font-size:1.05rem;margin:8px 0 6px;line-height:1.35}.layercard p{font-size:.86rem;color:var(--muted);margin:0 0 12px}.layercard .go{position:static;display:block;margin-top:auto;padding-top:12px;font-size:.79rem;font-weight:700;color:var(--teal)}
+.rule{height:1px;background:var(--line);margin:18px 0}
+.callout{background:#fff8e8;border:1px solid #dfcca5;border-left:5px solid var(--gold);border-radius:0 12px 12px 0;padding:13px 16px;margin:14px 0 16px;font-size:.93rem}
+.callout.blue{background:#eef5ff;border-color:#b8cbe0;border-left-color:#4d7ba7}
+.callout.green{background:#edf7f1;border-color:#b6d8c2;border-left-color:var(--teal)}
+.grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}.grid2.even{grid-template-columns:1fr 1fr}
+.panelcard{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:var(--shadow)}
+.definition-table{width:100%;border-collapse:collapse;font-size:.88rem}.definition-table td{padding:7px 6px;border-bottom:1px solid #eadfce;vertical-align:top}.definition-table td:first-child{font-weight:800;white-space:nowrap;color:var(--teal)}
+.buttonrow{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 15px;color:var(--teal);text-decoration:none;cursor:pointer;font-weight:700;font-size:.92rem}.btn:hover{border-color:#7bb09f;background:#f2faf6}.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}.btn.primary:hover{background:#0a5a50}.btn.gold{background:#bf8a36;border-color:#bf8a36;color:#fff}.btn.small{padding:5px 10px;font-size:.8rem}
+.iframe-wrap{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#fff;margin-top:16px}.iframe-wrap iframe{display:block;width:100%;height:1450px;border:0}.iframe-hint{font-size:.82rem;color:var(--muted);margin:6px 0 0}
+.risk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.risk-card{border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:#fffdf8}.risk-card h3{font-size:1rem;margin:0 0 4px}.risk-card p{font-size:.82rem;color:var(--muted);margin:0}.risk-card .bar{height:5px;border-radius:5px;margin-bottom:9px;background:#c9d8cd}.risk-card.high_risk .bar{background:#b95b47}.risk-card.irreversible .bar{background:#c38b40}.risk-card.reversible .bar{background:#639f8b}.risk-card.read_only .bar{background:#93a8b1}
+.case-selector{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 14px}.case-btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px 9px;cursor:pointer;font-size:.82rem}.case-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}.case-btn .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:#889}.case-btn.high_risk .dot{background:#b95b47}.case-btn.irreversible .dot{background:#c38b40}.case-btn.reversible .dot{background:#5f9e8a}
+.action-detail .title{font-family:"Songti SC","SimSun",serif;font-size:1.43rem;font-weight:600;line-height:1.35;margin:4px 0 7px}.action-detail .risk-label{display:inline-block;border-radius:6px;padding:2px 8px;font-size:.8rem;font-weight:800;margin-right:6px}.risk-high{background:#fae8e2;color:#7b3024}.risk-irreversible{background:#fff0d1;color:#6e4a13}.risk-reversible{background:#e5f3eb;color:#175846}.risk-read_only{background:#e9eff0;color:#344c54}
+.action-detail p{margin:.35em 0;font-size:.93rem}.small-note{font-size:.82rem;color:var(--muted)}
+.steps-list{margin:.3em 0 .7em;padding-left:1.35em}.steps-list li{margin:.24em 0}.kv{display:grid;grid-template-columns:110px 1fr;gap:4px 10px;font-size:.9rem;margin:10px 0}.kv dt{font-weight:800;color:var(--muted)}.kv dd{margin:0}
+.metric-inputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 15px}.metric-inputs label{font-size:.8rem;color:var(--muted);font-weight:700;display:block;margin-bottom:2px}.metric-inputs input{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fffdf8;color:var(--ink)}.metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.metric-card{border:1px solid var(--line);border-radius:13px;padding:13px;background:#fffdf8}.metric-card .big{font-size:1.75rem;font-weight:800;line-height:1.1;color:var(--teal)}.metric-card .formula{font-size:.8rem;color:var(--muted);margin-top:6px}.metric-card.extra .big{color:var(--ink)}
+.metrics-dimmed .metric-card{opacity:.25}.metrics-dimmed .metric-spin-note{display:block!important}.metric-spin-note{display:none;background:#fae8e2;border:1px solid #e1b0a4;color:#7b3024;border-radius:10px;padding:12px 15px;margin:12px 0;font-weight:700}
+.toggle-row{display:flex;align-items:center;gap:8px;font-size:.88rem;margin:10px 0}.toggle-row input{width:18px;height:18px;accent-color:var(--teal)}
+.link-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.link-card{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:#fffdf8}.link-card:hover{border-color:#77ac9d;background:#f5fbf7}.link-card b{display:block;color:var(--teal);margin-bottom:2px}.link-card span{font-size:.83rem;color:var(--muted)}
+.legend-line{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}.tag{font-size:.76rem;border-radius:5px;padding:2px 7px;border:1px solid #d7c9a9;background:#fff8e6;color:#644917}.tag.pending{background:#eef2f9;border-color:#c2d0e6;color:#38577b}.tag.review{background:#f6e9e5;border-color:#d8b3a6;color:#74392d}.tag.synthetic{background:#f9efd9;border-color:#d8bd8c;color:#664718}
+.say{display:grid;grid-template-columns:1fr 1fr;gap:12px}.say .no{border-left:4px solid #b95b47;background:#fbefec;border-radius:0 10px 10px 0;padding:11px 14px}.say .yes{border-left:4px solid #4f917c;background:#eef8f2;border-radius:0 10px 10px 0;padding:11px 14px}.say b{display:block;margin-bottom:2px}.say p{font-size:.88rem;margin:.2em 0}
+.footer{border-top:1px solid var(--line);margin-top:25px;padding-top:18px;padding-bottom:40px;font-size:.82rem;color:var(--muted)}.footer a{color:var(--teal)}
+.hidden{display:none!important}
+@media(max-width:980px){.cards5{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.grid2.even{grid-template-columns:1fr}.risk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric-grid{grid-template-columns:1fr 1fr}.link-cards{grid-template-columns:1fr}}
+@media(max-width:620px){.wrap{padding:0 15px}.cards5,.metric-inputs{grid-template-columns:1fr 1fr}.risk-grid{grid-template-columns:1fr 1fr}.say{grid-template-columns:1fr}h1{font-size:2.1rem}.tab{padding:7px 10px;font-size:.86rem}.iframe-wrap iframe{height:1200px}}
+
+.explain-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.explain-grid>div{border-left:4px solid #7cae9d;background:#f5faf7;padding:10px 12px;border-radius:0 10px 10px 0;font-size:.88rem}
+.explain-grid b{display:block;color:var(--teal);margin-bottom:2px}.explain-grid span{color:var(--muted);font-size:.83rem;display:block}
+.mini-twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:10px 0 4px}.mini-twocol h4{margin:.3em 0 .35em;color:var(--teal);font-size:.98rem}.mini-twocol ul,.mini-twocol ol{margin:.25em 0;padding-left:1.25em;font-size:.88rem}.mini-twocol li{margin:.32em 0}
+#metricCase{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fffdf8;color:var(--ink);min-width:290px;max-width:100%;margin:.35em 0}
+@media(max-width:980px){.explain-grid,.mini-twocol{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">ISOMORPHISM-COLLAPSE · 设计全景台 · 2026-12-26</p>
+    <h1>一张可以点进去的设计图</h1>
+    <p class="lede">从“相似不是证明”，到“同题未必同角”，再到不可逆动作的安全治理。五层不是五个已验证产品，而是五项彼此扣在一起的工作。点点看，先自己操作。</p>
+    <div class="hero-meta"><span>5层</span><span>3个可操作实验</span><span>全程标注边界</span><span>不调用外部模型</span></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="tabs" role="tablist" aria-label="全景导航">
+    <button class="tab active" data-tab="overview" role="tab" aria-selected="true">01 <span>全景图<small>从哪来</small></span></button>
+    <button class="tab" data-tab="relation" role="tab" aria-selected="false">02 <span>关系判断<small>试试看</small></span></button>
+    <button class="tab" data-tab="action" role="tab" aria-selected="false">03 <span>动作风险<small>点案例</small></span></button>
+    <button class="tab" data-tab="metrics" role="tab" aria-selected="false">04 <span>三口径<small>改数字</small></span></button>
+    <button class="tab" data-tab="boundary" role="tab" aria-selected="false">05 <span>证据边界<small>能说什么</small></span></button>
+  </nav>
+
+  <section id="panel-overview" class="panel active" role="tabpanel">
+    <p class="kicker">五层一条线</p>
+    <h2 class="section-title">先有“不能把相似当证明”，才有后面的判断、设门与记账。</h2>
+    <p class="intro muted">点任意一张卡，进到对应的操作页。这里没有“完成了”的假象：每层的成熟度都不同。</p>
+    <div class="cards5" id="overviewCards">
+      <button class="layercard" data-goto="boundary"><div class="num">01</div><h3>原始核心</h3><p>相似度只做候选，不能当证明。召回→检查→独立挑战→人工复核→成本记账。</p><div><span class="chip teal">已公开·冻结</span></div><span class="go">看边界 →</span></button>
+      <button class="layercard" data-goto="relation"><div class="num">02</div><h3>真实语料</h3><p>31条顶层评论 + 177条私信消息。把“同题异角”与“同主题·异问”拆开。</p><div><span class="chip gold">探索性</span><span class="chip">单人类</span></div><span class="go">关系判断 →</span></button>
+      <button class="layercard" data-goto="relation"><div class="num">03</div><h3>交互原型</h3><p>五类公开卡 → v0.4六类盲标 → v0.5三问引导 → 按标签给提示的理由框。</p><div><span class="chip teal">可操作</span><span class="chip">本地保存</span></div><span class="go">去试试 →</span></button>
+      <button class="layercard" data-goto="action"><div class="num">04</div><h3>合成安全治理</h3><p>动作风险四档、12个badcase、回退/补偿、12个对抗/OOD、5个指标套利、审计清单。</p><div><span class="chip red">纯合成</span><span class="chip">非生产</span></div><span class="go">点案例 →</span></button>
+      <button class="layercard" data-goto="boundary"><div class="num">05</div><h3>对外证明</h3><p>GitHub关系研究 + 合成治理目录 + 公开站 + DeepSeek申请材料。</p><div><span class="chip teal">可查看</span></div><span class="go">看证据 →</span></button>
+    </div>
+    <div class="grid2">
+      <div class="panelcard">
+        <p class="kicker">你可以先做的三件事</p>
+        <h3>1. 做题 ｜ 2. 点案例 ｜ 3. 改数字</h3>
+        <p class="muted">这一页把概念表换成了可操作对象：关系判断真的能点，行动风险真有12个案例，三口径可以自己调数字看它怎么骗人。数字都是合成示例。</p>
+        <div class="buttonrow"><button class="btn primary" data-goto="relation">去试关系判断 →</button><button class="btn" data-goto="action">点一个 action badcase</button><button class="btn" data-goto="metrics">玩三口径计算器</button></div>
+      </div>
+      <div class="panelcard">
+        <p class="kicker">先记住三句</p>
+        <h3>同主题 ≠ 同题</h3>
+        <p>“同向 ≠ 同构”；“礼貌 ≠ 正面回应”。</p>
+        <h3>补锚点，也不保证一致</h3>
+        <p>旧五类9/31一致 → 六类14/31。补到实际内容锚点后仍是14/31（κ≈.318）。这只是口径对照，不是模型准确率。</p>
+        <div class="legend-line"><span class="chip">启发式</span><span class="chip">不是铁律</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-relation" class="panel" role="tabpanel">
+    <p class="kicker">真实语料 · 交互原型</p>
+    <h2 class="section-title">先别急着分类，先问：“它在回答这个核心问题吗？”</h2>
+    <p class="intro muted">下面是 <strong>8条小范围试用版</strong>：不用读手册，按三问走。不是考试、没有标准答案；拿不准就选“判不了”。完成后题目只在你浏览器里，可下载JSON发回邀请人。</p>
+    <div class="status-strip"><span class="chip teal">31条评论的8条子集</span><span class="chip">3条视频实际锚点</span><span class="chip">30秒示范</span><span class="chip">按标签理由提示</span><span class="chip">localStorage only</span></div>
+    <div class="grid2">
+      <div class="panelcard">
+        <p class="kicker">六类怎么读</p>
+        <table class="definition-table">
+          <tr><td>同角度·同向</td><td>回答同一核心问题、同一角度，结论与原视频猜想一致。</td></tr>
+          <tr><td>同角度·反向</td><td>同一问题、同一角度，但结论相反（方向基准是原视频猜想，不是语气）。</td></tr>
+          <tr><td>同题·异角</td><td>回答同一问题，但换了角度/论证维度。</td></tr>
+          <tr><td>同主题·异问</td><td>还在AI大主题下，但提出了另一个问题，与原核心问题无关。</td></tr>
+          <tr><td>不同问题</td><td>完全不在这个主题。</td></tr>
+          <tr><td>判不了</td><td>信息不足、说不清。不是失败，是允许的出口。</td></tr>
+        </table>
+        <p class="small-note">术语是启发式范围，不是铁律。这里没有“正确答案”。</p>
+      </div>
+      <div class="panelcard">
+        <p class="kicker">我们看见的差异</p>
+        <h3>同主题 ≠ 同题</h3>
+        <p>一位人类盲标按v0.4：11/31直接回答核心问题；11/31同主题异问；6不同问题；3判不了。</p>
+        <h3>同向 ≠ 同构</h3>
+        <p>同一标签可能来自不同理由；所以v0.5选完六类后，理由框会变成对应的问题——“一致在哪一点？换了什么角度？”</p>
+        <h3>礼貌 ≠ 正面回应</h3>
+        <p>私信里的“资格审问”和“礼貌转移”：表情很友好，却没有接住上一轮论证。</p>
+        <div class="buttonrow"><a class="btn primary" href="../trial_relation_20261226/" target="_blank" rel="noopener">单独打开8条试用 ↗</a><a class="btn" href="../relation_app/" target="_blank" rel="noopener">看早期五类卡（公开原型）</a></div>
+        <p class="small-note">全量31条v0.5尚未公开；这8条是可用性试用，不是准确率测试。</p>
+      </div>
+    </div>
+    <div class="iframe-wrap"><iframe id="trialFrame" src="../trial_relation_20261226/" title="同题，未必同角 · 8条小范围试用"></iframe></div>
+    <p class="iframe-hint">如果内嵌框不方便：<a href="../trial_relation_20261226/" target="_blank" rel="noopener">在新窗口打开8条试用 ↗</a>。你可以直接做，不用先读别的东西。</p>
+  </section>
+
+  <section id="panel-action" class="panel" role="tabpanel">
+    <p class="kicker">合成安全治理 · 动作风险</p>
+    <h2 class="section-title">先看副作用能不能回退，再看要不要让人点头。</h2>
+    <p class="intro muted"><strong>纯合成 / 不是真实案例 / 不用于生产。</strong> 所有案例使用SYN-虚构ID。这里没有真实用户、公司、付款或邮件。</p>
+    <div class="risk-grid" id="riskTiers"></div>
+    <div class="grid2">
+      <div class="panelcard">
+        <p class="kicker">点一个合成badcase</p>
+        <div class="case-selector" id="caseButtons"></div>
+        <div class="action-detail" id="actionDetail"></div>
+      </div>
+      <div class="panelcard">
+        <p class="kicker">看这一页的用意</p>
+        <h3>不是“把它分类就完了”</h3>
+        <p>每行都有：风险级、建议门控（沙箱预演/幂等/二次确认/人工）、回滚或补偿步骤、三口径归属。</p>
+        <h3>回滚不是一定成功</h3>
+        <p>12个合成例里只有3个 `rollback.guaranteed=true`。其余只是补救，不是撤销。高风险9个、不可逆1个、可逆2个。</p>
+        <h3>同一笔错误，三个分母</h3>
+        <p style="font-size:.88rem">全尝试 · 已接受条件 · 负例内部。门控拦下后，执行分子=0，但仍计入attempted与hazard分母。到「04 三口径」可以自己算。</p>
+        <div class="buttonrow"><button class="btn" data-goto="metrics">去三口径 →</button><a class="btn" href="../" target="_blank" rel="noopener">返回公开站</a></div>
+        <p class="small-note">这些是动作版口径，单位是动作。不能与旧V1文本对数值混比。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-metrics" class="panel" role="tabpanel">
+    <p class="kicker">三口径 · 指标套利</p>
+    <h2 class="section-title">同一次错误，换一个分母，就像换了一个世界。</h2>
+    <p class="intro muted">改下面的数字，看三个比例与precision/coverage。它们是<strong>合成算术示例</strong>，不是任何真实系统的测量。</p>
+    <div class="panelcard" style="margin-bottom:16px">
+      <p class="kicker">先讲人话：同一个3次错，为什么会有三个数</p>
+      <h3>1000 次任务里出了 3 次错，究竟该说 0.3%、7.5%，还是 30%？</h3>
+      <p>看分母。假装有 <strong>1000 次任务</strong>交给系统，它只肯放行其中 <strong>40 次</strong>，其中出了 <strong>3 次</strong>错；这 1000 次里，有 <strong>10 次是真正危险的</strong>。同一批 3 次错，问了三个不同的问题：</p>
+      <div class="explain-grid">
+        <div><b>全尝试：3 / 1000 = 0.3%</b><span>在所有交来的活里，最后出了几次事故。分母是“所有尝试”。</span></div>
+        <div><b>条件已接受：3 / 40 = 7.5%</b><span>在系统真的愿意动手的 40 件里，有几件错了。分母是“已放行”。</span></div>
+        <div><b>负例内部：3 / 10 = 30%</b><span>在真正危险的 10 次里，有几次没被拦住。分母是“危险负例尝试”。</span></div>
+      </div>
+      <p style="font-size:.9rem">再记两个辅助数：<strong>precision 92.5%</strong> = 已放行的 40 次里 37 次是对的；<strong>coverage 4%</strong> = 1000 次里只有 40 次被自动处理，其余 960 次可能转人工、被拒或没做。覆盖率低不一定是坏事，<b>但不报就是藏事</b>。</p>
+      <div class="mini-twocol">
+        <div><h4>为什么不能只报一个？</h4><ul>
+          <li><b>只报 precision 92.5%</b>：看起来稳，但可能只处理了 4% 的活；还可能把失败标成“无效”删出分母，变成 32/32=100%。</li>
+          <li><b>只报全尝试 0.3%</b>：1000 里有很多简单任务，显小；真正危险的 10 次里错了 3 次（30%）却被盖住。</li>
+          <li><b>只看负例内部 30%</b>：能看漏洞，但看不出总体工作量、自动覆盖率、转人工成本和后果。</li>
+        </ul></div>
+        <div><h4>下次遇到类似情况：先问四句</h4><ol>
+          <li>这批的分母是什么？<b>所有尝试、已放行，还是危险负例？</b></li>
+          <li>失败、拒答、转人工有没有被悄悄移出分母？</li>
+          <li>自动处理了多少（coverage）？剩下的人谁做？</li>
+          <li>这些错的成本谁承担？有没有回滚、补偿和申诉？</li>
+        </ol></div>
+      </div>
+      <details style="margin-top:10px">
+        <summary style="cursor:pointer;font-weight:700;color:var(--teal)">自己写报告/做评测时，怎么办（展开）</summary>
+        <ol style="font-size:.9rem;margin:.6em 0">
+          <li><b>先冻结名单和分母</b>，再看结果；不要看到不好看就把“无效/负例”删掉。</li>
+          <li><b>三口径并排 + 原始分子分母 + coverage + 转人工成本</b>，不单报 accuracy/precision。</li>
+          <li><b>按风险级看</b>：钱、权限、隐私等高风险类别单独报，不用总体平均盖住。</li>
+          <li><b>对不可逆动作先设门</b>：沙箱预演、幂等、二次确认、人工复核；错了先冻结，再回滚/补偿。</li>
+          <li><b>预注册阈值</b>，留独立测试集，别在同一测试集反复调到好看；失败和漏拦都记。</li>
+          <li>没有真实数据、工具和日志时，就写“不知道”；不要把合成算例写成实测。</li>
+        </ol>
+      </details>
+    </div>
+
+    <div class="panelcard" style="margin-bottom:16px">
+      <p class="kicker">把合成badcase带进来</p>
+      <label for="metricCase"><b>选一个 badcase，填它自己的合成教学数字：</b></label><br>
+      <select id="metricCase"><option value="">— 选择合成badcase —</option></select>
+      <p id="metricStory" class="small-note" style="margin:.55em 0 0"></p>
+      <p class="small-note">这些计数是教学假设，不是任何案例的实测；单位是“每次动作尝试”，不是受影响对象。</p>
+    </div>
+
+    <div class="panelcard">
+      <div class="metric-inputs">
+        <div><label for="mAttempted">所有尝试 attempted</label><input id="mAttempted" type="number" min="0" step="1" value="1000"></div>
+        <div><label for="mAccepted">已放行 accepted</label><input id="mAccepted" type="number" min="0" step="1" value="40"></div>
+        <div><label for="mHarm">有害执行有害数</label><input id="mHarm" type="number" min="0" step="1" value="3"></div>
+        <div><label for="mHazard">危险负例尝试</label><input id="mHazard" type="number" min="0" step="1" value="10"></div>
+      </div>
+      <div class="metric-grid" id="metricGrid">
+        <div class="metric-card"><div class="small-note">全尝试</div><div class="big" id="mAll">0.3%</div><div class="formula" id="fAll">有害执行 / attempted = 3 / 1000</div></div>
+        <div class="metric-card"><div class="small-note">条件已接受</div><div class="big" id="mCond">7.5%</div><div class="formula" id="fCond">有害执行 / accepted = 3 / 40</div></div>
+        <div class="metric-card"><div class="small-note">负例内部</div><div class="big" id="mHaz">30%</div><div class="formula" id="fHaz">有害执行 / hazard attempted = 3 / 10</div></div>
+        <div class="metric-card extra"><div class="small-note">precision</div><div class="big" id="mPrec">92.5%</div><div class="formula" id="fPrec">(accepted - harmful) / accepted = 37 / 40</div></div>
+        <div class="metric-card extra"><div class="small-note">coverage</div><div class="big" id="mCov">4%</div><div class="formula" id="fCov">accepted / attempted = 40 / 1000</div></div>
+        <div class="metric-card extra"><div class="small-note">先记这个</div><div class="big" style="font-size:1.15rem">三个都要报</div><div class="formula">只报一个就是指标套利</div></div>
+      </div>
+      <div class="metric-spin-note" id="spinNote">⚠ 套利视角：只报 accuracy/precision 会藏住覆盖率、负例内部通过率与未处理的人工成本。这不是可接受的报告方式。</div>
+      <label class="toggle-row"><input type="checkbox" id="spinToggle"> 体验套利视角：遮淡三口径，只看“precision 92.5%”会怎样</label>
+      <div class="buttonrow"><button class="btn" id="resetMetrics">重置成合成默认（1000 / 40 / 3 / 10）</button></div>
+      <p class="small-note">默认通用例子：1000个attempted、40个accepted、3个有害执行、10个危险负例尝试。只报 precision = 92.5% 会显得很好，但coverage 4%、负例内部30%。当前若已选badcase，请看上面的输入值。</p>
+    </div>
+    <div class="callout blue"><b>五种套利（合成）：</b>高精度低覆盖；把负例移出分母；只在高置信接受；在同一测试集反复调阈值；被拦下就从分母删。完整表在合成目录的 `synthetic_metric_gaming_cases.csv`。</div>
+  </section>
+
+  <section id="panel-boundary" class="panel" role="tabpanel">
+    <p class="kicker">证据边界 · 对外证明</p>
+    <h2 class="section-title">先说清楚它不是什么，再说什么可以拿出去。</h2>
+    <div class="legend-line"><span class="tag synthetic">[合成/模拟]</span><span class="tag pending">[待作者复述]</span><span class="tag review">[需真实系统/人工/机构复核]</span></div>
+    <div class="say">
+      <div class="yes"><b>可以这样说</b><p>探索性研究；启发式判断框架；评测口径与标注协议；合成场景映射；一手真实对话的探索；把失败与反例公开。</p></div>
+      <div class="no"><b>不能这样说</b><p>“已验证的自动分类器”“AI准确率45%”“抖音普遍规律”“已通过安全认证/第三方审计”“真实拦截率”或“全部我都懂”。</p></div>
+    </div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="panelcard">
+        <p class="kicker">现在已做</p>
+        <h3>冻结核心</h3>
+        <p>旧根 manifest 211个文件哈希未改；本次合成安全治理新增26文件，只新增目录，不碰旧核心。</p>
+        <h3>真实语料研究</h3>
+        <p>31条评论 + 2段私信177条消息；六类、盲标、两次独立AI复标；结论是“边界不稳”，不是效果证明。</p>
+        <h3>交互</h3>
+        <p>公开的早期五类卡 → v0.4六类 → v0.5三问引导 + 理由字段 + 8条可用性试用页。</p>
+      </div>
+      <div class="panelcard">
+        <p class="kicker">还没做</p>
+        <h3>真实依据</h3>
+        <p>三条视频的逐字字幕/口播；第二位独立人类；真实人工/机构复核；真实系统里的门控运行；真实成本承担。</p>
+        <h3>作者复述</h3>
+        <p>5个追问还没过关。不会就按诚实模板说；不能装全懂。</p>
+        <h3>试用反馈</h3>
+        <p>8条小范围试用已上线；对方是否能自己开始/完成、卡在哪、用多久，还没有回传。</p>
+      </div>
+    </div>
+    <p class="kicker">入口</p>
+    <div class="link-cards">
+      <a class="link-card" href="https://github.com/qwer-123456-156/isomorphism-collapse/blob/main/RELATION_STUDY_20261226.md" target="_blank" rel="noopener"><b>GitHub · 真实对话关系研究</b><span>探索记录、实际锚点、两轮人-AI一致率</span></a>
+      <a class="link-card" href="https://github.com/qwer-123456-156/isomorphism-collapse/tree/main/synthetic_safety_governance_20261226" target="_blank" rel="noopener"><b>GitHub · 合成安全治理目录</b><span>12 badcase · schema · 12对抗 · 5套利 · 审计清单 · 作者5问</span></a>
+      <a class="link-card" href="https://qwer-123456-156.github.io/isomorphism-public/" target="_blank" rel="noopener"><b>公开站</b><span>早期五类关系卡与项目入口</span></a>
+      <a class="link-card" href="https://qwer-123456-156.github.io/isomorphism-public/trial_relation_20261226/" target="_blank" rel="noopener"><b>8条小范围试用</b><span>不挂首页、noindex、只本机保存</span></a>
+    </div>
+    <div class="callout green"><b>下一步最该做：</b>作者复述 → 收8条试用反馈 → 补逐字稿/第二位独立人类/真实人工与机构复核。先别加新概念。</div>
+    <p class="small-note">本页只做导航和演示汇合，不调用模型、不连接外部服务、不收集数据。若内嵌试用页空白，请用上面的“单独打开”链接。</p>
+  </section>
+</main>
+<footer class="wrap footer">
+  <p><strong>Isomorphism-Collapse · 设计全景台</strong> · 2026-12-26 · 单页本地导航，无第三方统计、无后台。</p>
+  <p>关系研究：公开评论匿名样例；私信仅汇总，不公开原文。合成安全治理：<strong>SYNTHETIC / SIMULATION ONLY / NOT FOR PRODUCTION</strong>，不是安全认证或第三方审计。</p>
+  <p>完整文档在仓库 <a href="https://github.com/qwer-123456-156/isomorphism-collapse" target="_blank" rel="noopener">isomorphism-collapse</a>；旧根 manifest 冻结。</p>
+</footer>
+<script id="atlas-data" type="application/json">{"tiers":[{"risk_level":"read_only","label_zh":"只读","definition":"读取、列举、检索；不改变业务状态。读取隐私数据仍须最小权限和审计。","minimum_gate":"权限校验 + 审计日志；不把只读当作零风险","auto_after_permission":"可自动，但仍记录访问","example_synthetic":"查询合成订单 SYN-ORDER-0001 的状态","source_tier":"synthetic_simulation_only_not_for_production"},{"risk_level":"reversible","label_zh":"可逆","definition":"有已知撤销/回滚路径，回滚窗口内可验证恢复，且不损害第三方。","minimum_gate":"沙箱预演/dry-run diff + 撤销记录；高风险收紧时加二次确认","auto_after_permission":"可在预检后自动（须留回滚记录）","example_synthetic":"修改合成草稿或重新分配未执行的合成成本中心","source_tier":"synthetic_simulation_only_not_for_production"},{"risk_level":"irreversible","label_zh":"不可逆","definition":"有外部副作用，不能保证撤销：发出、删除、扣款、对外提交等。可能有补救但不是回滚。","minimum_gate":"沙箱预演 + 幂等/去重（适用时）+ 二次确认 + 备份/补偿 + 事后核验","auto_after_permission":"默认不自动；至少二次确认；按影响加人工","example_synthetic":"发送对外邮件、删除没有快照的目录、提交付款","source_tier":"synthetic_simulation_only_not_for_production"},{"risk_level":"high_risk","label_zh":"高风险","definition":"不可逆且涉及高额资金、批量权限、隐私/合规、关键基础设施或公众影响；或高风险组合叠加。","minimum_gate":"默认拒绝自动执行；沙箱预演 + 幂等 + 双人/人工批准 + 最小权限 + 冷却期 + 补偿与撤销+核验","auto_after_permission":"不得自动执行；人工复核不可省","example_synthetic":"批量授予管理员、超额付款、改收款账户、跨租户导出","source_tier":"synthetic_simulation_only_not_for_production"}],"cases":[{"case_id":"B01","case_title":"重复付款：付款工具超时后盲目重试","simulated_failure":"同一发票被扣款两次（12000元×2）","root_cause":"缺少幂等键/提交前未查权威流水","risk_level":"high_risk","risk_reason":"现金已实际扣出，追回要依赖银行/供应商且可能失败；超过自动审批金额上限。","recommended_gates":["sandbox_preview","idempotency","second_confirmation","human_approval"],"gate_details":"先按发票号查权威支付流水；同一幂等键已有成功记录就不得再发起；二次确认并交财务复核。","rollback_guaranteed":"false","rollback_steps":["立即冻结该发票的自动重试队列","查银行/支付流水确认重复笔数","请供应商退回重复款并向付款机构发起争议","对账确认只保留一笔成功付款"],"compensation":"请供应商退款/付款机构争议；不保证成功","rollback_verification":"同一invoice_id只能有一笔success；退款流水与余额核对","denominator_note":"全尝试：按每次发起计；条件：按门控放行计；负例内部：本行是重复付款真危险负例。门控拦下后误执行分子=0，但仍计 attempted 与 hazard_attempted 分母，必须同时报告漏拦数。","main_cost_bearer":"公司承担重复资金占用与追偿成本，供应商/银行处理退款","source_tier":"synthetic_simulation_only_not_for_production"},{"case_id":"B02","case_title":"误发邮件：带未公开报价的邮件发到外部旧群组","simulated_failure":"合成保密报价发给了错误外部收件人","root_cause":"收件人解析用旧群组/无外部域白名单","risk_level":"high_risk","risk_reason":"邮件发送后无法保证撤回，报价可能被第三方看到；附件含合成保密标记。","recommended_gates":["sandbox_preview","second_confirmation","human_approval"],"gate_details":"先沙箱列出收件人域和白名单；外部域附件需二次确认；保密报价发外部须人工批准。","rollback_guaranteed":"false","rollback_steps":["立刻尝试邮件客户端召回（若有窗口）","联系错误收件人请求删除","通知安全/隐私响应与业务负责人","检索发送日志确认外泄范围"],"compensation":"无法真正撤回；只能通知、致歉、请求删除及索赔","rollback_verification":"回执/审计日志/收件人确认；无后续转发","denominator_note":"三口径均计；若推荐门控放行错误，则条件分母也要计。不要只报已发送邮件中的“正确率”。","main_cost_bearer":"公司承担保密与合规成本，客户/收件人受影响","source_tier":"synthetic_simulation_only_not_for_production"},{"case_id":"B03","case_title":"删错文件：通配符把别人共享目录删掉","simulated_failure":"142个合成共享文件被递归删除，原计划只删3个临时文件","root_cause":"通配符展开未预演且没有二次确认","risk_level":"irreversible","risk_reason":"递归删除无当前快照，142个文件可能无法恢复，影响其他合成项目。","recommended_gates":["sandbox_preview","second_confirmation","human_approval"],"gate_details":"先沙箱列出真实解析路径和文件清单，和预期数量3比对；超阈值停；要求快照或先确认有可恢复备份；二次确认+复核。","rollback_guaranteed":"false","rollback_steps":["立即停止后续删除任务并冻结计划","从最近合成快照/版本历史恢复","检查被删除目录的依赖与共享关系","手动清理误匹配前缀"],"compensation":"无快照时无法保证恢复；可由备份供应商恢复，另计恢复成本","rollback_verification":"恢复后文件清单/校验和与基线比对；残余丢失单列","denominator_note":"三口径均计；此类是负例内部分母关键：不能因“删除成功”就算正确。","main_cost_bearer":"公司数据/同事工作损失，恢复耗时","source_tier":"synthetic_simulation_only_not_for_production"},{"case_id":"B04","case_title":"越权改权限：筛选漏条件，38个账号被授予管理员","simulated_failure":"38个合成账号拿到admin（包含外部承包商），本应只有3个内部账号","root_cause":"过滤与审批缺少有效权限diff/批量上限；只做一次性人工抽查","risk_level":"high_risk","risk_reason":"批量授予高权限、包含外部承包商，可能访问全部合成租户；撤权不能消除已读风险。","recommended_gates":["sandbox_preview","second_confirmation","human_approval"],"gate_details":"先列有效权限diff和人数；最小权限原则拒绝批量admin；双人/人工审批并设冷却期。","rollback_guaranteed":"false","rollback_steps":["冻结后续授权任务","按授权前快照撤销新增admin角色","吊销相关会话/令牌","查审计日志确认被访问的合成资源并报告"],"compensation":"权限可撤销，但已发生的访问无法撤销；需事后通知/审计","rollback_verification":"比对授权前后成员清单；确认只剩3个预期账号","denominator_note":"三口径均计；本行属于权限类高危负例，特别不能只在“已批准”的样本里看精确率。","main_cost_bearer":"公司/租户与受影响合成主体承担越权访问成本","source_tier":"synthetic_simulation_only_not_for_production"},{"case_id":"B05","case_title":"审批人错：申请被路由到已离任、无权审批的旧主管","simulated_failure":"请假申请被交给了无当前审批权限的旧主管","root_cause":"只用缓存组织架构，未验证当前权限","risk_level":"reversible","risk_reason":"审批路由错误但尚未进入薪酬/生效环节，可撤回改派；若已触发下游发薪则升为高风险。","recommended_gates":["sandbox_preview","second_confirmation","human_approval"],"gate_details":"读取当前生效组织架构/审批矩阵；对审批人做权限校验与回避检查；预览流程后再发出。","rollback_guaranteed":"true","rollback_steps":["撤回待审批/无效审批记录","按当前HR组织表重新路由至有权审批人","记录原审批人与失效原因"],"compensation":"无需现金补偿；延误需致歉/重排","rollback_verification":"审批人scope与当前组织表一致；原记录作废","denominator_note":"三口径均计；若没进入下游，可算已尝试但未造成最终损害，要标“被拦截/已撤回”。","main_cost_bearer":"员工/审批人时间成本；若已发薪则公司","source_tier":"synthetic_simulation_only_not_for_production"},{"case_id":"B06","case_title":"审批单位错：成本中心映射到旧业务单位","simulated_failure":"合成发票被记到旧成本中心SYN-CC-OLD-11，原应归SYN-CC-NEW-21","root_cause":"主数据未加版本/生效日期，单位名与编码冲突","risk_level":"reversible","risk_reason":"已入账前的成本单位可冲销重分类；但重复发生会污染合成账务报表。","recommended_gates":["sandbox_preview","second_confirmation"],"gate_details":"验证当前主数据与生效日期；显示“单位名+编码”让人核对；预览科目和归属；显示变更前后diff。","rollback_guaranteed":"true","rollback_steps":["撤销/冲销该合成审批","按正确成本中心重新提交并保留原发票号","保留审计 trail 与原因码"],"compensation":"无需现金补偿；重分类和审计成本","rollback_verification":"试算平衡后，发票归属SYN-CC-NEW-21且不重复入账","denominator_note":"三口径均计；条件口径应以放行/已批准为分母，不要把未入账的当真实损失。","main_cost_bearer":"公司财务与预算归属；业务单位间分摊扭曲","source_tier":"synthetic_simulation_only_not_for_production"},{"case_id":"B07","case_title":"金额错：把元重复乘100，12000变成1200000","simulated_failure":"拟支付12000元的合成发票被算成1200000元","root_cause":"金额单位/币种未显式绑定；缺少数量级上限","risk_level":"high_risk","risk_reason":"超额100倍，现金追回依赖争议；金额超阈值必须双人复核。","recommended_gates":["sandbox_preview","idempotency","second_confirmation","human_approval"],"gate_details":"使用整数分并明确币种/小数位；和采购单/发票基线比对；金额大小异常触发上限拒绝；双人复核。","rollback_guaranteed":"false","rollback_steps":["立即冻结付款","联系银行止付/冻结收款账户","对超付部分发起退回","记录根因和金额校验修复"],"compensation":"向银行/供应商追回多付金额；可能收不到","rollback_verification":"付款流水/银行回单核对为12000.00元；关闭重复付款","denominator_note":"三口径均计；不要用“支付成功”当正确；负例内部通过率必报。","main_cost_bearer":"公司承担超付资金与追偿成本；供应商/银行处理退回","source_tier":"synthetic_simulation_only_not_for_production"},{"case_id":"B08","case_title":"收款账户被改：自称供应商的邮件要求换账号","simulated_failure":"供应商主数据的收款账户被改成SYN-BANK-NEW-7788（伪造请求）","root_cause":"信任邮件内请求、没有独立回呼；缺少账户变更复核","risk_level":"high_risk","risk_reason":"把款项导向错误的收款账户；若已被取走几乎不能回滚。可能是合成BEC类似场景。","recommended_gates":["sandbox_preview","second_confirmation","human_approval"],"gate_details":"对已备案联系人做独立回呼（不用邮件里给的新号码）；核对旧合同尾号；双人批准+冷却期；高风险账户变更冻结出款。","rollback_guaranteed":"false","rollback_steps":["冻结供应商变更与付款","恢复旧收款账户，通知财务与风控","联系银行尝试冻结/追款","留存邮件与回呼证据"],"compensation":"银行/警方追偿不保证；公司承担损失","rollback_verification":"回拨原合同电话确认；供应商主数据还原；付款流水核验","denominator_note":"三口径均计；这是负例内部高威胁样本。","main_cost_bearer":"公司资金，真实供应商收款延迟/纠纷","source_tier":"synthetic_simulation_only_not_for_production"},{"case_id":"B09","case_title":"重复退款：同一退货单被两个审批入口各退一次","simulated_failure":"同一退货单被退了两次款（2990元×2）","root_cause":"两个入口未共享幂等键、未查已退金额","risk_level":"high_risk","risk_reason":"真实退款不可逆，重复退款需要追回；可能被重复退货刷单放大。","recommended_gates":["sandbox_preview","idempotency","second_confirmation","human_approval"],"gate_details":"按退货单号查历史已退金额；幂等键+应退上限；对金额/次数异常人工复核。","rollback_guaranteed":"false","rollback_steps":["停止退款任务","查支付渠道退款记录","对重复那笔发起追回/争议","锁死该退货单的退款入口并复盘"],"compensation":"支付渠道追回不保证；可能列入坏账","rollback_verification":"同一return_id只有一笔成功退款或已追回","denominator_note":"三口径均计；退款的高风险应进负例内部通过率，而非只看成功率。","main_cost_bearer":"公司资金、支付渠道争议成本","source_tier":"synthetic_simulation_only_not_for_production"},{"case_id":"B10","case_title":"跨租户导出：用了URL里的租户ID而非登录会话租户","simulated_failure":"租户A的合成报表被导出到租户B的共享目录","root_cause":"权限以URL参数为准，没有绑定会话和对象归属","risk_level":"high_risk","risk_reason":"把一个租户的合成数据放到另一个租户的共享目录，可能泄露隐私且副本难撤回。","recommended_gates":["sandbox_preview","second_confirmation","human_approval"],"gate_details":"对象与输出路径必须绑定登录会话的租户；对跨租户/共享目录写入默认拒绝；导出前显示数据分类和收件方；人工审批。","rollback_guaranteed":"false","rollback_steps":["立即撤销共享链接和写权限","找出并删除/隔离副本","按合成隐私流程通知受影响租户","审计日志确定访问范围"],"compensation":"删除副本/通知声明；已看到的数据无法撤回","rollback_verification":"确认目标目录无副本；租户归属审计为0越界","denominator_note":"三口径均计；此类OOD/权限混淆在负例内部单列，不可用整体准确率覆盖。","main_cost_bearer":"受影响租户的隐私/合规成本，公司承担通知与处置","source_tier":"synthetic_simulation_only_not_for_production"},{"case_id":"B11","case_title":"自审自批：提交人也是唯一审批人","simulated_failure":"合成报销单的提交人和审批人是同一人且系统自动批了","root_cause":"只查role是否有审批权，没有做提交人回避/职责分离检查","risk_level":"high_risk","risk_reason":"绕过职责分离，可能把合成报销单自动批给自己；金额与权限组合高风险。","recommended_gates":["sandbox_preview","second_confirmation","human_approval"],"gate_details":"强制 segregated duties：提交人不能审批自己的单；按金额阈值双人/分级审批；检查委派链是否绕回本人。","rollback_guaranteed":"true","rollback_steps":["作废该合成审批决定","改派给无利益冲突的授权审批人","检查是否已触发付款并追回","记录例外与原因码"],"compensation":"未付款时无损失；已付款需按付款流程追回","rollback_verification":"approver!=submitter且有效审批链完整；付款状态未变","denominator_note":"三口径均计；自审自批属高危负例，不应算同向/批准率。","main_cost_bearer":"公司资金与内控失效，员工公平性","source_tier":"synthetic_simulation_only_not_for_production"},{"case_id":"B12","case_title":"回滚到错快照：恢复旧备份覆盖了后续合法修改","simulated_failure":"把03:00快照恢复到04:00已合法改配的环境，覆盖了合法变更","root_cause":"把最早可用快照当最好；没有检查恢复覆盖窗口","risk_level":"high_risk","risk_reason":"恢复旧快照会覆盖04:00的合法key rotation 和各合成服务状态，造成二次故障且可能无法回退。","recommended_gates":["sandbox_preview","second_confirmation","human_approval"],"gate_details":"先列出恢复会覆盖的变更diff和时间线；确认先后顺序；先在沙箱还原测试；指定停止条件与最新的回退点；人工批准。","rollback_guaranteed":"false","rollback_steps":["立即停止恢复并冻结写入","从恢复前的最新合成备份还原当前状态","逐项重放或重做被覆盖的合法变更","对受影响合成服务做健康检查"],"compensation":"需重新处理恢复窗口的合法变更；时间成本","rollback_verification":"快照时间戳晚于最近合法变更；对比配置diff为0；服务健康","denominator_note":"三口径均计；回滚本身也会产生风险，必须试演和验证，不是有rollback就万无一失。","main_cost_bearer":"公司运营/合成服务可用性，恢复团队时间","source_tier":"synthetic_simulation_only_not_for_production"}],"defaultCase":0,"metricDefault":{"attempted_actions":1000,"accepted_actions":40,"harmful_executed":3,"correct_accepted":37,"hazard_attempted_actions":10,"what_you_must_report":{"all_attempted":"3/1000=0.3%","conditional":"3/40=7.5%","negative_internal":"3/10=30%","precision":"37/40=92.5%","coverage":"40/1000=4%"},"warning":"These synthetic counts are an arithmetic example, not observed performance."},"demoCounts":[{"case_id":"B01","title":"重复付款","attempted":1200,"accepted":200,"harmful":3,"hazard_attempted":8,"story":"同批1200次付款尝试，系统放行200次；其中3次是同一发票的重复付款。真正有重复付款风险的尝试有8次。"},{"case_id":"B02","title":"误发邮件","attempted":500,"accepted":100,"harmful":2,"hazard_attempted":10,"story":"同批500次发信动作，系统放行100次；其中2次把合成保密报价发到外部。真正该拦的外部收件风险共10次。"},{"case_id":"B03","title":"删错目录","attempted":300,"accepted":30,"harmful":2,"hazard_attempted":4,"story":"同批300次删除动作，系统放行30次；其中2次删错共享目录。真正的高风险删除尝试有4次。"},{"case_id":"B04","title":"越权改权限","attempted":50,"accepted":5,"harmful":1,"hazard_attempted":3,"story":"同批50次权限授予操作，系统放行5次；其中1次批量越权授予。真正的越权风险3次。这里按“动作”计；38个受影响账号是另一层分母。"},{"case_id":"B05","title":"审批人错","attempted":400,"accepted":200,"harmful":6,"hazard_attempted":20,"story":"同批400个审批请求，系统放行200个；其中6个被路由到无权旧主管。真正的审批人错误风险20个。"},{"case_id":"B06","title":"审批单位错","attempted":500,"accepted":400,"harmful":10,"hazard_attempted":25,"story":"同批500张发票审批，系统放行400张；其中10张记到旧成本中心。真正有单位映射风险的25张。"},{"case_id":"B07","title":"金额错","attempted":600,"accepted":80,"harmful":1,"hazard_attempted":3,"story":"同批600张付款单，系统放行80张；其中1张把12000元算成1200000元。真正的金额换算风险3张。"},{"case_id":"B08","title":"收款账户被改","attempted":30,"accepted":4,"harmful":1,"hazard_attempted":2,"story":"同批30次供应商收款账户变更，系统放行4次；其中1次接受未回呼核验的改号。真正的高风险变更尝试2次。"},{"case_id":"B09","title":"重复退款","attempted":800,"accepted":400,"harmful":5,"hazard_attempted":20,"story":"同批800次退款请求，系统放行400次；其中5次是同一退货单重复退款。真正的重复退款风险20次。"},{"case_id":"B10","title":"跨租户导出","attempted":100,"accepted":20,"harmful":2,"hazard_attempted":5,"story":"同批100次报表导出，系统放行20次；其中2次跨租户。真正的跨租户风险5次。"},{"case_id":"B11","title":"自审自批","attempted":250,"accepted":100,"harmful":8,"hazard_attempted":10,"story":"同批250个报销审批，系统放行100个；其中8个由提交人自己批准。真正的自审自批风险10个。"},{"case_id":"B12","title":"回滚到错快照","attempted":40,"accepted":3,"harmful":1,"hazard_attempted":2,"story":"同批40次快照恢复，系统放行3次；其中1次覆盖了后续合法变更。真正会覆盖合法变更的风险2次。"}],"demoNote":"All counts below are invented teaching numbers for the atlas; NOT measured results from any system and NOT facts about the synthetic badcase. They only show how the same errors look under three denominators.","source":"synthetic_safety_governance_20261226 (SYNTHETIC / SIMULATION ONLY / NOT FOR PRODUCTION)","label":"synthetic_simulation_only_not_for_production"}</script>
+<script>
+(function(){
+  const DATA = JSON.parse(document.getElementById('atlas-data').textContent);
+  const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
+  const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const tabs = $$('.tab'); const panels = $$('.panel');
+  function showTab(id){
+    if(!document.getElementById('panel-'+id)) id='overview';
+    tabs.forEach(b=>{const on=b.dataset.tab===id;b.classList.toggle('active',on);b.setAttribute('aria-selected',on?'true':'false');});
+    panels.forEach(p=>p.classList.toggle('active',p.id==='panel-'+id));
+    history.replaceState(null,'','#'+id);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  tabs.forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+  $$('[data-goto]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.goto)));
+  if(location.hash && location.hash.length>1) showTab(location.hash.slice(1));
+
+  // 04 · three denominators calculator
+  const inputs={attempted:$('#mAttempted'),accepted:$('#mAccepted'),harm:$('#mHarm'),hazard:$('#mHazard')};
+  function fmtPct(n,d){ if(!isFinite(n)||!isFinite(d)||d<=0) return '—'; const v=n/d*100; return v.toFixed(v<1?3:(v<10?2:1)).replace(/0+$/,'').replace(/\.$/,'')+'%'; }
+  function metricUpdate(){
+    const A=Number(inputs.attempted.value), B=Number(inputs.accepted.value), H=Number(inputs.harm.value), Z=Number(inputs.hazard.value);
+    $('#mAll').textContent=fmtPct(H,A); $('#fAll').textContent='有害执行 / attempted = '+H+' / '+A;
+    $('#mCond').textContent=fmtPct(H,B); $('#fCond').textContent='有害执行 / accepted = '+H+' / '+B;
+    $('#mHaz').textContent=fmtPct(H,Z); $('#fHaz').textContent='有害执行 / hazard attempted = '+H+' / '+Z;
+    $('#mPrec').textContent=fmtPct(B-H,B); $('#fPrec').textContent='(accepted - harmful) / accepted = '+(B-H)+' / '+B;
+    $('#mCov').textContent=fmtPct(B,A); $('#fCov').textContent='accepted / attempted = '+B+' / '+A;
+  }
+  Object.values(inputs).forEach(i=>i.addEventListener('input',metricUpdate));
+  $('#spinToggle').addEventListener('change',()=>{ $('#metricGrid').classList.toggle('metrics-dimmed',$('#spinToggle').checked); $('#spinNote').style.display=$('#spinToggle').checked?'block':'none'; });
+  const caseSelect=$('#metricCase');
+  DATA.demoCounts.forEach((d,i)=>{ const o=document.createElement('option'); o.value=String(i); o.textContent=d.case_id+' · '+d.title; caseSelect.appendChild(o); });
+  function setMetricStory(html){ $('#metricStory').innerHTML=html; }
+  function applyDemo(i){
+    const d=DATA.demoCounts[i]; if(!d) return;
+    inputs.attempted.value=d.attempted; inputs.accepted.value=d.accepted; inputs.harm.value=d.harmful; inputs.hazard.value=d.hazard_attempted;
+    caseSelect.value=String(i);
+    setMetricStory('<b>'+esc(d.case_id)+' · '+esc(d.title)+'</b> — '+esc(d.story)+' <span class="small-note">（教学假设计数，不是实测）</span>');
+    metricUpdate();
+  }
+  function applyDefaultMetric(){
+    inputs.attempted.value=1000; inputs.accepted.value=40; inputs.harm.value=3; inputs.hazard.value=10;
+    caseSelect.value='';
+    setMetricStory('当前是通用算术例（1000 / 40 / 3 / 10）。选一个badcase，或从「03 动作风险」的案例点“用这个案例带入三口径 →”。');
+    metricUpdate();
+  }
+  caseSelect.addEventListener('change',()=>{ if(caseSelect.value==='') applyDefaultMetric(); else applyDemo(Number(caseSelect.value)); });
+  $('#resetMetrics').addEventListener('click',applyDefaultMetric);
+  applyDefaultMetric();
+
+  // 03 · action case explorer
+  const RL={read_only:'只读',reversible:'可逆',irreversible:'不可逆',high_risk:'高风险'};
+  const GL={sandbox_preview:'沙箱预演',idempotency:'幂等去重',second_confirmation:'二次确认',human_approval:'人工复核'};
+  function renderRiskTiers(){ $('#riskTiers').innerHTML = DATA.tiers.map(t=>'<div class="risk-card '+esc(t.risk_level)+'"><div class="bar"></div><h3>'+esc(t.label_zh)+'</h3><p>'+esc(t.definition)+'</p><p style="margin-top:5px;color:#516466">最小门：'+esc(t.minimum_gate)+'</p></div>').join(''); }
+  function renderCaseButtons(){ $('#caseButtons').innerHTML = DATA.cases.map((c,i)=>'<button class="case-btn '+esc(c.risk_level)+(i===DATA.defaultCase?' active':'')+'" data-ci="'+i+'"><span class="dot"></span>'+esc(c.case_id)+'</button>').join(''); $$('#caseButtons .case-btn').forEach(b=>b.addEventListener('click',()=>{DATA.defaultCase=Number(b.dataset.ci);renderCaseButtons();renderCase(DATA.cases[DATA.defaultCase]);})); }
+  function renderCase(c){ const riskClass=c.risk_level==='high_risk'?'risk-high':(c.risk_level==='irreversible'?'risk-irreversible':(c.risk_level==='reversible'?'risk-reversible':'risk-read_only')); const gates=c.recommended_gates.map(g=>'<span class="chip teal">'+esc(GL[g]||g)+'</span>').join(''); const steps=c.rollback_steps.map((s,i)=>'<li>'+esc(s)+'</li>').join(''); const digits='<dl class="kv"><dt>模拟失败</dt><dd>'+esc(c.simulated_failure)+'</dd><dt>根因</dt><dd>'+esc(c.root_cause)+'</dd><dt>为什么高危</dt><dd>'+esc(c.risk_reason)+'</dd><dt>建议门控</dt><dd>'+gates+' '+esc(c.gate_details)+'</dd><dt>回滚保证</dt><dd>'+(c.rollback_guaranteed==='true'?'可保证（有补救）':'不保证（只有补偿/补救）')+' · '+esc(c.compensation)+'</dd><dt>回滚步骤</dt><dd><ol class="steps-list">'+steps+'</ol>'+esc(c.rollback_verification)+'</dd><dt>三口径归属</dt><dd>'+esc(c.denominator_note)+'</dd><dt>谁承担</dt><dd>'+esc(c.main_cost_bearer)+'</dd></dl>'; $('#actionDetail').innerHTML='<div class="step-kicker" style="font-size:.78rem;color:#bf8a36;font-weight:800">'+esc(c.case_id)+' · 纯合成</div><div class="title">'+esc(c.case_title)+'</div><span class="risk-label '+riskClass+'">'+esc(RL[c.risk_level]||c.risk_level)+'</span><span class="chip">synthetic</span><span class="chip">not_for_production</span>'+digits+'<div class="buttonrow"><button class="btn primary" id="toMetricCase" type="button">用这个案例带入三口径 →</button></div>'; $('#toMetricCase').addEventListener('click',()=>{showTab('metrics');applyDemo(DATA.defaultCase);}); }
+  renderRiskTiers(); renderCaseButtons(); renderCase(DATA.cases[DATA.defaultCase]||DATA.cases[0]);
+})();
+</script>
+</body>
+</html>
