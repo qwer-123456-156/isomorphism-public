@@ -287,8 +287,8 @@ footer { color:var(--muted); font-size:.78rem; padding:0 0 28px; text-align:cent
   function counts(){const c={};LABELS.forEach(l=>c[l]=0);ITEMS.forEach(it=>{const a=state.answers[it.id];if(a&&a.label)c[a.label]=(c[a.label]||0)+1;});return c;}
   function renderDone(){
     $('qCard').classList.add('hidden');$('doneCard').classList.remove('hidden');const n=completed(),cc=counts();
-    $('doneTitle').textContent=n===ITEMS.length?'31 / 31 已填完':n+' / 31 已填';
-    $('doneSub').textContent=n===ITEMS.length?'检查一遍就可以提交。提交后你的判断会回写到本机。':'还有 '+(ITEMS.length-n)+' 题没完成。点下面的按钮回到未答题。';
+    $('doneTitle').textContent=n===ITEMS.length?ITEMS.length+' / '+ITEMS.length+' 已填完':n+' / '+ITEMS.length+' 已填';
+    $('doneSub').textContent=n===ITEMS.length?'检查一遍就可以下载结果 JSON；请把文件发给邀请你的人。':'还有 '+(ITEMS.length-n)+' 题没完成。点下面的按钮回到未答题。';
     const dc=$('doneCounts');dc.innerHTML='';LABELS.forEach(l=>{if(cc[l]){const s=document.createElement('span');s.className='count-pill';s.textContent=l+' '+cc[l];dc.appendChild(s);}});
     $('toReviewBtn').onclick=()=>{let i=ITEMS.findIndex(it=>!(state.answers[it.id]&&state.answers[it.id].label));state.idx=i<0?0:i;saveLocal(false);render();window.scrollTo({top:0,behavior:'smooth'});};
     $('submitBtn').disabled=n!==ITEMS.length;$('submitNote').textContent=n===ITEMS.length?'提交只保存到本机工作目录，不发送到平台或网络。':'还有未填的题。'; $('submitBtn').onclick=async()=>{if(n!==ITEMS.length)return;$('submitBtn').disabled=true;$('submitNote').textContent='正在提交……';try{const r=await fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload())});if(!r.ok)throw new Error('HTTP '+r.status);$('submitSuccess').classList.remove('hidden');$('submitNote').textContent='已保存到本机。';$('saveState').textContent='已提交';}catch(e){$('submitBtn').disabled=false;$('submitNote').textContent='提交失败：请用我给的本地网页地址打开。仍可点“下载备份 JSON”。';}};

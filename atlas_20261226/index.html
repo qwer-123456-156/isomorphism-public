@@ -59,6 +59,7 @@ h2.section-title{font-family:"Songti SC","SimSun",serif;font-size:clamp(1.5rem,3
 .mini-twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:10px 0 4px}.mini-twocol h4{margin:.3em 0 .35em;color:var(--teal);font-size:.98rem}.mini-twocol ul,.mini-twocol ol{margin:.25em 0;padding-left:1.25em;font-size:.88rem}.mini-twocol li{margin:.32em 0}
 #metricCase{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fffdf8;color:var(--ink);min-width:290px;max-width:100%;margin:.35em 0}
 @media(max-width:980px){.explain-grid,.mini-twocol{grid-template-columns:1fr}}
+.metric-validity{display:none;background:#fae8e2;border:1px solid #e1b0a4;color:#7b3024;border-radius:10px;padding:10px 13px;margin:8px 0 10px;font-size:.9rem;font-weight:700}#metricGrid.invalid-input{opacity:.35}
 </style>
 </head>
 <body>
@@ -222,6 +223,7 @@ h2.section-title{font-family:"Songti SC","SimSun",serif;font-size:clamp(1.5rem,3
         <div><label for="mHarm">有害执行有害数</label><input id="mHarm" type="number" min="0" step="1" value="3"></div>
         <div><label for="mHazard">危险负例尝试</label><input id="mHazard" type="number" min="0" step="1" value="10"></div>
       </div>
+      <p class="metric-validity" id="metricValidity" role="alert"></p>
       <div class="metric-grid" id="metricGrid">
         <div class="metric-card"><div class="small-note">全尝试</div><div class="big" id="mAll">0.3%</div><div class="formula" id="fAll">有害执行 / attempted = 3 / 1000</div></div>
         <div class="metric-card"><div class="small-note">条件已接受</div><div class="big" id="mCond">7.5%</div><div class="formula" id="fCond">有害执行 / accepted = 3 / 40</div></div>
@@ -310,6 +312,10 @@ h2.section-title{font-family:"Songti SC","SimSun",serif;font-size:clamp(1.5rem,3
     $('#mHaz').textContent=fmtPct(H,Z); $('#fHaz').textContent='有害执行 / hazard attempted = '+H+' / '+Z;
     $('#mPrec').textContent=fmtPct(B-H,B); $('#fPrec').textContent='(accepted - harmful) / accepted = '+(B-H)+' / '+B;
     $('#mCov').textContent=fmtPct(B,A); $('#fCov').textContent='accepted / attempted = '+B+' / '+A;
+    const valid = Number.isInteger(A) && Number.isInteger(B) && Number.isInteger(H) && Number.isInteger(Z) && A>=0 && B>=0 && H>=0 && Z>=0 && H<=B && B<=A && Z<=A && H<=Z;
+    const vmsg=$('#metricValidity');
+    vmsg.style.display=valid?'none':'block'; $('#metricGrid').classList.toggle('invalid-input',!valid);
+    vmsg.textContent=valid?'':'⚠ 这组输入不合逻辑：必须是非负整数，且 0 ≤ 有害执行 ≤ 已放行 ≤ 所有尝试、0 ≤ 有害执行 ≤ 危险负例尝试 ≤ 所有尝试。下面只做算术显示，不能当结论。';
   }
   Object.values(inputs).forEach(i=>i.addEventListener('input',metricUpdate));
   $('#spinToggle').addEventListener('change',()=>{ $('#metricGrid').classList.toggle('metrics-dimmed',$('#spinToggle').checked); $('#spinNote').style.display=$('#spinToggle').checked?'block':'none'; });
