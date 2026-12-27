@@ -67,8 +67,8 @@ h2.section-title{font-family:"Songti SC","SimSun",serif;font-size:clamp(1.5rem,3
   <div class="wrap">
     <p class="eyebrow">ISOMORPHISM-COLLAPSE · 设计全景台 · 2026-12-26</p>
     <h1>一张可以点进去的设计图</h1>
-    <p class="lede">从“相似不是证明”，到“同题未必同角”，再到不可逆动作的安全治理。五层不是五个已验证产品，而是五项彼此扣在一起的工作。点点看，先自己操作。</p>
-    <div class="hero-meta"><span>5层</span><span>3个可操作实验</span><span>全程标注边界</span><span>不调用外部模型</span></div>
+    <p class="lede">从“相似不是证明”，到“同题未必同角”，再到不可逆动作的安全治理。五个并列方法/原型共用问题意识，但没有共享 Schema、数据流或统一指标；不是已验证产品，也不是端到端系统。点点看，先自己操作。</p>
+    <div class="hero-meta"><span>5项并列原型</span><span>3个可操作实验</span><span>全程标注边界</span><span>不调用外部模型</span></div>
   </div>
 </header>
 <main class="wrap">
@@ -81,11 +81,11 @@ h2.section-title{font-family:"Songti SC","SimSun",serif;font-size:clamp(1.5rem,3
   </nav>
 
   <section id="panel-overview" class="panel active" role="tabpanel">
-    <p class="kicker">五层一条线</p>
+    <p class="kicker">五项并列 · 不是端到端系统</p>
     <h2 class="section-title">先有“不能把相似当证明”，才有后面的判断、设门与记账。</h2>
-    <p class="intro muted">点任意一张卡，进到对应的操作页。这里没有“完成了”的假象：每层的成熟度都不同。</p>
+    <p class="intro muted">点任意一张卡，进到对应的操作页。五项的证据等级与成熟度不同：它们不是一条已打通的流水线。</p>
     <div class="cards5" id="overviewCards">
-      <button class="layercard" data-goto="boundary"><div class="num">01</div><h3>原始核心</h3><p>相似度只做候选，不能当证明。召回→检查→独立挑战→人工复核→成本记账。</p><div><span class="chip teal">已公开·冻结</span></div><span class="go">看边界 →</span></button>
+      <button class="layercard" data-goto="boundary"><div class="num">01</div><h3>原始核心</h3><p>相似度只做候选，不能当证明。召回→检查→独立挑战→人工复核→成本记账。</p><div><span class="chip teal">原始核心·已公开</span></div><span class="go">看边界 →</span></button>
       <button class="layercard" data-goto="relation"><div class="num">02</div><h3>真实语料</h3><p>31条顶层评论 + 177条私信消息。把“同题异角”与“同主题·异问”拆开。</p><div><span class="chip gold">探索性</span><span class="chip">单人类</span></div><span class="go">关系判断 →</span></button>
       <button class="layercard" data-goto="relation"><div class="num">03</div><h3>交互原型</h3><p>五类公开卡 → v0.4六类盲标 → v0.5三问引导 → 按标签给提示的理由框。</p><div><span class="chip teal">可操作</span><span class="chip">本地保存</span></div><span class="go">去试试 →</span></button>
       <button class="layercard" data-goto="action"><div class="num">04</div><h3>合成安全治理</h3><p>动作风险四档、12个badcase、回退/补偿、12个对抗/OOD、5个指标套利、审计清单。</p><div><span class="chip red">纯合成</span><span class="chip">非生产</span></div><span class="go">点案例 →</span></button>
@@ -95,7 +95,7 @@ h2.section-title{font-family:"Songti SC","SimSun",serif;font-size:clamp(1.5rem,3
       <div class="panelcard">
         <p class="kicker">你可以先做的三件事</p>
         <h3>1. 做题 ｜ 2. 点案例 ｜ 3. 改数字</h3>
-        <p class="muted">这一页把概念表换成了可操作对象：关系判断真的能点，行动风险真有12个案例，三口径可以自己调数字看它怎么骗人。数字都是合成示例。</p>
+        <p class="muted">这一页把概念表换成了可操作对象。关系判断是31条公开评论的小样本探索；12个动作案例与三口径计算器是合成示例（1000/40/3/10是算术例子，不是实测）。两者不能混比，也没有“已验证效果”。</p>
         <div class="buttonrow"><button class="btn primary" data-goto="relation">去试关系判断 →</button><button class="btn" data-goto="action">点一个 action badcase</button><button class="btn" data-goto="metrics">玩三口径计算器</button></div>
       </div>
       <div class="panelcard">
@@ -103,7 +103,7 @@ h2.section-title{font-family:"Songti SC","SimSun",serif;font-size:clamp(1.5rem,3
         <h3>同主题 ≠ 同题</h3>
         <p>“同向 ≠ 同构”；“礼貌 ≠ 正面回应”。</p>
         <h3>补锚点，也不保证一致</h3>
-        <p>旧五类9/31一致 → 六类14/31。补到实际内容锚点后仍是14/31（κ≈.318）。这只是口径对照，不是模型准确率。</p>
+        <p>旧五类9/31 → 六类14/31：类别数和标签口径都变了，κ≈.30不能与旧κ直接横比。补派生材料锚点后AI复标仍14/31（κ≈.32）。单人、n=31、便利样本，不是准确率。</p>
         <div class="legend-line"><span class="chip">启发式</span><span class="chip">不是铁律</span></div>
       </div>
     </div>
@@ -112,8 +112,8 @@ h2.section-title{font-family:"Songti SC","SimSun",serif;font-size:clamp(1.5rem,3
   <section id="panel-relation" class="panel" role="tabpanel">
     <p class="kicker">真实语料 · 交互原型</p>
     <h2 class="section-title">先别急着分类，先问：“它在回答这个核心问题吗？”</h2>
-    <p class="intro muted">下面是 <strong>8条小范围试用版</strong>：不用读手册，按三问走。不是考试、没有标准答案；拿不准就选“判不了”。完成后题目只在你浏览器里，可下载JSON发回邀请人。</p>
-    <div class="status-strip"><span class="chip teal">31条评论的8条子集</span><span class="chip">3条视频实际锚点</span><span class="chip">30秒示范</span><span class="chip">按标签理由提示</span><span class="chip">localStorage only</span></div>
+    <p class="intro muted"><strong>8条试用原型（可用性未验证）</strong>：按三问走。不是考试、没有标准答案；拿不准就选“判不了”。可选匿名反馈需本人勾选同意才写入本机结果 JSON；不会自动上传。当前没有参与人数、完成率、耗时、卡点、退出率，不能声称已验证易懂或能完成。</p>
+    <div class="status-strip"><span class="chip teal">31条评论的8条子集</span><span class="chip">派生材料锚点（口述+AI摘要）</span><span class="chip">演示用</span><span class="chip">按标签理由提示</span><span class="chip">localStorage only</span></div>
     <div class="grid2">
       <div class="panelcard">
         <p class="kicker">六类怎么读</p>
@@ -136,7 +136,7 @@ h2.section-title{font-family:"Songti SC","SimSun",serif;font-size:clamp(1.5rem,3
         <h3>礼貌 ≠ 正面回应</h3>
         <p>私信里的“资格审问”和“礼貌转移”：表情很友好，却没有接住上一轮论证。</p>
         <div class="buttonrow"><a class="btn primary" href="../trial_relation_20261226/" target="_blank" rel="noopener">单独打开8条试用 ↗</a><a class="btn" href="../relation_app/" target="_blank" rel="noopener">看早期五类卡（公开原型）</a></div>
-        <p class="small-note">全量31条v0.5尚未公开；这8条是可用性试用，不是准确率测试。</p>
+        <p class="small-note">31条脱敏评论、人类v0.4标签、两轮AI复标标签与理由已公开（见2026-12-27关系证据包）。这8条是试用原型，不是准确率测试，目前没有可用性结果。</p>
       </div>
     </div>
     <div class="iframe-wrap"><iframe id="trialFrame" src="../trial_relation_20261226/" title="同题，未必同角 · 8条小范围试用"></iframe></div>
@@ -241,18 +241,41 @@ h2.section-title{font-family:"Songti SC","SimSun",serif;font-size:clamp(1.5rem,3
   </section>
 
   <section id="panel-boundary" class="panel" role="tabpanel">
-    <p class="kicker">证据边界 · 对外证明</p>
+    <p class="kicker">证据边界 · 对外证明 · 2026-12-27修订</p>
     <h2 class="section-title">先说清楚它不是什么，再说什么可以拿出去。</h2>
     <div class="legend-line"><span class="tag synthetic">[合成/模拟]</span><span class="tag pending">[待作者复述]</span><span class="tag review">[需真实系统/人工/机构复核]</span></div>
     <div class="say">
       <div class="yes"><b>可以这样说</b><p>探索性研究；启发式判断框架；评测口径与标注协议；合成场景映射；一手真实对话的探索；把失败与反例公开。</p></div>
       <div class="no"><b>不能这样说</b><p>“已验证的自动分类器”“AI准确率45%”“抖音普遍规律”“已通过安全认证/第三方审计”“真实拦截率”或“全部我都懂”。</p></div>
     </div>
+    <div class="callout blue"><b>证据分级表（2026-12-27）</b><br>表格太长，正文见 <a href="https://github.com/qwer-123456-156/isomorphism-collapse/blob/main/atlas_revision_20261227/evidence_grades_20261227.md" target="_blank" rel="noopener">证据分级表</a>。这里只先给最短版：<br>
+    <b>真实公开语料</b>（31条匿名评论、V01口述、V02/V03平台AI摘要）→ 只说明这些材料里有分歧，不能外推总体。<br>
+    <b>探索性小样本</b>（单人盲标、AI复标、9/31、14/31、κ≈.14/.30/.32）→ 只做口径对照，不是准确率；单人类便利样本，κ无稳定值、不能跨类别数横比。<br>
+    <b>纯合成/模拟</b>（三口径1000/40/3/10、12 badcase、12对抗、5套利、四档）→ 只是设计规格/算术示例，不是实测效果。<br>
+    <b>未公开/无法验证</b>（私信原文、第二人类盲标、部分模型名/提示词版本、试用可用性、真实系统门控、OfficeBench/issue #15原记录）→ 不能当已复现。</div>
+    <details class="guide"><summary><b>无法验证清单（集中声明）</b></summary>
+      <ul style="font-size:.9rem">
+        <li>177条私信原文/截图：不公开（含第三方身份信息）；只保留统计与规则说明。</li>
+        <li>31条评论标签：本次已公开脱敏评论、人类v0.4标签、两轮AI复标标签与AI理由；平台当时排序不可重放。</li>
+        <li>第二个人类盲标：<b>尚未做</b>；κ仅“单人类 vs AI”探索值。</li>
+        <li>AI复标模型名/版本：原结果未记录（缺口）；v0.5提示词文件已公开，v0.4只保留规则文档。</li>
+        <li>8条试用可用性：无参与人数、完成率、耗时、卡点、退出率；只有试用原型+可选本地反馈。</li>
+        <li>合成治理真实效果：无实测拦截率、误拦率、人工复核量、回滚成功率；12例中3/12的rollback.guaranteed是合成标注。</li>
+        <li>OfficeBench/issue #15原始记录：不在本公开包，无法验证。</li>
+        <li>作者5问复述：尚未完成（0/5），不等于作者已通过；标准公开供抽问。</li>
+      </ul>
+      <p class="small-note">完整清单：<a href="https://github.com/qwer-123456-156/isomorphism-collapse/blob/main/atlas_revision_20261227/unverifiable_20261227.md" target="_blank" rel="noopener">unverifiable_20261227.md</a>。未验证 ≠ 假，也 ≠ 已证实。</p>
+    </details>
+    <details class="guide"><summary><b>真实事故对照（仅逻辑类比，不是效果验证）</b></summary>
+      <p style="font-size:.9rem">3个公开事件只用来问“门控该想到什么”：Air Canada 聊天机器人错误丧亲票价（BCCRT 149，公司负责）；Mata v. Avianca（ChatGPT假判例被制裁）；香港Arup deepfake CFO视频会议（据CNN报道，转出约2亿港元）。</p>
+      <p class="small-note">对应门控问题：政策答复要可回链权威原文并有人负责；引用先验原文；大额不可逆付款需带外回拨、双人审批与金额阈值。<b>这些是类比/假设，不是本项目实测，也不能证明门控有效。</b> 详见 <a href="https://github.com/qwer-123456-156/isomorphism-collapse/blob/main/atlas_revision_20261227/incident_crosswalk_20261227.md" target="_blank" rel="noopener">incident_crosswalk_20261227.md</a>。</p>
+    </details>
+    <div class="callout"><b>对外一句话定位（2026-12-27）：</b>一个早期独立评测/审计方法原型：包含公开语料探索、合成成本/失效模型、三口径误接受口径和合成治理设计；证据分层、边界诚实，但尚未端到端验证、未外部复现、未生产落地。</div>
     <div class="grid2" style="margin-top:16px">
       <div class="panelcard">
         <p class="kicker">现在已做</p>
         <h3>冻结核心</h3>
-        <p>旧根 manifest 211个文件哈希未改；本次合成安全治理新增26文件，只新增目录，不碰旧核心。</p>
+        <p>旧根manifest是211文件快照；README有已记录的导航修订，本次只改文档（旧算法/种子/结果JSON/CSV未动），修订前后SHA见2026-12-27报告。</p>
         <h3>真实语料研究</h3>
         <p>31条评论 + 2段私信177条消息；六类、盲标、两次独立AI复标；结论是“边界不稳”，不是效果证明。</p>
         <h3>交互</h3>
@@ -263,9 +286,9 @@ h2.section-title{font-family:"Songti SC","SimSun",serif;font-size:clamp(1.5rem,3
         <h3>真实依据</h3>
         <p>三条视频的逐字字幕/口播；第二位独立人类；真实人工/机构复核；真实系统里的门控运行；真实成本承担。</p>
         <h3>作者复述</h3>
-        <p>5个追问还没过关。不会就按诚实模板说；不能装全懂。</p>
+        <p>5个追问还没过关（0/5，尚未完成自检）。公开追问原文、通过/不通过标准见 [作者5问](https://github.com/qwer-123456-156/isomorphism-collapse/blob/main/atlas_revision_20261227/author_5q_public_standard_20261227.md)。</p>
         <h3>试用反馈</h3>
-        <p>8条小范围试用已上线；对方是否能自己开始/完成、卡在哪、用多久，还没有回传。</p>
+        <p>8条试用原型已上线；没有参与人数、完成率、耗时、卡点、退出率，没有可用性结论。可选匿名反馈已加入（须本人同意，只存本机）。</p>
       </div>
     </div>
     <p class="kicker">入口</p>
@@ -280,7 +303,7 @@ h2.section-title{font-family:"Songti SC","SimSun",serif;font-size:clamp(1.5rem,3
   </section>
 </main>
 <footer class="wrap footer">
-  <p><strong>Isomorphism-Collapse · 设计全景台</strong> · 2026-12-26 · 单页本地导航，无第三方统计、无后台。</p>
+  <p><strong>Isomorphism-Collapse · 设计全景台</strong> · 2026-12-26 初版 · 2026-12-27 独立评审修订 · 单页本地导航，无第三方统计、无后台。</p>
   <p>关系研究：公开评论匿名样例；私信仅汇总，不公开原文。合成安全治理：<strong>SYNTHETIC / SIMULATION ONLY / NOT FOR PRODUCTION</strong>，不是安全认证或第三方审计。</p>
   <p>完整文档在仓库 <a href="https://github.com/qwer-123456-156/isomorphism-collapse" target="_blank" rel="noopener">isomorphism-collapse</a>；旧根 manifest 冻结。</p>
 </footer>

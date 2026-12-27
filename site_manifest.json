@@ -1,7 +1,7 @@
 {
   "site": "同构坍缩 · 公共审阅站",
-  "version": "2026-12-26-v13",
-  "generated_utc": "2026-12-26T14:15:42.831792+00:00",
+  "version": "2026-12-27-v14",
+  "generated_utc": "2026-12-27T12:00:00+08:00",
   "files": {
     ".nojekyll": {
       "bytes": 0,
@@ -20,8 +20,8 @@
       "sha256": "1e45df1711529fae289ff4dd5f5adc8657ad75acf35eadc22ac5a5f5995fd49b"
     },
     "index.html": {
-      "bytes": 14733,
-      "sha256": "b4150b3c8628a9bac7ba487ac342942beead0888ae82b53bc5e84ad45e8aae08"
+      "bytes": 15526,
+      "sha256": "6146ad5e6ab0b56a68c9d3ea16aefd3ece1c4f83dd7702f1aa1e4b0a4904c479"
     },
     "lab/app.js": {
       "bytes": 24851,
@@ -108,12 +108,12 @@
       "sha256": "fee5cc87e1675667b482c7402b464dce24072aec82f847b4ec2311699c435f0c"
     },
     "trial_relation_20261226/index.html": {
-      "bytes": 33492,
-      "sha256": "4ae68d6b8d9f6d89842102d5098eb9484f92e6886567b2661d4e7bedf0e662d9"
+      "bytes": 36551,
+      "sha256": "c05e844d0fa544e24fe02cbd65d3dc6047495ac08c3921e711957c3fe81981d4"
     },
     "atlas_20261226/index.html": {
-      "bytes": 60618,
-      "sha256": "05e57f1471ac14bee840fb9477e3b2424b0e121340397905c955165b571568de"
+      "bytes": 65242,
+      "sha256": "edf134dbbf83320fdb6d87036321c676da9f108e4c3b3b07c54e3ac3a7f4c119"
     }
   }
 }
