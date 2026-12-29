@@ -99,7 +99,7 @@ li{margin:.28em 0}
       <tr><td><b>deepseek-flash</b>（对照）</td><td class="num">88.542%<br><span class="small">84.167–92.500</span></td><td class="num">99.07%<br><span class="small">97.43–100</span></td><td class="num">89.38%<br><span class="small">85.21–93.33</span></td><td class="num">51 / 480</td><td>通过</td></tr>
     </tbody>
   </table>
-  <p class="small">I1 = top-1 候选通过 visible 单元测试才自动接受，否则送审；precision 分母为已接受，coverage 分母为全部 480 task-runs。同复核预算 I1 − B2-matched precision：Pro +11.22pp（CI +6.84 到 +16.02）；Flash +5.36pp（+2.65 到 +8.50）。真解误拒：Pro 0/381、Flash 0/425。门漏网仍有：Pro 20/480、Flash 4/480 的错误接受（三口径见报告）。</p>
+  <p class="small">I1 = top-1 候选通过 visible 单元测试才自动接受，否则送审；precision 分母为已接受，coverage 分母为全部 480 task-runs。同复核预算 I1 − B2-matched precision：Pro +11.22pp（CI +6.84 到 +16.02）；Flash +5.36pp（+2.64 到 +8.50）。真解误拒：Pro 0/381、Flash 0/425。I1 仍错误接受：Pro 20/480、Flash 4/480（三口径见报告）；候选级 visible 门漏网 39/320（12.19%）见下方门审计部分。</p>
 
   <h2>真二选一来源诊断（冻结 75 题，非新 holdout）</h2>
   <div class="grid">
@@ -139,7 +139,7 @@ li{margin:.28em 0}
   <table>
     <thead><tr><th>实验</th><th class="num">V4-Pro</th><th class="num">Flash</th><th class="num">合计（CNY）</th></tr></thead>
     <tbody>
-      <tr><td>旧 API pilot（225 次/模型，冻结）</td><td class="num">0.5617128</td><td class="num">0.1368530</td><td class="num">0.6986</td></tr>
+      <tr><td>旧 API pilot（225 次/模型，冻结）</td><td class="num">0.5617128</td><td class="num">0.13685304</td><td class="num">0.69856584</td></tr>
       <tr><td>新分片（480 次/模型）</td><td class="num">1.4213622</td><td class="num">0.32978176</td><td class="num">1.75114396</td></tr>
       <tr><td>真二选一（600 次/模型）</td><td class="num">0.7726488</td><td class="num">0.27211968</td><td class="num">1.04476848</td></tr>
       <tr><td><b>阶段二合计</b></td><td class="num">—</td><td class="num">—</td><td class="num"><b>2.79591244</b></td></tr>
