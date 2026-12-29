@@ -1,7 +1,7 @@
 {
   "site": "同构坍缩 · 公共审阅站",
-  "version": "2026-12-27-v15",
-  "generated_utc": "2026-12-27T12:00:00+08:00",
+  "version": "2026-12-29-v16",
+  "generated_utc": "2026-12-29T15:48:55+08:00",
   "files": {
     ".nojekyll": {
       "bytes": 0,
@@ -11,13 +11,17 @@
       "bytes": 745,
       "sha256": "3c656dfede59d3c2c006cc6728a9d9e85ca99a97e5c3849d4b271c376d94c79a"
     },
-    "README.md": {
-      "bytes": 2519,
-      "sha256": "ba55e89a941b862b4b522f08adac71d6235d5dff2cba390f93f98840a0b1ac8c"
+    "atlas_20261226/index.html": {
+      "bytes": 67681,
+      "sha256": "0fdfdaa0c100c494013f666f38373b8801335f8fa1ebf7a8faea7061dfe74a56"
     },
     "downloads/iso_public_viewer_20261219.zip": {
       "bytes": 2538429,
       "sha256": "1e45df1711529fae289ff4dd5f5adc8657ad75acf35eadc22ac5a5f5995fd49b"
+    },
+    "experiments/collu_api_stage2/index.html": {
+      "bytes": 16961,
+      "sha256": "09305dc52b14ca1a4699eed1cc85f99ff749a46b81b64846cd605858d5528b35"
     },
     "index.html": {
       "bytes": 15526,
@@ -83,6 +87,10 @@
       "bytes": 15617,
       "sha256": "4a3ac67a5d0ecae8c40ecab9974c422a442914b7798b2fe0c29adb9972cb2a11"
     },
+    "README.md": {
+      "bytes": 3101,
+      "sha256": "b168c03d91c7b49961b7a1a1b454a743d5f7b83dd70b590812a6d0e32931c30f"
+    },
     "relation_app/app.js": {
       "bytes": 14492,
       "sha256": "563d98fff1e6e9f0b59c7e8f8e8d16af31f999a6fb73ca69a575e51c54a07f5b"
@@ -110,10 +118,6 @@
     "trial_relation_20261226/index.html": {
       "bytes": 36551,
       "sha256": "c05e844d0fa544e24fe02cbd65d3dc6047495ac08c3921e711957c3fe81981d4"
-    },
-    "atlas_20261226/index.html": {
-      "bytes": 66575,
-      "sha256": "3bd64b57fe8205e5b42880147600fb199bbf6ae693c1bdf41084203c4b5df87d"
     }
   }
 }

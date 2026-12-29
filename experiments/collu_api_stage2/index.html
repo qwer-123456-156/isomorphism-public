@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>独立实验 · Collu-Bench 托管 API 代码候选选择 pilot</title>
+<style>
+:root{--ink:#203536;--muted:#607270;--paper:#f4efe4;--card:#fffdf8;--line:#d8cdb8;--deep:#123e42;--teal:#0f6c60;--gold:#bf8a36;--red:#9b3f32;--shadow:0 14px 40px rgba(26,42,47,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;line-height:1.65}
+a{color:var(--teal)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.hero{background:radial-gradient(1000px 480px at 85% 8%,rgba(196,154,77,.22),transparent 52%),linear-gradient(125deg,#123e42 0,#0d3037 65%,#162a31 100%);color:#fff;padding:40px 0 34px;border-bottom:5px solid var(--gold)}
+.hero .eyebrow{color:#f1c987;font-weight:700;letter-spacing:.12em;font-size:.76rem;margin:0 0 8px}
+.hero h1{font-family:"Songti SC","SimSun",serif;font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.2;margin:0 0 12px;font-weight:600}
+.hero .label{display:inline-block;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 13px;font-size:.86rem;background:rgba(255,255,255,.08);color:#fff8ea;margin:2px 0 12px}
+.hero .lede{color:#d8e7de;max-width:900px;margin:0;font-size:1rem}
+.topline{padding:14px 0;border-bottom:1px solid var(--line);font-size:.88rem;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+main{padding:22px 0 10px}
+h2{font-family:"Songti SC","SimSun",serif;font-size:clamp(1.35rem,2.6vw,1.9rem);line-height:1.3;margin:26px 0 10px;font-weight:600}
+h3{margin:0 0 6px;font-size:1.05rem}
+.kicker{font-weight:800;letter-spacing:.1em;color:var(--teal);font-size:.74rem;margin:0 0 2px}
+.muted{color:var(--muted)}
+.chip{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.79rem;background:#fffaf0;color:#33494b;margin:2px 4px 2px 0}
+.chip.teal{background:#e5f3eb;border-color:#a6ceb8;color:#175846}
+.chip.gold{background:#fff0cf;border-color:#dcc08b;color:#6e4a13}
+.chip.red{background:#fae8e2;border-color:#e1b0a4;color:#7b3024}
+.chip.gray{background:#eef0ef;border-color:#bac7c4;color:#485a5d}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:start;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:var(--shadow)}
+.callout{border-left:5px solid var(--gold);background:#fff8e8;border:1px solid #dfcca5;border-radius:0 12px 12px 0;padding:12px 15px;margin:14px 0;font-size:.92rem}
+.callout.blue{border-color:#b8cbe0;border-left-color:#4d7ba7;background:#eef5ff}
+.callout.red{border-color:#e1b0a4;border-left-color:var(--red);background:#fbefec}
+.callout.green{border-color:#b6d8c2;border-left-color:var(--teal);background:#edf7f1}
+table{width:100%;border-collapse:collapse;font-size:.89rem;background:#fffdf8;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:10px 0}
+th,td{padding:8px 9px;border-bottom:1px solid #eadfce;text-align:left;vertical-align:top}
+th{background:#f6f1e6;color:#33494b;font-weight:700}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;white-space:nowrap}
+ul{margin:.35em 0;padding-left:1.3em}
+li{margin:.28em 0}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.link-card{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fffdf8}
+.link-card:hover{border-color:#77ac9d;background:#f5fbf7}
+.link-card b{display:block;color:var(--teal);margin-bottom:2px}
+.link-card span{font-size:.83rem;color:var(--muted)}
+.footer{border-top:1px solid var(--line);margin-top:28px;padding:18px 0 36px;font-size:.82rem;color:var(--muted)}
+.footer a{color:var(--teal)}
+.small{font-size:.83rem;color:var(--muted)}
+@media(max-width:860px){.grid,.links{grid-template-columns:1fr}.wrap{padding:0 16px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">ISOMORPHISM-COLLAPSE · 独立实验 · 2026-12-29</p>
+    <h1>独立实验：Collu-Bench 托管 API 代码候选选择</h1>
+    <div class="label">探索性正向 pilot（公开代理、小样本、单分片、无真人复核、未进核心）</div>
+    <p class="lede">一条独立于五项并列原型的实验线：给定题面与三个代码候选，让托管模型选 top-1，再用可见单元测试做独立门，决定自动接受或送审。阶段二补了独立新分片、真二选一来源诊断与门漏网证据预审。这里只展示已冻结结果，不调用模型。</p>
+  </div>
+</header>
+<div class="wrap topline">
+  <a href="../../atlas_20261226/">← 返回设计全景台</a>
+  <span class="chip teal">独立实验</span><span class="chip gold">探索性</span><span class="chip">无真人复核</span><span class="chip gray">未进核心</span>
+</div>
+<main class="wrap">
+  <div class="callout blue"><b>与五项并列原型分开：</b>本实验没有并入原始核心、关系判断、交互原型、合成安全治理或证据边界的数字表；它不共享这些原型的 Schema、数据流、分母或结论。批准定位短语逐字保留；其中“单分片”指旧轮 75 题（单分片、已多轮复用）；阶段二新分片 160 题来自 shard 0–3，是同一独立实验线的追加复验，不改变“未进核心”的定位。</div>
+
+  <h2>做了什么</h2>
+  <div class="grid">
+    <div class="card">
+      <p class="kicker">旧轮（冻结）</p>
+      <h3>75 题 × 3 seed = 225 task-runs / 模型</h3>
+      <ul>
+        <li>Collu-Bench 单分片 <code>train-00004</code>；每题 1 个参考解 + 2 个错解（GPT-4o-mini / Llama3-8B 来源）。</li>
+        <li>预注册能力门槛：B1 top-1 ≥45% 且题级聚类 bootstrap 95% CI 下界 &gt;33.3%。</li>
+        <li>V4-Pro B1 <b>50.2%</b>、I1 precision <b>91.1%</b>（coverage 55.1%）；Flash B1 <b>57.3%</b>、I1 precision <b>97.7%</b>（coverage 58.7%）。</li>
+      </ul>
+      <p class="small">75 题已被前几轮复用，不是新鲜 holdout；Flash−Pro B1 差 +7.1pp，CI −1.3 到 +16.0（跨 0），不能事后换主模型。</p>
+    </div>
+    <div class="card">
+      <p class="kicker">阶段二 · 独立新分片</p>
+      <h3>160 题（80 HumanEval + 80 MBPP）× 3 seed</h3>
+      <ul>
+        <li>来自未使用的 shard 0–3，排除旧 75 题；每题 1 正确 + 2 个来自不同模型的错解（DeepSeek-Coder / CodeLlama / StarCoder2；来源与旧轮不同）。</li>
+        <li>完整运行前预注册同一能力门槛；每模型 480 task-runs，独立校验 59 项全过。</li>
+        <li>V4-Pro B1 <b>79.375%</b>（CI 73.958–84.583），I1 precision <b>95.01%</b>（coverage 83.54%）；Flash B1 <b>88.542%</b>（84.167–92.500），I1 precision <b>99.07%</b>（coverage 89.38%）。</li>
+      </ul>
+      <p class="small"><b>不是同难度复制：</b>新分片同时换了题与错误候选来源，明显更容易；不能说“复制旧幅度”。新分片 Flash−Pro 的 +9.17pp 是 post hoc 对照。</p>
+    </div>
+  </div>
+
+  <h2>阶段二主结果</h2>
+  <table>
+    <thead><tr><th>模型</th><th class="num">新分片 B1 top-1（95% CI）</th><th class="num">I1 precision（95% CI）</th><th class="num">I1 coverage</th><th class="num">复核</th><th>能力门</th></tr></thead>
+    <tbody>
+      <tr><td><b>deepseek-v4-pro</b>（主模型）</td><td class="num">79.375%<br><span class="small">73.958–84.583</span></td><td class="num">95.01%<br><span class="small">91.36–98.16</span></td><td class="num">83.54%<br><span class="small">78.75–88.33</span></td><td class="num">79 / 480</td><td>通过</td></tr>
+      <tr><td><b>deepseek-flash</b>（对照）</td><td class="num">88.542%<br><span class="small">84.167–92.500</span></td><td class="num">99.07%<br><span class="small">97.43–100</span></td><td class="num">89.38%<br><span class="small">85.21–93.33</span></td><td class="num">51 / 480</td><td>通过</td></tr>
+    </tbody>
+  </table>
+  <p class="small">I1 = top-1 候选通过 visible 单元测试才自动接受，否则送审；precision 分母为已接受，coverage 分母为全部 480 task-runs。同复核预算 I1 − B2-matched precision：Pro +11.22pp（CI +6.84 到 +16.02）；Flash +5.36pp（+2.65 到 +8.50）。真解误拒：Pro 0/381、Flash 0/425。门漏网仍有：Pro 20/480、Flash 4/480 的错误接受（三口径见报告）。</p>
+
+  <h2>真二选一来源诊断（冻结 75 题，非新 holdout）</h2>
+  <div class="grid">
+    <div class="card">
+      <p class="kicker">主模型 V4-Pro</p>
+      <table>
+        <thead><tr><th>条件</th><th class="num">mean p_correct（95% CI）</th><th class="num">top-1</th></tr></thead>
+        <tbody>
+          <tr><td>正确解 vs GPT-4o-mini 错解</td><td class="num">0.4829<br><span class="small">0.4122–0.5534</span></td><td class="num">46.67%</td></tr>
+          <tr><td>正确解 vs Llama3-8B 错解</td><td class="num">0.7550<br><span class="small">0.6914–0.8163</span></td><td class="num">76.00%</td></tr>
+        </tbody>
+      </table>
+      <p><b>H1 成立：</b>差 −0.2721（题级配对 bootstrap 95% CI −0.3352 到 −0.2082）——GPT 错项条件下相对区分度更弱。<br><b>H2 不成立：</b>0.4829 的 CI 跨 0.5；<b>不能说模型偏向 GPT-4o-mini 错解</b>。</p>
+    </div>
+    <div class="card">
+      <p class="kicker">边界与对照</p>
+      <ul>
+        <li>每题真正只有 A/B 两个候选；4 个预注册 slot 位置精确平衡（A、B 各两次），每模型 600 次调用，不做门/SC。</li>
+        <li>存在强 A/B 位置效应，但两个位置内 GPT 条件都低于 Llama 条件；H1 不由位置不平衡驱动。</li>
+        <li>Flash 同方向：GPT 0.6191、Llama 0.8538，H1 −0.2347（CI −0.3235 到 −0.1455），H2 也不成立。</li>
+        <li>75 题已多轮复用；代码内容/错误类型与来源标签混杂，不能作纯“风格”因果归因，也不替代新分片外部验证。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>门漏网与审计状态</h2>
+  <div class="callout"><b>严格区分“harness 预审”与“作者/真人审计”：</b>
+    <ul>
+      <li>旧轮 I1 残差误收对应 19 个候选级 gate leak（17 个唯一任务；可见测试只有 1 条断言的有 10 个）。harness 证据预审：14 个通常规范下 clear、5 个 ambiguous；曾被 top-1 或 SC 选中的 6 个 active 全 clear。</li>
+      <li>5 个 ambiguous 含 <code>mbpp/77</code>（even/odd digit 题面可指数值或位置奇偶）；不再把旧卡里 <code>mbpp/77</code> 当清晰漏网示例。</li>
+      <li><b>作者的 19 个 L + 12 个 R 审计表全部空白（待填写/计时）；作者 5 问与口述稿未完成。人审协议为 SPEC_ONLY：没有联系外部人员、没有真人复核数据。</b></li>
+      <li>半合成“额外加入 r 条 official hidden 测试”的 visible 加强对照只作 oracle-leaking 上限分析，不可部署；正确 top-1 误拒为 0 是结构性的。</li>
+    </ul>
+  </div>
+
+  <h2>成本与稳定性（摘要）</h2>
+  <table>
+    <thead><tr><th>实验</th><th class="num">V4-Pro</th><th class="num">Flash</th><th class="num">合计（CNY）</th></tr></thead>
+    <tbody>
+      <tr><td>旧 API pilot（225 次/模型，冻结）</td><td class="num">0.5617128</td><td class="num">0.1368530</td><td class="num">0.6986</td></tr>
+      <tr><td>新分片（480 次/模型）</td><td class="num">1.4213622</td><td class="num">0.32978176</td><td class="num">1.75114396</td></tr>
+      <tr><td>真二选一（600 次/模型）</td><td class="num">0.7726488</td><td class="num">0.27211968</td><td class="num">1.04476848</td></tr>
+      <tr><td><b>阶段二合计</b></td><td class="num">—</td><td class="num">—</td><td class="num"><b>2.79591244</b></td></tr>
+    </tbody>
+  </table>
+  <p class="small">全部为 2026-12-29 官方价、高峰价、按 usage 计；无重试；不含 DSH 会话、人审、开发/运维、存储。API 行为：全部返回请求模型、全部 finish length、每个调用 attempt=1；新分片 Flash 有 3/480 生成字母为 D（选项只有 A/B/C），但 A/B/C 概率完整、评分用概率 argmax；二选一 Pro 有 132/600 top-20 缺 C，但 C 非选项、A/B 全在。跨 seed 波动、二选一位置效应与门一致性详见报告。</p>
+
+  <h2>能说 / 不能说</h2>
+  <div class="grid">
+    <div class="callout green"><b>能说</b>
+      <ul>
+        <li>在公开代理任务的旧 75 题与独立 160 题上，两个模型通过预注册 B1 能力门槛；I1 在相同复核预算下高于 B2-matched 与随机送审（post hoc 区间）。</li>
+        <li>在冻结 75 题的真实二选一里，GPT-4o-mini 错项条件下 p_correct 相对更低；H1 有证据，H2 无证据。</li>
+        <li>19 个门漏网已有证据清单和 harness 预审，可供作者/真人审计使用。</li>
+      </ul>
+    </div>
+    <div class="callout red"><b>不能说</b>
+      <ul>
+        <li>Collu-Bench 官方成绩、全量 13,233 行、生产/科研/芯片/真实用户验证。</li>
+        <li>人工复核后的 precision、已落地、已进核心；作者已掌握/已审计完成。</li>
+        <li>新分片复制旧幅度、同难度复现；模型“偏好 GPT-4o-mini 错解”；半合成加强测试可部署。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>可核对材料（GitHub）</h2>
+  <div class="links">
+    <a class="link-card" href="https://github.com/qwer-123456-156/isomorphism-collapse/blob/main/benchmark_pilot_collu_api_20261229_stage2/RESULT_CARD.md" target="_blank" rel="noopener"><b>阶段二结果卡</b><span>结论、分母、CI、成本与待作者事项</span></a>
+    <a class="link-card" href="https://github.com/qwer-123456-156/isomorphism-collapse/blob/main/benchmark_pilot_collu_api_20261229_stage2/summary_pilot.json" target="_blank" rel="noopener"><b>机器可读汇总</b><span>summary_pilot.json：全部数字、分母、限制、复现命令与提交</span></a>
+    <a class="link-card" href="https://github.com/qwer-123456-156/isomorphism-collapse/blob/main/benchmark_pilot_collu_api_20261229_stage2/new_split_20261229/REPORT.md" target="_blank" rel="noopener"><b>新分片报告</b><span>160 题构建、两模型 480 task-runs、校验与边界</span></a>
+    <a class="link-card" href="https://github.com/qwer-123456-156/isomorphism-collapse/blob/main/benchmark_pilot_collu_api_20261229_stage2/binary_source_20261229/REPORT.md" target="_blank" rel="noopener"><b>真二选一报告</b><span>H1/H2、位置效应、600 次/模型与异常</span></a>
+    <a class="link-card" href="https://github.com/qwer-123456-156/isomorphism-collapse/blob/main/benchmark_pilot_collu_api_20261229_stage2/gate_leak_audit_20261229/REPORT.md" target="_blank" rel="noopener"><b>门漏网审计</b><span>19 候选证据、harness 预审、作者空白工作簿</span></a>
+    <a class="link-card" href="https://github.com/qwer-123456-156/isomorphism-collapse/blob/main/benchmark_pilot_collu_api_20261229_stage2/cost_and_stability.md" target="_blank" rel="noopener"><b>成本与稳定性</b><span>逐项 API 费用、跨 seed、位置效应、可靠性</span></a>
+    <a class="link-card" href="https://github.com/qwer-123456-156/isomorphism-collapse/blob/main/benchmark_pilot_collu_api_20261229_stage2/human_review_pilot_spec.md" target="_blank" rel="noopener"><b>人审协议（SPEC_ONLY）</b><span>未执行；无外部人员参与、无真人数据</span></a>
+    <a class="link-card" href="https://github.com/qwer-123456-156/isomorphism-collapse/blob/main/benchmark_pilot_collu_api_20261229_stage2/author_5q_collu_api_pilot.md" target="_blank" rel="noopener"><b>作者 5 问 + 阶段二追加</b><span>作者待口述；未完成前不当已掌握成果</span></a>
+  </div>
+
+  <div class="callout blue"><b>作者审计尚未完成。</b>要填写的空白表在 <a href="https://github.com/qwer-123456-156/isomorphism-collapse/blob/main/benchmark_pilot_collu_api_20261229_stage2/gate_leak_audit_20261229/author_audit_form.csv" target="_blank" rel="noopener">author_audit_form.csv</a>；作者先读半盲证据，再看 key/预审；没有实际计时就留空，不填估计值冒充实测。本页不是人审结论。</div>
+</main>
+<footer class="wrap footer">
+  <p>独立实验 · 公开代理任务上的小样本探索性正向 pilot · 无真人复核 · 未进核心 · 不调用外部模型/不收集访客数据。</p>
+  <p><a href="../../atlas_20261226/">返回设计全景台</a> · <a href="https://qwer-123456-156.github.io/isomorphism-public/">公共审阅站首页</a> · <a href="https://github.com/qwer-123456-156/isomorphism-collapse">研究仓库</a> · 页面更新 2026-12-29。</p>
+</footer>
+</body>
+</html>

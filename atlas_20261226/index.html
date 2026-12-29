@@ -100,6 +100,12 @@ h2.section-title{font-family:"Songti SC","SimSun",serif;font-size:clamp(1.5rem,3
       <button class="layercard" data-goto="action"><div class="num">04</div><h3>合成安全治理</h3><p>动作风险四档、12个badcase、回退/补偿、12个对抗/OOD、5个指标套利、审计清单。</p><div><span class="chip red">纯合成</span><span class="chip">非生产</span></div><span class="go">点案例 →</span></button>
       <button class="layercard" data-goto="boundary"><div class="num">05</div><h3>对外证明</h3><p>GitHub关系研究 + 合成治理目录 + 公开站 + DeepSeek申请材料。</p><div><span class="chip teal">可查看</span></div><span class="go">看证据 →</span></button>
     </div>
+    <div class="panelcard" id="independentExperiment" style="border-left:5px solid var(--teal);margin:16px 0 20px">
+      <p class="kicker">独立实验 · 未进核心 · 不与上面五项并列、不混用数字</p>
+      <h3>探索性正向 pilot（公开代理、小样本、单分片、无真人复核、未进核心）</h3>
+      <p class="muted" style="margin:4px 0 8px">Collu-Bench 托管 API 代码候选选择试点：给定题面与三个候选，让模型选 top-1，再用可见单元测试门决定自动接受或送审。阶段二补了独立新分片 160 题、真二选一来源诊断与门漏网证据预审；作者审计/口述未完成，无真人复核，未进核心。</p>
+      <div class="buttonrow"><a class="btn primary" href="../experiments/collu_api_stage2/index.html">查看独立实验条目 →</a><a class="btn" href="https://github.com/qwer-123456-156/isomorphism-collapse/blob/main/benchmark_pilot_collu_api_20261229_stage2/RESULT_CARD.md" target="_blank" rel="noopener">结果卡（GitHub）</a></div>
+    </div>
     <div class="grid2">
       <div class="panelcard">
         <p class="kicker">你可以先做的三件事</p>
@@ -312,7 +318,7 @@ h2.section-title{font-family:"Songti SC","SimSun",serif;font-size:clamp(1.5rem,3
   </section>
 </main>
 <footer class="wrap footer">
-  <p><strong>Isomorphism-Collapse · 设计全景台</strong> · 2026-12-26 初版 · 2026-12-27 第二轮修订 · 单页本地导航，无第三方统计、无后台。</p>
+<p><strong>Isomorphism-Collapse · 设计全景台</strong> · 2026-12-26 初版 · 2026-12-27 第二轮修订 · 2026-12-29 独立实验入口（未进核心） · 单页本地导航，无第三方统计、无后台。</p>
   <p>关系研究：公开评论匿名样例；私信仅汇总，不公开原文。合成安全治理：<strong>SYNTHETIC / SIMULATION ONLY / NOT FOR PRODUCTION</strong>，不是安全认证或第三方审计。</p>
   <p>完整文档在仓库 <a href="https://github.com/qwer-123456-156/isomorphism-collapse" target="_blank" rel="noopener">isomorphism-collapse</a>；旧根 manifest 冻结。</p>
 </footer>
