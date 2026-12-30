@@ -1,7 +1,7 @@
 {
   "site": "同构坍缩 · 公共审阅站",
-  "version": "2026-12-29-v17",
-  "generated_utc": "2026-12-29T16:08:32+08:00",
+  "version": "2026-12-30-v18",
+  "generated_utc": "2026-12-30T18:49:32+08:00",
   "files": {
     ".nojekyll": {
       "bytes": 0,
@@ -20,8 +20,8 @@
       "sha256": "1e45df1711529fae289ff4dd5f5adc8657ad75acf35eadc22ac5a5f5995fd49b"
     },
     "experiments/collu_api_stage2/index.html": {
-      "bytes": 17026,
-      "sha256": "299cc3087ac8ee4b72984bb8108b971ef9d5a96ec08857c17370424c74b012fd"
+      "bytes": 18344,
+      "sha256": "a0cb83b3b5dc7b454b37209513aae0c8e193837c48306983148f4a64a8387ea7"
     },
     "index.html": {
       "bytes": 15526,
@@ -88,8 +88,8 @@
       "sha256": "4a3ac67a5d0ecae8c40ecab9974c422a442914b7798b2fe0c29adb9972cb2a11"
     },
     "README.md": {
-      "bytes": 3172,
-      "sha256": "89f947ad0a99e944bbe6ba32f6b7883f0b0e83d046f286904aadaef0490bf376"
+      "bytes": 3801,
+      "sha256": "0caac04a2a74a2c828bf3a6fd5a1e89c1c9546a63b4b1f23b4acad2aab9bfce4"
     },
     "relation_app/app.js": {
       "bytes": 14492,

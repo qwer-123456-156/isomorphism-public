@@ -57,7 +57,7 @@ li{margin:.28em 0}
     <p class="eyebrow">ISOMORPHISM-COLLAPSE · 独立实验 · 2026-12-29</p>
     <h1>独立实验：Collu-Bench 托管 API 代码候选选择</h1>
     <div class="label">探索性正向 pilot（公开代理、小样本、单分片、无真人复核、未进核心）</div>
-    <p class="lede">一条独立于五项并列原型的实验线：给定题面与三个代码候选，让托管模型选 top-1，再用可见单元测试做独立门，决定自动接受或送审。阶段二补了独立新分片、真二选一来源诊断与门漏网证据预审。这里只展示已冻结结果，不调用模型。</p>
+    <p class="lede">一条独立于五项并列原型的实验线：给定题面与三个代码候选，让托管模型选 top-1，再用可见单元测试执行接受门，决定自动接受或送审。阶段二补了新题分片（非独立确认）、真二选一来源诊断与门漏网证据预审。这里只展示已冻结结果，不调用模型。</p>
   </div>
 </header>
 <div class="wrap topline">
@@ -65,7 +65,9 @@ li{margin:.28em 0}
   <span class="chip teal">独立实验</span><span class="chip gold">探索性</span><span class="chip">无真人复核</span><span class="chip gray">未进核心</span>
 </div>
 <main class="wrap">
-  <div class="callout blue"><b>与五项并列原型分开：</b>本实验没有并入原始核心、关系判断、交互原型、合成安全治理或证据边界的数字表；它不共享这些原型的 Schema、数据流、分母或结论。批准定位短语逐字保留；其中“单分片”指旧轮 75 题（单分片、已多轮复用）；阶段二新分片 160 题来自 shard 0–3，是同一独立实验线的追加复验，不改变“未进核心”的定位。</div>
+  <div class="callout blue"><b>与五项并列原型分开：</b>本实验没有并入原始核心、关系判断、交互原型、合成安全治理或证据边界的数字表；它不共享这些原型的 Schema、数据流、分母或结论。批准定位短语逐字保留；其中“单分片”指旧轮 75 题（单分片、已多轮复用）；阶段二新分片 160 题来自 shard 0–3，是同一独立实验线的追加复验，不改变“未进核心”的定位；这里的“独立”指实验线与题目来源，不代表评估标签独立于候选构造。</div>
+
+  <div class="callout red"><b>2026-12-30 口径追补（重要）：</b>本页的 <b>95.01% / 99.07%</b> 是<b>构造后的固定三选一集合</b>上 I1 自动接受部分的 precision，不是全量正确率或真实正确率。错误候选由最终同一套官方完整测试筛选（canonical 必须全过、错误候选至少挂一条完整测试；每题固定 1 对 2 错；visible/hidden 在筛选后才切分，hidden 也参与构造），标签与候选构造不独立；全程无人工盲审。按题去重后，V4-Pro 的 20 个失败 cell 只来自 9 道题，Flash 的 4 个只来自 2 道题；重复 seed 不是独立题。同题同 seed 交集、标签依赖、证据强弱与下一轮待冻结口径见 <a href="https://github.com/qwer-123456-156/isomorphism-collapse/blob/main/benchmark_pilot_collu_api_20261229_stage2/new_split_20261229/POSTHOC_OVERLAP_AND_NEXT_ROUND_20261230.md" target="_blank" rel="noopener">口径追补</a>。</div>
 
   <h2>做了什么</h2>
   <div class="grid">
@@ -80,14 +82,14 @@ li{margin:.28em 0}
       <p class="small">75 题已被前几轮复用，不是新鲜 holdout；Flash−Pro B1 差 +7.1pp，CI −1.3 到 +16.0（跨 0），不能事后换主模型。</p>
     </div>
     <div class="card">
-      <p class="kicker">阶段二 · 独立新分片</p>
+      <p class="kicker">阶段二 · 新题分片（非独立确认）</p>
       <h3>160 题（80 HumanEval + 80 MBPP）× 3 seed</h3>
       <ul>
-        <li>来自未使用的 shard 0–3，排除旧 75 题；每题 1 正确 + 2 个来自不同模型的错解（DeepSeek-Coder / CodeLlama / StarCoder2；来源与旧轮不同）。</li>
+        <li>来自未使用的 shard 0–3，排除旧 75 题；每题 1 正确 + 2 个来自不同模型的错解（DeepSeek-Coder / CodeLlama / StarCoder2；来源与旧轮不同）；错误候选由最终完整测试筛选。</li>
         <li>完整运行前预注册同一能力门槛；每模型 480 task-runs，独立校验 59 项全过。</li>
         <li>V4-Pro B1 <b>79.375%</b>（CI 73.958–84.583），I1 precision <b>95.01%</b>（coverage 83.54%）；Flash B1 <b>88.542%</b>（84.167–92.500），I1 precision <b>99.07%</b>（coverage 89.38%）。</li>
       </ul>
-      <p class="small"><b>不是同难度复制：</b>新分片同时换了题与错误候选来源，明显更容易；不能说“复制旧幅度”。新分片 Flash−Pro 的 +9.17pp 是 post hoc 对照。</p>
+      <p class="small"><b>不是同难度复制，也不是独立确认：</b>新分片同时换了题与错误候选来源，明显更容易；候选构造复用最终测试标签，不能当独立确认；不能说“复制旧幅度”。新分片 Flash−Pro 的 +9.17pp 是 post hoc 对照。</p>
     </div>
   </div>
 
@@ -99,7 +101,7 @@ li{margin:.28em 0}
       <tr><td><b>deepseek-flash</b>（对照）</td><td class="num">88.542%<br><span class="small">84.167–92.500</span></td><td class="num">99.07%<br><span class="small">97.43–100</span></td><td class="num">89.38%<br><span class="small">85.21–93.33</span></td><td class="num">51 / 480</td><td>通过</td></tr>
     </tbody>
   </table>
-  <p class="small">I1 = top-1 候选通过 visible 单元测试才自动接受，否则送审；precision 分母为已接受，coverage 分母为全部 480 task-runs。同复核预算 I1 − B2-matched precision：Pro +11.22pp（CI +6.84 到 +16.02）；Flash +5.36pp（+2.64 到 +8.50）。真解误拒：Pro 0/381、Flash 0/425。I1 仍错误接受：Pro 20/480、Flash 4/480（三口径见报告）；候选级 visible 门漏网 39/320（12.19%）见下方门审计部分。</p>
+  <p class="small">I1 = top-1 候选通过 visible 单元测试才自动接受，否则送审；precision 分母为已接受，coverage 分母为全部 480 task-runs。以上是构造条件下的自动接受 precision，不是全量正确率。同复核预算 I1 − B2-matched precision：Pro +11.22pp（CI +6.84 到 +16.02）；Flash +5.36pp（+2.64 到 +8.50）。真解误拒：Pro 0/381、Flash 0/425。I1 仍错误接受：Pro 20/480、Flash 4/480（三口径见报告）；候选级 visible 门漏网 39/320（12.19%）见下方门审计部分。</p>
 
   <h2>真二选一来源诊断（冻结 75 题，非新 holdout）</h2>
   <div class="grid">
@@ -181,7 +183,7 @@ li{margin:.28em 0}
 </main>
 <footer class="wrap footer">
   <p>独立实验 · 公开代理任务上的小样本探索性正向 pilot · 无真人复核 · 未进核心 · 不调用外部模型/不收集访客数据。</p>
-  <p><a href="../../atlas_20261226/">返回设计全景台</a> · <a href="https://qwer-123456-156.github.io/isomorphism-public/">公共审阅站首页</a> · <a href="https://github.com/qwer-123456-156/isomorphism-collapse">研究仓库</a> · 页面更新 2026-12-29。</p>
+  <p><a href="../../atlas_20261226/">返回设计全景台</a> · <a href="https://qwer-123456-156.github.io/isomorphism-public/">公共审阅站首页</a> · <a href="https://github.com/qwer-123456-156/isomorphism-collapse">研究仓库</a> · 页面更新 2026-12-30（口径追补）。</p>
 </footer>
 </body>
 </html>
